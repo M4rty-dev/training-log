@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
-import { seedPlanDays, seedTemplateExercises, seedTemplates } from '../data/plan'
-import type { Conflict, CustomExercise, ExerciseMuscle, ExercisePref, Measurement, PlanDay, Session, Settings, Template, TemplateExercise, WorkoutExercise, WorkoutSet } from './types'
+import { seedEvents, seedPlanDays, seedTemplateExercises, seedTemplates } from '../data/plan'
+import type { Activity, Photo, WatchDay, Checkin, Conflict, Event, Experiment, Goal, Nutrition, Gym, MuscleTarget, Test, TestResult, CustomExercise, ExerciseMuscle, ExercisePref, Measurement, PlanDay, Session, Settings, Template, TemplateExercise, WorkoutExercise, WorkoutSet } from './types'
 
 /** Lokálna databáza (IndexedDB). Appka číta a zapisuje vždy sem, server je na pozadí. */
 export class TrainingDB extends Dexie {
@@ -17,21 +17,36 @@ export class TrainingDB extends Dexie {
   body_measurements!: Table<Measurement, string>
   meta!: Table<{ key: string; value: unknown }, string>
   conflicts!: Table<Conflict, string>
+  activities!: Table<Activity, string>
+  watch_days!: Table<WatchDay, string>
+  photos!: Table<Photo, string>
+  /** Samotné obrázky. Sú iba tu a v súkromnom úložisku, do zálohy v JSON sa nedávajú. */
+  photo_files!: Table<{ id: string; blob: Blob }, string>
+  muscle_targets!: Table<MuscleTarget, string>
+  gyms!: Table<Gym, string>
+  checkins!: Table<Checkin, string>
+  nutrition!: Table<Nutrition, string>
+  goals!: Table<Goal, string>
+  events!: Table<Event, string>
+  tests!: Table<Test, string>
+  test_results!: Table<TestResult, string>
+  experiments!: Table<Experiment, string>
   constructor(name = 'training-log') {
     super(name)
     this.version(1).stores({
       user_settings: 'id, dirty', exercises: 'id, dirty', exercise_muscles: 'id, exercise_id, dirty', exercise_prefs: 'id, dirty', templates: 'id, dirty', template_exercises: 'id, template_id, dirty',
       plan_days: 'id, dirty', sessions: 'id, status, started_at, dirty', workout_exercises: 'id, session_id, exercise_id, dirty', workout_sets: 'id, workout_exercise_id, dirty', body_measurements: 'id, dirty', meta: 'key', conflicts: 'id',
+      muscle_targets: 'id, dirty', gyms: 'id, dirty', checkins: 'id, dirty', nutrition: 'id, dirty', goals: 'id, dirty', events: 'id, held_on, dirty', tests: 'id, dirty', test_results: 'id, test_id, dirty', experiments: 'id, dirty', activities: 'id, started_at, session_id, dirty', watch_days: 'id, dirty', photos: 'id, dirty', photo_files: 'id',
     })
     this.on('populate', () => seed(this))
   }
 }
-export const DEFAULT_SETTINGS: Settings = { id: 'me', theme: 'dark', sound: true, wake_lock: true, rest_s: 120, volume_pct: 100, updated_at: '2020-01-01T00:00:00.000Z', deleted: false, dirty: 1 }
+export const DEFAULT_SETTINGS: Settings = { id: 'me', theme: 'dark', sound: true, wake_lock: true, rest_s: 120, volume_pct: 100, mode: 'hybrid', mode_until: null, indirect_pct: 50, gym_id: null, protein_g: 150, photo_weeks: 0, focus: 'Hybridný tréning, dôraz na hornú časť tela', updated_at: '2020-01-01T00:00:00.000Z', deleted: false, dirty: 1 }
 export const seed = async (d: TrainingDB) => {
-  await d.user_settings.put(DEFAULT_SETTINGS); await d.templates.bulkPut(seedTemplates); await d.template_exercises.bulkPut(seedTemplateExercises); await d.plan_days.bulkPut(seedPlanDays)
+  await d.user_settings.put(DEFAULT_SETTINGS); await d.templates.bulkPut(seedTemplates); await d.template_exercises.bulkPut(seedTemplateExercises); await d.plan_days.bulkPut(seedPlanDays); await d.events.bulkPut(seedEvents)
 }
 /** Poradie je dôležité: rodič sa posiela skôr než dieťa. */
-export const SYNCED = ['user_settings', 'exercises', 'exercise_muscles', 'exercise_prefs', 'templates', 'template_exercises', 'plan_days', 'sessions', 'workout_exercises', 'workout_sets', 'body_measurements'] as const
+export const SYNCED = ['user_settings', 'exercises', 'exercise_muscles', 'exercise_prefs', 'templates', 'template_exercises', 'plan_days', 'sessions', 'workout_exercises', 'workout_sets', 'body_measurements', 'muscle_targets', 'gyms', 'checkins', 'nutrition', 'goals', 'events', 'tests', 'test_results', 'experiments', 'activities', 'watch_days', 'photos'] as const
 export type SyncedTable = (typeof SYNCED)[number]
 export const db = new TrainingDB()
 

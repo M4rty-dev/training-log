@@ -1,0 +1,13 @@
+export interface Card { title: string; sub: string; facts: [string, string][]; lines: string[]; records: string[] }
+export const cardText = (c: Card) => [c.title, c.sub, '', ...c.facts.map(([v, l]) => `${l}: ${v}`), ...(c.records.length ? ['', 'Rekordy:', ...c.records] : []), '', ...c.lines].join('\n').trim()
+/** Obrázok 1080 px široký, nakreslený priamo v telefóne. Nič sa nikam neposiela, kým ho sám nezdieľaš. */
+export const cardImage = async (c: Card) => {
+  await document.fonts.load('700 60px "Archivo Variable"').catch(() => {}); const W = 1080, P = 72, x = document.createElement('canvas'), g = x.getContext('2d')!, F = '"Archivo Variable", system-ui, sans-serif', rows = Math.ceil(c.facts.length / 2), lines = c.lines.slice(0, 14)
+  x.width = W; x.height = 330 + rows * 150 + (c.records.length ? 90 + c.records.length * 52 : 0) + (lines.length ? 40 + lines.length * 54 : 0) + 70; g.fillStyle = '#000'; g.fillRect(0, 0, W, x.height); let y = 110
+  const fit = (t: string, w: number) => { let s = t; while (g.measureText(s).width > w && s.length > 4) s = s.slice(0, -2); return s === t ? t : s.trimEnd() + '…' }
+  ;['#ff5a4f', '#4a93ff', '#ffc233'].forEach((k, i) => { g.fillStyle = k; g.beginPath(); g.roundRect(W - P - 26 - i * 36, 60 + i * 10, 26, 100 - i * 20, 8); g.fill() }); g.fillStyle = '#f4f6f8'; g.font = `700 68px ${F}`; g.fillText(fit(c.title, W - 2 * P - 160), P, y); y += 60; g.fillStyle = '#a4abb6'; g.font = `400 36px ${F}`; g.fillText(c.sub, P, y); y += 110
+  c.facts.forEach(([v, l], i) => { const cx = P + (i % 2) * 470, cy = y + Math.floor(i / 2) * 150; g.fillStyle = '#f4f6f8'; g.font = `700 62px ${F}`; g.fillText(v, cx, cy); g.fillStyle = '#a4abb6'; g.font = `400 32px ${F}`; g.fillText(l, cx, cy + 46) }); y += rows * 150
+  if (c.records.length) { g.fillStyle = '#ffc233'; g.font = `700 38px ${F}`; g.fillText('Osobné rekordy', P, y); y += 56; g.fillStyle = '#f4f6f8'; g.font = `400 36px ${F}`; for (const r of c.records) { g.fillText(fit(r, W - 2 * P), P, y); y += 52 } y += 34 }
+  g.font = `400 36px ${F}`; g.fillStyle = '#d7dce3'; y += 10; for (const l of lines) { g.fillText(fit(l, W - 2 * P), P, y); y += 54 } return new Promise<Blob>((ok, no) => x.toBlob(b => b ? ok(b) : no(new Error('Obrázok sa nepodarilo vytvoriť.')), 'image/png'))
+}
+export const saveFile = async (f: File) => { if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }) } catch { /* zrušené */ } return } const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }

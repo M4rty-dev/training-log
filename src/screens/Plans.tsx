@@ -11,12 +11,13 @@ import { go, useExercises, useSettings } from '../ui/hooks'
 import { Confirm, Page, Row, Seg, Sheet, Stepper, Toggle } from '../ui/kit'
 import { targetText } from '../ui/SessionEditor'
 import { SPORT } from '../ui/sport'
+import { GoalsTab } from './Goals'
 import { Dot, usePlan } from './Home'
 import { useTemplates } from './Train'
 
 export const Plans = ({ tab }: { tab: string }) => {
-  const t = (['sablony', 'cviky'].includes(tab) ? tab : 'tyzden') as 'tyzden' | 'sablony' | 'cviky'
-  return <Page title="Plány"><Seg label="Časť" value={t} onChange={v => { location.replace('#/plany/' + v) }} items={[['tyzden', 'Týždeň'], ['sablony', 'Šablóny'], ['cviky', 'Cviky']]} /><div className="h-5" />{t === 'tyzden' ? <WeekPlan /> : t === 'sablony' ? <Templates /> : <ExerciseList onPick={e => go('cvik/' + e.id)} />}</Page>
+  const t = (['sablony', 'cviky', 'ciele'].includes(tab) ? tab : 'tyzden') as 'tyzden' | 'sablony' | 'cviky' | 'ciele'
+  return <Page title="Plány"><Seg label="Časť" value={t} onChange={v => { location.replace('#/plany/' + v) }} items={[['tyzden', 'Týždeň'], ['sablony', 'Šablóny'], ['cviky', 'Cviky'], ['ciele', 'Ciele']]} /><div className="h-5" />{t === 'tyzden' ? <WeekPlan /> : t === 'sablony' ? <Templates /> : t === 'ciele' ? <GoalsTab /> : <ExerciseList onPick={e => go('cvik/' + e.id)} />}</Page>
 }
 const WeekPlan = () => {
   const plan = usePlan(), [edit, setEdit] = useState<PlanDay | null>(null); if (!plan) return null

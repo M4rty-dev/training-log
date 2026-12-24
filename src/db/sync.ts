@@ -44,7 +44,8 @@ export const syncOnce = async (r: Remote) => {
   return { pushed, pulled }
 }
 const SEED = Date.parse('2020-01-01T00:00:00Z')
-const same = (a: Row, b: Row) => { const x = a as unknown as Record<string, unknown>, y = b as unknown as Record<string, unknown>; return Object.keys(x).every(k => ['updated_at', 'dirty', 'base_at'].includes(k) || !(k in y) || x[k] === y[k] || (/_at$/.test(k) && Date.parse(x[k] as string) === Date.parse(y[k] as string))) }
+const flat = (v: unknown): string => v && typeof v === 'object' ? Array.isArray(v) ? `[${v.map(flat)}]` : `{${Object.entries(v).sort(([p], [q]) => p.localeCompare(q)).map(([k, y]) => k + ':' + flat(y))}}` : JSON.stringify(v) ?? ''
+const same = (a: Row, b: Row) => { const x = a as unknown as Record<string, unknown>, y = b as unknown as Record<string, unknown>; return Object.keys(x).every(k => ['updated_at', 'dirty', 'base_at'].includes(k) || !(k in y) || flat(x[k]) === flat(y[k]) || (k.endsWith('_at') && Date.parse(x[k] as string) === Date.parse(y[k] as string))) }
 /** Vyhrá novšia verzia, ale tá druhá sa nezahodí. Ostane v Profile, odkiaľ sa dá vrátiť. */
 const note = async (t: SyncedTable, mine: Row, theirs: Row) => {
   if (!mine.dirty || same(mine, theirs) || (mine.base_at && Date.parse(mine.base_at) === Date.parse(theirs.updated_at))) return

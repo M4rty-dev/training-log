@@ -3,7 +3,7 @@ import { PGlite } from '@electric-sql/pglite'
 import { beforeAll, beforeEach, expect, it } from 'vitest'
 import { BUILTIN } from '../src/data/exercises'
 import { exportAll, exportCsv, importAll } from '../src/db/backup'
-import { alive, db, patch, put, type SyncedTable } from '../src/db/db'
+import { SYNCED, alive, db, patch, put, type SyncedTable } from '../src/db/db'
 import { restoreConflict, syncOnce, wipe, type Remote } from '../src/db/sync'
 import { activeSession, addSet, discardSession, finishSession, historyOf, itemsOf, setsOf, startSession, swapExercise } from '../src/db/workout'
 
@@ -22,16 +22,16 @@ const count = (user: string, t: SyncedTable) => as(user, async q => Number((awai
 
 beforeAll(async () => {
   pg = new PGlite()
-  await pg.exec(`create role anon; create role authenticated; create schema auth; create table auth.users (id uuid primary key); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$; grant usage on schema auth, public to anon, authenticated; alter default privileges in schema public grant all on tables to anon, authenticated;`)
-  await pg.exec(fs.readFileSync('supabase/migrations/0001_init.sql', 'utf8')); const seed = fs.readFileSync('supabase/seed.sql', 'utf8'); await pg.exec(seed); await pg.exec(seed)
-  await pg.query(`insert into auth.users values ($1), ($2)`, [A, B])
+  await pg.exec(`create role anon; create role authenticated; create schema auth; create table auth.users (id uuid primary key); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$; grant usage on schema auth, public to anon, authenticated; create role service_role bypassrls; grant usage on schema public to service_role; create schema storage; create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]); create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text); alter table storage.objects enable row level security; create function storage.foldername(n text) returns text[] language sql immutable as $$ select (string_to_array(n, '/'))[1:array_length(string_to_array(n, '/'), 1) - 1] $$; grant usage on schema storage to anon, authenticated; grant all on storage.objects to anon, authenticated; create schema vault; create table vault.secrets (id uuid primary key default gen_random_uuid(), secret text, name text); create view vault.decrypted_secrets as select id, secret as decrypted_secret from vault.secrets; create function vault.create_secret(s text, n text) returns uuid language sql as $$ insert into vault.secrets (secret, name) values (s, n) returning id $$; create function vault.update_secret(i uuid, s text) returns void language sql as $$ update vault.secrets set secret = s where id = i $$; alter default privileges in schema public grant all on tables to anon, authenticated;`)
+  for (const f of fs.readdirSync('supabase/migrations').filter(f => f.endsWith('.sql')).sort()) await pg.exec(fs.readFileSync('supabase/migrations/' + f, 'utf8')); const seed = fs.readFileSync('supabase/seed.sql', 'utf8'); await pg.exec(seed); await pg.exec(seed)
+  await pg.query('insert into auth.users values ($1)', [A]); await expect(pg.query('insert into auth.users values ($1)', [B])).rejects.toThrow('súkromná'); await pg.exec('alter table auth.users disable trigger one_user'); await pg.query('insert into auth.users values ($1)', [B])
   for (const r of (await pg.query<{ table_name: string; column_name: string; data_type: string }>(`select table_name, column_name, data_type from information_schema.columns where table_schema = 'public'`)).rows) cols.set(r.table_name, [...(cols.get(r.table_name) ?? []), r.data_type === 'numeric' ? `${r.column_name}::float8 as ${r.column_name}` : r.data_type === 'date' ? `${r.column_name}::text as ${r.column_name}` : r.column_name])
 }, 60_000)
-beforeEach(async () => { await db.open(); await wipe(); await pg.exec('delete from public.sessions; delete from public.plan_days; delete from public.templates; delete from public.exercise_prefs; delete from public.exercises where user_id is not null; delete from public.user_settings; delete from public.body_measurements;') })
+beforeEach(async () => { await db.open(); await wipe(); await pg.exec('delete from public.sessions; delete from public.plan_days; delete from public.templates; delete from public.exercise_prefs; delete from public.exercises where user_id is not null; delete from public.user_settings; delete from public.body_measurements;' + SYNCED.slice(11).reverse().map(t => `delete from public.${t};`).join('')) })
 
 const train = async (reps: number[] = [10, 10, 10]) => { const id = await startSession('upper-a'); const [x] = await itemsOf(id); for (const [i, s] of (await setsOf(x.id)).entries()) await patch('workout_sets', s.id, { weight_kg: 24, reps: reps[i], rir: 2, done: true, done_at: new Date().toISOString() }); return { id, x } }
 
-it('seed má všetky cviky a svaly', async () => { const r = await as(A, q => q(`select (select count(*)::int from public.exercises) e, (select count(*)::int from public.muscle_groups) m`)); expect(r[0]).toEqual({ e: BUILTIN.length, m: 19 }) })
+it('seed má všetky cviky a svaly', async () => { const r = await as(A, q => q(`select (select count(*)::int from public.exercises) e, (select count(*)::int from public.muscle_groups) m, (select count(*)::int from public.exercise_muscles) x`)); expect(r[0]).toEqual({ e: BUILTIN.length, m: 19, x: BUILTIN.reduce((a, e) => a + e.primary.length + e.secondary.length, 0) }) })
 it('tréning: štart, prerušenie, dokončenie, história', async () => {
   const { id, x } = await train(); expect((await itemsOf(id)).length).toBe(8); db.close(); await db.open()
   expect((await activeSession())!.id).toBe(id); expect(await startSession('upper-b')).toBe(id)
@@ -83,3 +83,33 @@ it('novšia zmena zo servera neprepíše neodoslanú potichu', async () => {
 })
 it('opakované úpravy z jedného telefónu konflikt nevyrobia', async () => { for (const n of ['a', 'b', 'c']) { await patch('templates', 'upper-a', { name: n }); await syncOnce(remote(A)) } await put('templates', { id: 'upper-a', name: 'd', note: '', sort: 0 }); await syncOnce(remote(A)); await wipe(); await syncOnce(remote(A)); expect(await db.conflicts.count()).toBe(0); expect((await db.templates.get('upper-a'))!.name).toBe('d') })
 it('CSV má riadok na sériu a neprepustí vzorec', async () => { const { id } = await train(); await finishSession(id); await patch('sessions', id, { title: '=1+1' }); const c = await exportCsv(() => 'Cvik; A'); expect(c.split('\r\n').length).toBe(4); expect(c).toContain(`"'=1+1";"Cvik; A";1;work;24;10;2`) })
+
+/** Najmenší platný riadok každej tabuľky */
+const MIN: Record<SyncedTable, Record<string, unknown>> = {
+  user_settings: { id: 'me' }, exercises: { id: 'x-1', name: 'X', equipment: 'other', category: 'custom', measure: 'wr' }, exercise_muscles: { id: 'x-1:ch', exercise_id: 'x-1', muscle_id: 'ch', role: 'primary' }, exercise_prefs: { id: 'bench-press' }, templates: { id: 't', name: 'T' },
+  template_exercises: { id: 'te', template_id: 't', exercise_id: 'bench-press', position: 0, sets: 3, rep_min: 6, rep_max: 10, rest_s: 90 }, plan_days: { id: 'p', weekday: 0, sport: 'run', title: 'Beh' }, sessions: { id: 's', title: 'S', status: 'active', started_at: '2026-12-20T10:00:00Z' }, workout_exercises: { id: 'w', session_id: 's', exercise_id: 'bench-press', position: 0, sets: 3, rep_min: 6, rep_max: 10, rest_s: 90 }, workout_sets: { id: 'ws', workout_exercise_id: 'w', position: 0 },
+  body_measurements: { id: 'b', kind: 'weight', value: 78, measured_on: '2026-12-20' }, muscle_targets: { id: 'ch', min_sets: 4, max_sets: 10 }, gyms: { id: 'g', name: 'G' }, checkins: { id: '2026-12-20' }, nutrition: { id: '2026-12-20', protein_g: 150 }, goals: { id: 'go', kind: 'custom', title: 'G' }, events: { id: 'e', title: 'E', held_on: '2027-01-28', discipline: 'stairs' }, tests: { id: 'te', name: 'T', category: 'aos', unit: 's', better: 'lower' }, test_results: { id: 'tr', test_id: 'te', value: 10, measured_on: '2026-12-20' },
+  experiments: { id: 'ex', title: 'E', start_on: '2026-12-01', split_on: '2026-12-10', end_on: '2026-12-20' }, activities: { id: 'garmin:1', source: 'garmin', sport: 'run', started_at: '2026-12-20T10:00:00Z', duration_s: 60 }, watch_days: { id: '2026-12-20' }, photos: { id: 'ph', pose: 'front', taken_on: '2026-12-20', width: 10, height: 10, bytes: 10 },
+}
+const ins = (user: string, t: string, r: Record<string, unknown>) => as(user, q => q(`insert into public.${t} (${Object.keys(r).join(',')}) values (${Object.keys(r).map((_, i) => '$' + (i + 1)).join(',')})`, Object.values(r)))
+it('práva na každej tabuľke: cudzí nečíta, nemení, nemaže ani nepodvrhne', async () => {
+  for (const t of SYNCED) await ins(A, t, { ...MIN[t], user_id: A })
+  for (const t of SYNCED) {
+    const n = async (u: string) => (await as(u, q => q(`select 1 from public.${t} where user_id is not null`))).length; expect(await n(A), t).toBe(1); expect(await n(B), t).toBe(0)
+    expect((await as(B, q => q(`update public.${t} set deleted = true where user_id is not null returning 1`))).length, t).toBe(0); expect((await as(B, q => q(`delete from public.${t} where user_id is not null returning 1`))).length, t).toBe(0)
+    await expect(ins(B, t, { ...MIN[t], id: t === 'user_settings' ? 'me' : MIN[t].id, user_id: A }), t).rejects.toThrow(); await expect(as(null, q => q(`select 1 from public.${t}`)), t).rejects.toThrow('permission denied')
+  }
+  const no = (await pg.query<{ relname: string }>(`select relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where nspname = 'public' and relkind = 'r' and not relrowsecurity`)).rows; expect(no).toEqual([])
+  await as(A, q => q('select public.delete_my_data()')); for (const t of SYNCED) expect((await as(A, q => q(`select 1 from public.${t} where user_id is not null`))).length, t).toBe(0)
+})
+it('každý lokálny riadok má v databáze svoj stĺpec', async () => { await train(); for (const t of SYNCED) for (const r of await db.table(t).limit(3).toArray()) for (const k of Object.keys(r)) if (!['dirty', 'base_at'].includes(k)) expect(cols.get(t)!.map(c => c.split(/\W/)[0]), `${t}.${k}`).toContain(k) })
+it('Garmin kľúč a stav: appka ho neprečíta ani nezmení', async () => {
+  const sv = async (s: string, p: unknown[]) => pg.transaction(async tx => { await tx.exec('set local role service_role'); return (await tx.query<{ k: string }>(s, p)).rows })
+  await sv('select public.garmin_key_set($1, $2)', [A, 'tajny']); await sv('select public.garmin_key_set($1, $2)', [A, 'novy']); expect((await sv('select public.garmin_key_get($1) k', [A]))[0].k).toBe('novy')
+  for (const f of ['garmin_key_get($1)', "garmin_key_set($1, 'x')", 'garmin_key_drop($1)']) for (const u of [A, B, null]) await expect(as(u, q => q(`select public.${f}`, [A]))).rejects.toThrow('permission denied'); await expect(as(A, q => q('select * from private.garmin_keys'))).rejects.toThrow('permission denied')
+  await expect(as(A, q => q('insert into public.garmin_state (user_id, connected) values ($1, true)', [A]))).rejects.toThrow('permission denied'); await sv('select public.garmin_key_drop($1)', [A]); expect((await pg.query('select 1 from vault.secrets')).rows.length).toBe(0)
+})
+it('fotky: iba vlastný priečinok', async () => {
+  const add = (u: string | null, name: string, bucket = 'photos') => as(u, q => q('insert into storage.objects (bucket_id, name) values ($1, $2)', [bucket, name])); await add(A, `${A}/1.jpg`); await expect(add(B, `${A}/2.jpg`)).rejects.toThrow('row-level'); await expect(add(null, `${A}/2.jpg`)).rejects.toThrow('row-level'); await expect(add(A, `${A}/2.jpg`, 'iny')).rejects.toThrow('row-level')
+  expect((await as(B, q => q('select 1 from storage.objects'))).length).toBe(0); expect((await as(B, q => q('delete from storage.objects returning 1'))).length).toBe(0); expect((await as(A, q => q('delete from storage.objects returning 1'))).length).toBe(1); expect((await pg.query('select public from storage.buckets')).rows).toEqual([{ public: false }])
+})

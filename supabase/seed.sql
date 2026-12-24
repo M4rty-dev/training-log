@@ -1,574 +1,141 @@
 -- Vygenerované skriptom scripts/seed-sql.mjs, neupravuj ručne. Dá sa spustiť opakovane.
-insert into public.muscle_groups (id, name, side, sort) values
-  ('cu', 'Horné prsia', 'front', 0),
-  ('ch', 'Prsia', 'front', 1),
-  ('df', 'Predné ramená', 'front', 2),
-  ('ds', 'Bočné ramená', 'front', 3),
-  ('dr', 'Zadné ramená', 'back', 4),
-  ('bi', 'Biceps', 'front', 5),
-  ('br', 'Brachialis', 'front', 6),
-  ('tr', 'Triceps', 'back', 7),
-  ('fo', 'Predlaktia', 'front', 8),
-  ('tu', 'Horné trapézy', 'back', 9),
-  ('tm', 'Stredné a spodné trapézy', 'back', 10),
-  ('la', 'Latissimus', 'back', 11),
-  ('mb', 'Stred chrbta', 'back', 12),
-  ('lb', 'Spodný chrbát', 'back', 13),
-  ('ab', 'Brucho', 'front', 14),
-  ('qu', 'Kvadricepsy', 'front', 15),
-  ('ha', 'Hamstringy', 'back', 16),
-  ('gl', 'Sedacie svaly', 'back', 17),
-  ('ca', 'Lýtka', 'back', 18)
+insert into public.muscle_groups (id, name, side, sort) values ('cu','Horné prsia','front',0),('ch','Prsia','front',1),('df','Predné ramená','front',2),('ds','Bočné ramená','front',3),('dr','Zadné ramená','back',4),('bi','Biceps','front',5),('br','Brachialis','front',6),('tr','Triceps','back',7),('fo','Predlaktia','front',8),('tu','Horné trapézy','back',9),('tm','Stredné a spodné trapézy','back',10),('la','Latissimus','back',11),('mb','Stred chrbta','back',12),('lb','Spodný chrbát','back',13),('ab','Brucho','front',14),('qu','Kvadricepsy','front',15),('ha','Hamstringy','back',16),('gl','Sedacie svaly','back',17),('ca','Lýtka','back',18)
 on conflict (id) do update set name = excluded.name, side = excluded.side, sort = excluded.sort;
-insert into public.exercises (id, name, equipment, category, measure, sides, increment_kg, technique, mistakes, alternatives) values
-  ('incline-db-press', 'Incline Dumbbell Press', 'dumbbell', 'push', 'wr', 2, 2, 'Lavička na 15 až 30 stupňov. Lopatky stiahni dozadu a dole, jednoručky spúšťaj k hornej časti hrudníka a tlač hore bez búchania o seba.', 'Príliš strmá lavička; lakte vytočené do 90 stupňov; odlepený zadok', 'incline-bb-press,incline-machine-press,flat-db-press'),
-  ('flat-db-press', 'Dumbbell Bench Press', 'dumbbell', 'push', 'wr', 2, 2, 'Ľahni si s jednoručkami nad ramenami, lopatky pritlač k lavičke. Spúšťaj do natiahnutia hrudníka a tlač po miernom oblúku.', 'Krátky rozsah; ramená idú dopredu; zápästia zalomené dozadu', 'bench-press,machine-chest-press,incline-db-press'),
-  ('bench-press', 'Bench Press', 'barbell', 'push', 'wr', 1, 2.5, 'Oči pod osou, chodidlá na zemi, lopatky stiahnuté. Os spusti na spodnú časť hrudníka, lakte asi 45 až 70 stupňov od tela, a vytlač nad ramená.', 'Odrážanie od hrudníka; odlepený zadok; tréning do zlyhania bez istenia', 'flat-db-press,machine-chest-press,push-up'),
-  ('incline-bb-press', 'Incline Barbell Press', 'barbell', 'push', 'wr', 1, 2.5, 'Lavička na 15 až 30 stupňov. Os spúšťaj na hornú časť hrudníka, predlaktia drž zvislo.', 'Príliš strmý sklon; os spúšťaná na krk; stratené lopatky', 'incline-db-press,incline-machine-press'),
-  ('decline-press', 'Decline Bench Press', 'barbell', 'push', 'wr', 1, 2.5, 'Zafixuj nohy, os spúšťaj na spodný hrudník a tlač kolmo hore.', 'Os príliš vysoko; nekontrolovaný spust', 'bench-press,dip'),
-  ('machine-chest-press', 'Machine Chest Press', 'machine', 'push', 'wr', 1, 2.5, 'Sedadlo nastav tak, aby boli rukoväte v strede hrudníka. Lopatky drž na opierke, tlač dopredu a pomaly vracaj do natiahnutia.', 'Sedadlo príliš nízko; ramená sa odlepujú; závažie dopadá', 'flat-db-press,bench-press,push-up'),
-  ('incline-machine-press', 'Incline Machine Press', 'machine', 'push', 'wr', 1, 2.5, 'Rukoväte vo výške hornej časti hrudníka. Tlač hore a dopredu, chrbát ostáva opretý.', 'Krčenie ramien; skrátený spodok pohybu', 'incline-db-press,low-cable-fly'),
-  ('smith-incline-press', 'Smith Machine Incline Press', 'machine', 'push', 'wr', 1, 2.5, 'Lavičku umiestni tak, aby os klesala na horný hrudník. Pohyb veď pomaly dole a plynulo hore.', 'Lavička posunutá príliš dopredu; zablokovanie až po odrazení', 'incline-bb-press,incline-machine-press'),
-  ('pec-deck', 'Pec Deck', 'machine', 'push', 'wr', 1, 2.5, 'Rukoväte vo výške hrudníka, lakte mierne pokrčené. Priťahuj oblúkom k sebe a pomaly otváraj do príjemného natiahnutia.', 'Tlačenie rukami namiesto pohybu v ramene; prehnané otváranie; krčenie ramien', 'cable-fly,db-fly'),
-  ('cable-fly', 'Cable Fly', 'cable', 'push', 'wr', 2, 1.25, 'Kladky vo výške ramien, krok dopredu. Ruky veď oblúkom pred hrudník s rovnakým uhlom v lakti.', 'Zmena na tlak; hojdanie trupom; príliš veľká váha', 'pec-deck,db-fly'),
-  ('low-cable-fly', 'Low to High Cable Fly', 'cable', 'push', 'wr', 2, 1.25, 'Kladky dole. Ruky veď oblúkom od bokov pred horný hrudník a krátko podrž.', 'Práca hlavne ramenami; zaklonený trup', 'incline-db-press,cable-fly'),
-  ('db-fly', 'Dumbbell Fly', 'dumbbell', 'push', 'wr', 2, 1, 'Lakte mierne pokrčené, ruky otváraj do natiahnutia hrudníka a vráť rovnakým oblúkom.', 'Príliš ťažké jednoručky; vystreté lakte; prehĺbenie cez bolesť', 'pec-deck,cable-fly'),
-  ('push-up', 'Push-up', 'bodyweight', 'push', 'bw', 1, 2.5, 'Telo v jednej priamke, ruky mierne širšie než ramená. Hrudník spusti tesne nad zem a vytlač sa.', 'Prepadnutý driek; polovičný rozsah; lakte do strán', 'bench-press,machine-chest-press,ring-push-up'),
-  ('ring-push-up', 'Ring Push-up', 'bodyweight', 'push', 'bw', 1, 2.5, 'Kruhy tesne nad zemou, dole ich drž pri hrudníku, hore vytoč dlane mierne dopredu.', 'Kruhy utekajú do strán; prepadnutý driek', 'push-up,dip'),
-  ('dip', 'Dip', 'bodyweight', 'push', 'bw', 1, 2.5, 'Mierny predklon, spúšťaj sa, kým je rameno približne rovnobežne so zemou, potom vytlač.', 'Pád do spodnej polohy; ramená vytiahnuté k ušiam; hĺbka cez bolesť', 'assisted-dip,machine-chest-press,triceps-pushdown'),
-  ('assisted-dip', 'Assisted Dip Machine', 'machine', 'push', 'as', 1, 5, 'Kolená na plošine, trup mierne vpred. Čím väčšia váha na stroji, tým väčšia dopomoc.', 'Odraz od plošiny; krátky rozsah', 'dip,machine-chest-press'),
-  ('ohp', 'Overhead Press', 'barbell', 'push', 'wr', 1, 2.5, 'Os na predných ramenách, zadok a brucho pevné. Tlač rovno hore a hlavu daj pod os.', 'Záklon v drieku; os obchádza hlavu oblúkom; pomáhanie nohami', 'seated-db-press,machine-shoulder-press,push-press'),
-  ('push-press', 'Push Press', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Krátky zvislý podrep, výbušný odraz nohami a dotlačenie nad hlavu.', 'Podrep dopredu na špičky; skoré tlačenie rukami', 'ohp,push-jerk,thruster'),
-  ('seated-db-press', 'Seated Dumbbell Shoulder Press', 'dumbbell', 'push', 'wr', 2, 2, 'Opierka takmer zvislá. Jednoručky spúšťaj k úrovni uší a tlač nad hlavu.', 'Záklon; príliš krátky rozsah; lakte príliš vzad', 'ohp,machine-shoulder-press,arnold-press'),
-  ('machine-shoulder-press', 'Machine Shoulder Press', 'machine', 'push', 'wr', 1, 2.5, 'Rukoväte začínajú vo výške brady až uší. Tlač hore, chrbát opretý.', 'Sedadlo príliš nízko; odlepený driek', 'seated-db-press,ohp'),
-  ('arnold-press', 'Arnold Press', 'dumbbell', 'push', 'wr', 2, 2, 'Začni s dlaňami k sebe pred tvárou, počas tlaku ich vytoč dopredu.', 'Rýchle vytočenie; priveľká váha', 'seated-db-press'),
-  ('cable-lateral-raise', 'Cable Lateral Raise', 'cable', 'push', 'wr', 2, 1.25, 'Kladka dole, stoj bokom. Ruku dvíhaj do strany po výšku ramena, vedie lakeť, spúšťaj pomaly.', 'Krčenie ramena k uchu; hojdanie trupom; dvíhanie dopredu', 'db-lateral-raise,machine-lateral-raise'),
-  ('db-lateral-raise', 'Dumbbell Lateral Raise', 'dumbbell', 'push', 'wr', 2, 1, 'Mierny predklon, lakte jemne pokrčené. Zdvihni do výšky ramien a kontrolovane spusti.', 'Švih; ramená k ušiam; priťažké jednoručky', 'cable-lateral-raise,machine-lateral-raise'),
-  ('machine-lateral-raise', 'Machine Lateral Raise', 'machine', 'push', 'wr', 1, 2.5, 'Osi stroja zarovnaj s ramenami, tlač lakťami do strán.', 'Krčenie ramien; odraz zo spodku', 'cable-lateral-raise,db-lateral-raise'),
-  ('front-raise', 'Front Raise', 'dumbbell', 'push', 'wr', 2, 1, 'Zdvihni ruku pred seba po výšku ramien a pomaly vráť.', 'Záklon; švih', 'ohp,plate-front-raise'),
-  ('plate-front-raise', 'Plate Front Raise', 'other', 'push', 'wr', 1, 2.5, 'Kotúč drž za okraje, zdvihni ho pred oči a pomaly spusti.', 'Prehýbanie drieku; švih', 'front-raise'),
-  ('reverse-pec-deck', 'Reverse Pec Deck', 'machine', 'pull', 'wr', 1, 2.5, 'Hrudník na opierke, rukoväte vo výške ramien. Ruky otváraj do strán, lopatky nechaj čo najviac v pokoji.', 'Priťahovanie lopatkami namiesto ramena; krátky rozsah; odtláčanie hrudníkom', 'face-pull,rear-delt-fly,cable-rear-fly'),
-  ('rear-delt-fly', 'Bent-over Rear Delt Fly', 'dumbbell', 'pull', 'wr', 2, 1, 'Predklon s rovným chrbtom, ruky dvíhaj do strán s mierne pokrčenými lakťami.', 'Dvíhanie trupu; príliš ťažké jednoručky', 'reverse-pec-deck,cable-rear-fly'),
-  ('cable-rear-fly', 'Cable Rear Delt Fly', 'cable', 'pull', 'wr', 2, 1.25, 'Kladky vo výške ramien prekríž, ruky otváraj do strán po oblúku.', 'Pokrčenie lakťov do príťahu; záklon', 'reverse-pec-deck,rear-delt-fly'),
-  ('face-pull', 'Face Pull', 'cable', 'pull', 'wr', 1, 1.25, 'Lano vo výške tváre, priťahuj k očiam a konce lana ťahaj od seba.', 'Záklon; príťah k hrudníku; priveľká váha', 'reverse-pec-deck,band-pull-apart'),
-  ('band-pull-apart', 'Band Pull-apart', 'other', 'pull', 'bw', 1, 0, 'Gumu drž pred sebou s vystretými rukami a roztiahni ju k hrudníku.', 'Krčenie ramien; prehnutý driek', 'face-pull,cable-rear-fly'),
-  ('lat-pulldown', 'Lat Pulldown', 'cable', 'pull', 'wr', 1, 2.5, 'Stehná zafixuj, hrudník hore. Najprv stiahni lopatky, potom ťahaj tyč k hornej časti hrudníka a pomaly vracaj do natiahnutia.', 'Veľký záklon; ťah za hlavu; skrátený vrch', 'neutral-pulldown,pull-up,assisted-pull-up'),
-  ('neutral-pulldown', 'Neutral Grip Lat Pulldown', 'cable', 'pull', 'wr', 1, 2.5, 'Dlane proti sebe. Lakte ťahaj dole k bokom, hore nechaj široký sval natiahnuť.', 'Švih trupom; práca iba rukami', 'lat-pulldown,chin-up,single-arm-pulldown'),
-  ('single-arm-pulldown', 'Single Arm Lat Pulldown', 'cable', 'pull', 'wr', 2, 1.25, 'Jednou rukou ťahaj lakeť k boku, trup drž rovno.', 'Rotácia trupu; krátky rozsah', 'neutral-pulldown,lat-pulldown'),
-  ('straight-arm-pulldown', 'Straight Arm Pulldown', 'cable', 'pull', 'wr', 1, 1.25, 'Mierny predklon, takmer vystretými rukami stiahni tyč k stehnám.', 'Pokrčenie lakťov; hojdanie', 'db-pullover,lat-pulldown'),
-  ('db-pullover', 'Dumbbell Pullover', 'dumbbell', 'pull', 'wr', 1, 2, 'Ľahni si na lavičku, jednoručku spúšťaj za hlavu do príjemného natiahnutia.', 'Prehnutý driek; veľké pokrčenie lakťov', 'straight-arm-pulldown'),
-  ('pull-up', 'Pull-up', 'bodyweight', 'pull', 'bw', 1, 2.5, 'Vis na vystretých rukách, stiahni lopatky a vytiahni bradu nad hrazdu. Spúšťaj sa kontrolovane.', 'Kopanie nohami; polovičný rozsah; brada natiahnutá hore', 'assisted-pull-up,lat-pulldown,chin-up'),
-  ('chin-up', 'Chin-up', 'bodyweight', 'pull', 'bw', 1, 2.5, 'Podhmat na šírku ramien, hrudník ťahaj k hrazde.', 'Švih; nedotiahnutý spodok', 'pull-up,neutral-pulldown'),
-  ('assisted-pull-up', 'Assisted Pull-up Machine', 'machine', 'pull', 'as', 1, 5, 'Kolená na plošine, celý rozsah. Väčšia váha na stroji znamená väčšiu dopomoc.', 'Odraz od plošiny; krátky rozsah', 'pull-up,lat-pulldown'),
-  ('kipping-pull-up', 'Kipping Pull-up', 'bodyweight', 'gymnastics', 'bw', 1, 0, 'Z hojdania medzi dutou a oblúkovou polohou premeň švih na príťah. Najprv zvládni niekoľko striktných.', 'Kipping bez silového základu; pád do visu', 'pull-up,chest-to-bar'),
-  ('chest-to-bar', 'Chest-to-Bar Pull-up', 'bodyweight', 'gymnastics', 'bw', 1, 0, 'Hrudníkom sa dotkni hrazdy, lakte ťahaj dozadu.', 'Dotyk krkom; strata napätia v páse', 'pull-up,kipping-pull-up'),
-  ('bar-muscle-up', 'Bar Muscle-up', 'bodyweight', 'gymnastics', 'bw', 1, 0, 'Silný kip, hrazdu ťahaj k pásu a rýchlo prejdi do opory.', 'Prechod po jednom lakti; slabý kip', 'chest-to-bar,dip'),
-  ('ring-row', 'Ring Row', 'bodyweight', 'pull', 'bw', 1, 0, 'Telo v priamke pod kruhmi, hrudník ťahaj ku kruhom.', 'Prepadnuté boky; krčenie ramien', 'seated-cable-row,inverted-row'),
-  ('inverted-row', 'Inverted Row', 'bodyweight', 'pull', 'bw', 1, 2.5, 'Pod osou v stojane, telo rovné, hrudník k osi.', 'Prepadnuté boky; krátky rozsah', 'ring-row,chest-supported-row'),
-  ('chest-supported-row', 'Chest-Supported Row', 'machine', 'pull', 'wr', 1, 2.5, 'Hrudník opri, ruky nechaj dole natiahnuť. Lakte ťahaj dozadu a stiahni lopatky.', 'Odlepený hrudník; švih; krátky spodok', 'seated-cable-row,db-row,t-bar-row'),
-  ('chest-supported-db-row', 'Chest-Supported Dumbbell Row', 'dumbbell', 'pull', 'wr', 2, 2, 'Ľahni si bruchom na šikmú lavičku a jednoručky ťahaj k bokom.', 'Dvíhanie hrudníka; krčenie ramien', 'chest-supported-row,db-row'),
-  ('seated-cable-row', 'Seated Cable Row', 'cable', 'pull', 'wr', 1, 2.5, 'Rovný chrbát, vpredu nechaj lopatky vysunúť, potom ťahaj rukoväť k bruchu.', 'Hojdanie v drieku; guľatý chrbát; ramená k ušiam', 'chest-supported-row,db-row,neutral-pulldown'),
-  ('db-row', 'One Arm Dumbbell Row', 'dumbbell', 'pull', 'wr', 2, 2, 'Opri sa o lavičku, jednoručku ťahaj k boku a kontrolovane spusti.', 'Rotácia trupu; ťah k ramenu', 'seated-cable-row,chest-supported-row'),
-  ('bb-row', 'Barbell Row', 'barbell', 'pull', 'wr', 1, 2.5, 'Predklon s rovným chrbtom, os ťahaj k spodným rebrám.', 'Vzpriamovanie sa švihom; guľatý chrbát', 'chest-supported-row,pendlay-row'),
-  ('pendlay-row', 'Pendlay Row', 'barbell', 'pull', 'wr', 1, 2.5, 'Trup takmer vodorovne, každé opakovanie začína zo zeme.', 'Dvíhanie trupu; guľatý chrbát', 'bb-row,chest-supported-row'),
-  ('t-bar-row', 'T-Bar Row', 'machine', 'pull', 'wr', 1, 2.5, 'Predklon s pevným stredom tela, rukoväť ťahaj k hrudníku.', 'Švih; guľatý driek', 'chest-supported-row,bb-row'),
-  ('shrug', 'Dumbbell Shrug', 'dumbbell', 'pull', 'wr', 2, 2, 'Ramená zdvihni rovno k ušiam, krátko podrž a spusti.', 'Krúženie ramenami; pokrčené lakte', 'bb-shrug'),
-  ('bb-shrug', 'Barbell Shrug', 'barbell', 'pull', 'wr', 1, 5, 'Os pred stehnami, ramená rovno hore.', 'Pomoc nohami; krátky rozsah', 'shrug'),
-  ('upright-row', 'Upright Row', 'cable', 'pull', 'wr', 1, 2.5, 'Širší úchop, lakte ťahaj hore najviac po výšku ramien.', 'Úzky úchop; dvíhanie nad ramená cez bolesť', 'cable-lateral-raise'),
-  ('incline-db-curl', 'Incline Dumbbell Curl', 'dumbbell', 'arms', 'wr', 2, 1, 'Lavička na 45 až 60 stupňov, ruky visia za telom. Lakte drž na mieste a ohýbaj.', 'Lakte idú dopredu; skrátený spodok; švih', 'preacher-curl,cable-curl,db-curl'),
-  ('preacher-curl', 'Preacher Curl', 'machine', 'arms', 'wr', 1, 1.25, 'Celé ramená na opierke. Spúšťaj pomaly takmer do vystretia a ohni bez odlepenia.', 'Prudké vystretie v spodku; dvíhanie ramien', 'incline-db-curl,cable-curl,ez-curl'),
-  ('hammer-curl', 'Hammer Curl', 'dumbbell', 'arms', 'wr', 2, 1, 'Dlane proti sebe, lakte pri tele, ohýbaj bez hojdania.', 'Švih trupom; lakte dopredu', 'rope-hammer-curl,db-curl'),
-  ('rope-hammer-curl', 'Rope Hammer Curl', 'cable', 'arms', 'wr', 1, 1.25, 'Lano na dolnej kladke, lakte pri tele, ťahaj k ramenám.', 'Hojdanie; lakte dopredu', 'hammer-curl'),
-  ('db-curl', 'Dumbbell Curl', 'dumbbell', 'arms', 'wr', 2, 1, 'Lakte pri tele, počas pohybu vytoč dlane hore.', 'Švih; krátky rozsah', 'cable-curl,incline-db-curl'),
-  ('ez-curl', 'EZ Bar Curl', 'barbell', 'arms', 'wr', 1, 2.5, 'Úchop na šikmých častiach osi, lakte pri tele.', 'Záklon; lakte dopredu', 'db-curl,cable-curl'),
-  ('cable-curl', 'Cable Curl', 'cable', 'arms', 'wr', 1, 1.25, 'Dolná kladka, lakte pri tele, plynulý pohyb hore aj dole.', 'Hojdanie; rýchly spust', 'db-curl,preacher-curl'),
-  ('concentration-curl', 'Concentration Curl', 'dumbbell', 'arms', 'wr', 2, 1, 'V sede opri lakeť o vnútro stehna a ohýbaj.', 'Pohyb v ramene; krátky rozsah', 'preacher-curl'),
-  ('triceps-pushdown', 'Triceps Pushdown', 'cable', 'arms', 'wr', 1, 1.25, 'Lakte pri tele, tlač dole do vystretia a pomaly vráť.', 'Lakte idú dopredu; pomáhanie trupom', 'overhead-cable-ext,skullcrusher'),
-  ('overhead-cable-ext', 'Overhead Cable Triceps Extension', 'cable', 'arms', 'wr', 1, 1.25, 'Chrbtom ku kladke, lakte pri hlave. Nechaj triceps natiahnuť a vystri ruky.', 'Lakte do strán; prehnutý driek', 'triceps-pushdown,db-overhead-ext'),
-  ('db-overhead-ext', 'Dumbbell Overhead Extension', 'dumbbell', 'arms', 'wr', 1, 2, 'Jednoručku drž oboma rukami nad hlavou, spúšťaj za hlavu.', 'Lakte od seba; prehnutý driek', 'overhead-cable-ext'),
-  ('skullcrusher', 'Skullcrusher', 'barbell', 'arms', 'wr', 1, 2.5, 'Ležíš, ramená mierne za kolmicou, os spúšťaj za čelo a vystri.', 'Lakte do strán; os na čelo príliš rýchlo', 'overhead-cable-ext,triceps-pushdown'),
-  ('close-grip-bench', 'Close Grip Bench Press', 'barbell', 'push', 'wr', 1, 2.5, 'Úchop na šírku ramien, lakte bližšie k telu.', 'Príliš úzky úchop; zalomené zápästia', 'triceps-pushdown,dip'),
-  ('cable-kickback', 'Cable Triceps Kickback', 'cable', 'arms', 'wr', 2, 1.25, 'V predklone drž rameno pri tele a vystri lakeť.', 'Pohyb v ramene; švih', 'triceps-pushdown'),
-  ('wrist-curl', 'Wrist Curl', 'dumbbell', 'arms', 'wr', 2, 1, 'Predlaktia opri o stehná alebo lavičku, ohýbaj iba zápästia.', 'Dvíhanie predlaktí; krátky rozsah', 'reverse-wrist-curl,farmer-carry'),
-  ('reverse-wrist-curl', 'Reverse Wrist Curl', 'dumbbell', 'arms', 'wr', 2, 1, 'Dlane dole, dvíhaj chrbty rúk.', 'Priťažká váha; švih', 'wrist-curl'),
-  ('reverse-curl', 'Reverse Curl', 'barbell', 'arms', 'wr', 1, 2.5, 'Nadhmat, lakte pri tele, ohýbaj os k ramenám.', 'Zalomené zápästia; švih', 'hammer-curl'),
-  ('dead-hang', 'Dead Hang', 'bodyweight', 'grip', 't', 1, 0, 'Vis na hrazde s aktívnymi ramenami.', 'Úplne uvoľnené ramená cez bolesť', 'farmer-carry'),
-  ('farmer-carry', 'Farmer Carry', 'dumbbell', 'carry', 'wd', 2, 2, 'Vzpriamene kráčaj krátkymi krokmi, brucho pevné.', 'Nakláňanie do strán; dlhé kroky', 'dead-hang,sandbag-carry'),
-  ('sandbag-carry', 'Sandbag Carry', 'other', 'carry', 'wd', 1, 5, 'Vrece objím pred hrudníkom, drž sa vzpriamene.', 'Záklon; guľatý driek pri zdvihu', 'farmer-carry'),
-  ('cable-crunch', 'Cable Crunch', 'cable', 'core', 'wr', 1, 2.5, 'Kľak pod kladkou, lano pri hlave. Ohýbaj chrbticu, boky ostávajú na mieste.', 'Sadanie na päty; ťahanie rukami', 'machine-crunch,hanging-leg-raise'),
-  ('machine-crunch', 'Machine Crunch', 'machine', 'core', 'wr', 1, 2.5, 'Rebrá priťahuj k panve a pomaly vracaj.', 'Ťahanie rukami; švih', 'cable-crunch'),
-  ('hanging-leg-raise', 'Hanging Leg Raise', 'bodyweight', 'core', 'bw', 1, 0, 'Z visu dvíhaj nohy a na konci podsaď panvu.', 'Hojdanie; pohyb iba v bedrách', 'toes-to-bar,knee-raise'),
-  ('knee-raise', 'Hanging Knee Raise', 'bodyweight', 'core', 'bw', 1, 0, 'Kolená dvíhaj k hrudníku s podsadením panvy.', 'Švih; rýchly spust', 'hanging-leg-raise'),
-  ('toes-to-bar', 'Toes-to-Bar', 'bodyweight', 'gymnastics', 'bw', 1, 0, 'Zo švihu dostaň špičky na hrazdu, ruky aktívne tlačia dole.', 'Strata rytmu; pokrčené ruky', 'hanging-leg-raise'),
-  ('plank', 'Plank', 'bodyweight', 'core', 't', 1, 0, 'Lakte pod ramenami, telo v priamke, zadok stiahnutý.', 'Prepadnutý driek; zadržaný dych', 'side-plank,dead-bug'),
-  ('side-plank', 'Side Plank', 'bodyweight', 'core', 't', 1, 0, 'Lakeť pod ramenom, boky vysoko.', 'Prepadnuté boky; rotácia', 'plank'),
-  ('dead-bug', 'Dead Bug', 'bodyweight', 'core', 'bw', 1, 0, 'Driek pritlač k zemi, striedavo vystieraj opačnú ruku a nohu.', 'Odlepený driek; rýchle tempo', 'plank'),
-  ('ghd-situp', 'GHD Sit-up', 'machine', 'core', 'bw', 1, 0, 'Začni v malom rozsahu a pridávaj ho postupne.', 'Prudký pád do záklonu; veľa opakovaní hneď na začiatku', 'sit-up'),
-  ('sit-up', 'Sit-up', 'bodyweight', 'core', 'bw', 1, 0, 'Chodidlá spolu alebo zaistené, sadni si celým rozsahom.', 'Ťahanie za krk; trhnutie', 'cable-crunch'),
-  ('russian-twist', 'Russian Twist', 'bodyweight', 'core', 'bw', 1, 2.5, 'Mierny záklon, otáčaj hrudník zo strany na stranu.', 'Pohyb iba rukami; guľatý chrbát', 'cable-woodchop'),
-  ('cable-woodchop', 'Cable Woodchop', 'cable', 'core', 'wr', 2, 1.25, 'Ťahaj kladku šikmo cez telo, otáča sa hrudník aj boky.', 'Práca iba rukami', 'russian-twist'),
-  ('pallof-press', 'Pallof Press', 'cable', 'core', 'wr', 2, 1.25, 'Kladka zboku, ruky vystri pred seba a nenechaj sa otočiť.', 'Otáčanie trupu; príliš blízko pri kladke', 'plank'),
-  ('back-squat', 'Back Squat', 'barbell', 'legs', 'wr', 1, 2.5, 'Os na trapézoch, nádych do brucha, drep aspoň po vodorovné stehná, kolená v smere špičiek.', 'Kolená dovnútra; dvíhanie bokov skôr než hrudníka; odlepené päty', 'front-squat,leg-press,goblet-squat'),
-  ('front-squat', 'Front Squat', 'barbell', 'legs', 'wr', 1, 2.5, 'Os na predných ramenách, lakte vysoko, trup vzpriamene.', 'Klesajúce lakte; guľatý chrbát', 'back-squat,goblet-squat'),
-  ('goblet-squat', 'Goblet Squat', 'kettlebell', 'legs', 'wr', 1, 4, 'Kettlebell drž pri hrudníku, sadni si medzi kolená.', 'Predklon; odlepené päty', 'back-squat,leg-press'),
-  ('overhead-squat', 'Overhead Squat', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Široký úchop, os nad stredom chodidla počas celého drepu.', 'Os dopredu; pokrčené lakte', 'front-squat,snatch'),
-  ('leg-press', 'Leg Press', 'machine', 'legs', 'wr', 1, 5, 'Chodidlá na šírku ramien, spúšťaj, kým driek ostáva opretý.', 'Odlepený driek; prudké vystretie kolien', 'back-squat,hack-squat'),
-  ('hack-squat', 'Hack Squat', 'machine', 'legs', 'wr', 1, 5, 'Chrbát na opierke, kontrolovane dole, tlač cez celé chodidlo.', 'Odlepené päty; krátky rozsah', 'leg-press'),
-  ('leg-extension', 'Leg Extension', 'machine', 'legs', 'wr', 1, 2.5, 'Os stroja zarovnaj s kolenom, vystri a pomaly spusti.', 'Švih; odlepený zadok', 'leg-press'),
-  ('bulgarian-split-squat', 'Bulgarian Split Squat', 'dumbbell', 'legs', 'wr', 2, 2, 'Zadná noha na lavičke, klesaj zvislo, tlač prednou nohou.', 'Príliš krátky postoj; koleno dovnútra', 'lunge,step-up'),
-  ('lunge', 'Walking Lunge', 'dumbbell', 'legs', 'wr', 2, 2, 'Dlhší krok, zadné koleno tesne nad zem, trup vzpriamene.', 'Koleno dovnútra; náraz kolena o zem', 'bulgarian-split-squat,step-up'),
-  ('step-up', 'Step-up', 'dumbbell', 'legs', 'wr', 2, 2, 'Celé chodidlo na debnu, vystúp bez odrazu zo zeme.', 'Odraz spodnou nohou; koleno dovnútra', 'lunge,box-jump'),
-  ('deadlift', 'Deadlift', 'barbell', 'legs', 'wr', 1, 5, 'Os nad stredom chodidla, chrbát pevný, tlač zem od seba a os drž pri tele.', 'Guľatý driek; os ďaleko od tela; trhnutie', 'rdl,trap-bar-deadlift'),
-  ('sumo-deadlift', 'Sumo Deadlift', 'barbell', 'legs', 'wr', 1, 5, 'Široký postoj, kolená v smere špičiek, hrudník hore.', 'Boky vystrelia skôr; kolená dovnútra', 'deadlift'),
-  ('trap-bar-deadlift', 'Trap Bar Deadlift', 'barbell', 'legs', 'wr', 1, 5, 'Stoj v strede osi, chrbát pevný, vstaň tlakom do zeme.', 'Guľatý driek; trhnutie', 'deadlift'),
-  ('rdl', 'Romanian Deadlift', 'barbell', 'legs', 'wr', 1, 2.5, 'Mierne pokrčené kolená, boky posúvaj dozadu, os po stehnách, kým cítiš natiahnutie.', 'Guľatý chrbát; drepovanie; os od tela', 'deadlift,lying-leg-curl'),
-  ('good-morning', 'Good Morning', 'barbell', 'legs', 'wr', 1, 2.5, 'Os na chrbte, boky dozadu, chrbát rovný.', 'Guľatý chrbát; priveľká váha', 'rdl'),
-  ('lying-leg-curl', 'Lying Leg Curl', 'machine', 'legs', 'wr', 1, 2.5, 'Boky pritlač k lavičke, päty ťahaj k zadku.', 'Dvíhanie bokov; rýchly spust', 'seated-leg-curl,rdl'),
-  ('seated-leg-curl', 'Seated Leg Curl', 'machine', 'legs', 'wr', 1, 2.5, 'Opierku nad kolenami dotiahni, ohýbaj plným rozsahom.', 'Uvoľnená opierka; krátky rozsah', 'lying-leg-curl'),
-  ('nordic-curl', 'Nordic Curl', 'bodyweight', 'legs', 'bw', 1, 0, 'Členky zaistené, telo v priamke, spúšťaj sa čo najpomalšie.', 'Ohnuté boky; pád', 'lying-leg-curl'),
-  ('hip-thrust', 'Hip Thrust', 'barbell', 'legs', 'wr', 1, 5, 'Lopatky na lavičke, os na bokoch, hore vystri boky a podsaď panvu.', 'Prehnutý driek; krátky rozsah', 'glute-bridge,rdl'),
-  ('glute-bridge', 'Glute Bridge', 'bodyweight', 'legs', 'bw', 1, 5, 'Chodidlá blízko zadku, zdvihni boky do priamky.', 'Prehýbanie drieku', 'hip-thrust'),
-  ('back-extension', 'Back Extension', 'bodyweight', 'legs', 'bw', 1, 2.5, 'Opierka pod bokmi, vystri sa do priamky, nie do záklonu.', 'Prehnaný záklon; švih', 'rdl'),
-  ('standing-calf-raise', 'Standing Calf Raise', 'machine', 'legs', 'wr', 1, 5, 'Päty spusti do natiahnutia, vystúp na špičky a krátko podrž.', 'Odrážanie; krátky rozsah', 'seated-calf-raise'),
-  ('seated-calf-raise', 'Seated Calf Raise', 'machine', 'legs', 'wr', 1, 2.5, 'Opierka na stehnách, plný rozsah v členku.', 'Odrážanie; rýchle tempo', 'standing-calf-raise'),
-  ('snatch', 'Snatch', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Široký úchop, os blízko tela, výbušné vystretie bokov a rýchle podsadenie pod os.', 'Skorý ťah rukami; os ďaleko od tela', 'power-snatch,overhead-squat'),
-  ('power-snatch', 'Power Snatch', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Ako trh, ale os chytíš nad vodorovným drepom.', 'Vytláčanie na konci; skorý ťah rukami', 'snatch,db-snatch'),
-  ('clean', 'Clean', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Os po stehnách, vystretie bokov, rýchle lakte a chytenie v drepe.', 'Pomalé lakte; os oblúkom', 'power-clean,front-squat'),
-  ('power-clean', 'Power Clean', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Premiestnenie s chytením nad vodorovným drepom.', 'Skákanie dopredu; pomalé lakte', 'clean,kb-swing'),
-  ('clean-and-jerk', 'Clean and Jerk', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Premiestni os na ramená, podrep, odraz a výraz nad hlavu.', 'Unáhlený výraz; os pred hlavou', 'clean,push-jerk'),
-  ('push-jerk', 'Push Jerk', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Podrep, odraz a rýchle podsadenie pod os s vystretými rukami.', 'Dotláčanie rukami; podrep dopredu', 'push-press'),
-  ('thruster', 'Thruster', 'barbell', 'weightlifting', 'wr', 1, 2.5, 'Z predného drepu vstaň výbušne a plynulo pokračuj tlakom nad hlavu.', 'Pauza medzi drepom a tlakom; klesajúce lakte', 'front-squat,push-press'),
-  ('db-snatch', 'Dumbbell Snatch', 'dumbbell', 'weightlifting', 'wr', 1, 2.5, 'Jednoručka zo zeme nad hlavu jedným pohybom, striedaj ruky.', 'Guľatý chrbát; vedenie oblúkom', 'power-snatch,kb-swing'),
-  ('wall-ball', 'Wall Ball', 'other', 'metcon', 'wr', 1, 1, 'Drep s loptou pri hrudníku, vstaň a hoď ju na cieľ.', 'Plytký drep; hádzanie iba rukami', 'thruster,goblet-squat'),
-  ('kb-swing', 'Kettlebell Swing', 'kettlebell', 'metcon', 'wr', 1, 4, 'Pohyb vychádza z bokov, kettlebell letí, ruky iba držia.', 'Drepovanie; dvíhanie ramenami; guľatý chrbát', 'rdl,db-snatch'),
-  ('turkish-get-up', 'Turkish Get-up', 'kettlebell', 'core', 'wr', 2, 4, 'Pomaly vstaň zo zeme s kettlebellom nad hlavou, oči na záťaži.', 'Náhlenie; pokrčený lakeť', 'plank'),
-  ('burpee', 'Burpee', 'bodyweight', 'metcon', 'bw', 1, 0, 'Hrudník na zem, vyskoč s nohami k rukám a výskok s vystretými bokmi.', 'Prepadnutý driek; nevystreté boky', 'push-up'),
-  ('box-jump', 'Box Jump', 'bodyweight', 'metcon', 'bw', 1, 0, 'Doskoč celým chodidlom, vystri boky, zostúp po jednej nohe.', 'Doskok na okraj; zoskakovanie pri únave', 'step-up'),
-  ('double-under', 'Double Under', 'bodyweight', 'metcon', 'bw', 1, 0, 'Výskok rovno hore, švihadlo točia zápästia.', 'Skákanie s pokrčenými kolenami; točenie ramenami', 'box-jump'),
-  ('handstand-push-up', 'Handstand Push-up', 'bodyweight', 'gymnastics', 'bw', 1, 0, 'Hlava a ruky tvoria trojuholník, spúšťaj sa kontrolovane.', 'Prehnutý driek; dopad na hlavu', 'ohp,seated-db-press'),
-  ('rope-climb', 'Rope Climb', 'bodyweight', 'gymnastics', 'bw', 1, 0, 'Lano zafixuj nohami, vystri sa a prechyť rukami. Dole zliezaj, neskáč.', 'Lezenie iba rukami; šmyk po lane', 'pull-up'),
-  ('sled-push', 'Sled Push', 'other', 'metcon', 'wd', 1, 5, 'Trup naklonený, krátke silné kroky.', 'Vzpriamený trup; dlhé kroky', 'leg-press'),
-  ('row-erg', 'Row Erg', 'cardio', 'cardio', 'dt', 1, 0, 'Poradie nohy, trup, ruky, späť naopak.', 'Skorý ťah rukami; guľatý chrbát', 'ski-erg,assault-bike'),
-  ('ski-erg', 'Ski Erg', 'cardio', 'cardio', 'dt', 1, 0, 'Ťahaj zhora dole s ohnutím v bokoch.', 'Ťah iba rukami', 'row-erg'),
-  ('assault-bike', 'Assault Bike', 'cardio', 'cardio', 'dt', 1, 0, 'Tlač nohami aj rukami, rovnomerné tempo.', 'Prestrelený začiatok', 'row-erg'),
-  ('run', 'Beh', 'cardio', 'cardio', 'dt', 1, 0, 'Kratší krok, dopad pod telom, uvoľnené ramená.', 'Dlhý krok; rýchly začiatok', 'assault-bike'),
-  ('stairs', 'Beh do schodov', 'cardio', 'cardio', 'dt', 1, 0, 'Mierny predklon od členkov, celé alebo predné chodidlo na schod, pomáhaj si rukami.', 'Príliš rýchle prvé poschodia; ohnutý driek', 'step-up')
-on conflict (id) do update set name = excluded.name, equipment = excluded.equipment, category = excluded.category, measure = excluded.measure, sides = excluded.sides, increment_kg = excluded.increment_kg, technique = excluded.technique, mistakes = excluded.mistakes, alternatives = excluded.alternatives, updated_at = now() where exercises.user_id is null;
+create temporary table s as select string_to_array(l, '|') f from string_to_table($t$incline-db-press|Incline Dumbbell Press|dumbbell|push|wr|2|2|cu|df,tr
+flat-db-press|Dumbbell Bench Press|dumbbell|push|wr|2|2|ch|df,tr
+bench-press|Bench Press|barbell|push|wr|1|2.5|ch|df,tr
+incline-bb-press|Incline Barbell Press|barbell|push|wr|1|2.5|cu|df,tr
+decline-press|Decline Bench Press|barbell|push|wr|1|2.5|ch|tr,df
+machine-chest-press|Machine Chest Press|machine|push|wr|1|2.5|ch|df,tr
+incline-machine-press|Incline Machine Press|machine|push|wr|1|2.5|cu|df,tr
+smith-incline-press|Smith Machine Incline Press|machine|push|wr|1|2.5|cu|df,tr
+pec-deck|Pec Deck|machine|push|wr|1|2.5|ch|df
+cable-fly|Cable Fly|cable|push|wr|2|1.25|ch|df
+low-cable-fly|Low to High Cable Fly|cable|push|wr|2|1.25|cu|df
+db-fly|Dumbbell Fly|dumbbell|push|wr|2|1|ch|df
+push-up|Push-up|bodyweight|push|bw|1|2.5|ch|tr,df,ab
+ring-push-up|Ring Push-up|bodyweight|push|bw|1|2.5|ch|tr,df,ab
+dip|Dip|bodyweight|push|bw|1|2.5|ch|tr,df
+assisted-dip|Assisted Dip Machine|machine|push|as|1|5|ch|tr,df
+ohp|Overhead Press|barbell|push|wr|1|2.5|df|ds,tr,tu
+push-press|Push Press|barbell|weightlifting|wr|1|2.5|df|tr,ds,qu,gl
+seated-db-press|Seated Dumbbell Shoulder Press|dumbbell|push|wr|2|2|df|ds,tr
+machine-shoulder-press|Machine Shoulder Press|machine|push|wr|1|2.5|df|ds,tr
+arnold-press|Arnold Press|dumbbell|push|wr|2|2|df|ds,tr
+cable-lateral-raise|Cable Lateral Raise|cable|push|wr|2|1.25|ds|tu
+db-lateral-raise|Dumbbell Lateral Raise|dumbbell|push|wr|2|1|ds|tu
+machine-lateral-raise|Machine Lateral Raise|machine|push|wr|1|2.5|ds|tu
+front-raise|Front Raise|dumbbell|push|wr|2|1|df|ds
+plate-front-raise|Plate Front Raise|other|push|wr|1|2.5|df|ds
+reverse-pec-deck|Reverse Pec Deck|machine|pull|wr|1|2.5|dr|mb,tm
+rear-delt-fly|Bent-over Rear Delt Fly|dumbbell|pull|wr|2|1|dr|mb,tm
+cable-rear-fly|Cable Rear Delt Fly|cable|pull|wr|2|1.25|dr|mb
+face-pull|Face Pull|cable|pull|wr|1|1.25|dr|mb,tm
+band-pull-apart|Band Pull-apart|other|pull|bw|1|0|dr|mb
+lat-pulldown|Lat Pulldown|cable|pull|wr|1|2.5|la|bi,br,mb,dr
+neutral-pulldown|Neutral Grip Lat Pulldown|cable|pull|wr|1|2.5|la|bi,br,mb
+single-arm-pulldown|Single Arm Lat Pulldown|cable|pull|wr|2|1.25|la|bi,br,mb
+straight-arm-pulldown|Straight Arm Pulldown|cable|pull|wr|1|1.25|la|tr,ab
+db-pullover|Dumbbell Pullover|dumbbell|pull|wr|1|2|la|ch,tr
+pull-up|Pull-up|bodyweight|pull|bw|1|2.5|la|bi,br,mb,fo
+chin-up|Chin-up|bodyweight|pull|bw|1|2.5|la|bi,br,mb
+assisted-pull-up|Assisted Pull-up Machine|machine|pull|as|1|5|la|bi,br,mb
+kipping-pull-up|Kipping Pull-up|bodyweight|gymnastics|bw|1|0|la|bi,br,ab,fo
+chest-to-bar|Chest-to-Bar Pull-up|bodyweight|gymnastics|bw|1|0|la|bi,br,mb,fo
+bar-muscle-up|Bar Muscle-up|bodyweight|gymnastics|bw|1|0|la|ch,tr,bi,br,ab
+ring-row|Ring Row|bodyweight|pull|bw|1|0|mb|la,tm,bi,br,dr
+inverted-row|Inverted Row|bodyweight|pull|bw|1|2.5|mb|la,tm,bi,br,dr
+chest-supported-row|Chest-Supported Row|machine|pull|wr|1|2.5|mb|la,tm,bi,br,dr
+chest-supported-db-row|Chest-Supported Dumbbell Row|dumbbell|pull|wr|2|2|mb|la,tm,bi,br,dr
+seated-cable-row|Seated Cable Row|cable|pull|wr|1|2.5|mb|la,tm,bi,br,dr
+db-row|One Arm Dumbbell Row|dumbbell|pull|wr|2|2|la|mb,bi,br,dr
+bb-row|Barbell Row|barbell|pull|wr|1|2.5|mb|la,tm,bi,br,lb,dr
+pendlay-row|Pendlay Row|barbell|pull|wr|1|2.5|mb|la,tm,bi,br,lb
+t-bar-row|T-Bar Row|machine|pull|wr|1|2.5|mb|la,tm,bi,br,lb
+shrug|Dumbbell Shrug|dumbbell|pull|wr|2|2|tu|fo
+bb-shrug|Barbell Shrug|barbell|pull|wr|1|5|tu|fo
+upright-row|Upright Row|cable|pull|wr|1|2.5|ds|tu,bi
+incline-db-curl|Incline Dumbbell Curl|dumbbell|arms|wr|2|1|bi|br,fo
+preacher-curl|Preacher Curl|machine|arms|wr|1|1.25|bi|br,fo
+hammer-curl|Hammer Curl|dumbbell|arms|wr|2|1|br,bi|fo
+rope-hammer-curl|Rope Hammer Curl|cable|arms|wr|1|1.25|br,bi|fo
+db-curl|Dumbbell Curl|dumbbell|arms|wr|2|1|bi|br,fo
+ez-curl|EZ Bar Curl|barbell|arms|wr|1|2.5|bi|br,fo
+cable-curl|Cable Curl|cable|arms|wr|1|1.25|bi|br,fo
+concentration-curl|Concentration Curl|dumbbell|arms|wr|2|1|bi|br,fo
+triceps-pushdown|Triceps Pushdown|cable|arms|wr|1|1.25|tr|
+overhead-cable-ext|Overhead Cable Triceps Extension|cable|arms|wr|1|1.25|tr|
+db-overhead-ext|Dumbbell Overhead Extension|dumbbell|arms|wr|1|2|tr|
+skullcrusher|Skullcrusher|barbell|arms|wr|1|2.5|tr|
+close-grip-bench|Close Grip Bench Press|barbell|push|wr|1|2.5|tr|ch,df
+cable-kickback|Cable Triceps Kickback|cable|arms|wr|2|1.25|tr|
+wrist-curl|Wrist Curl|dumbbell|arms|wr|2|1|fo|
+reverse-wrist-curl|Reverse Wrist Curl|dumbbell|arms|wr|2|1|fo|
+reverse-curl|Reverse Curl|barbell|arms|wr|1|2.5|fo,br|bi
+dead-hang|Dead Hang|bodyweight|grip|t|1|0|fo|la
+farmer-carry|Farmer Carry|dumbbell|carry|wd|2|2|fo|tu,ab,gl
+sandbag-carry|Sandbag Carry|other|carry|wd|1|5|ab|gl,qu,tu,fo
+cable-crunch|Cable Crunch|cable|core|wr|1|2.5|ab|
+machine-crunch|Machine Crunch|machine|core|wr|1|2.5|ab|
+hanging-leg-raise|Hanging Leg Raise|bodyweight|core|bw|1|0|ab|fo
+knee-raise|Hanging Knee Raise|bodyweight|core|bw|1|0|ab|fo
+toes-to-bar|Toes-to-Bar|bodyweight|gymnastics|bw|1|0|ab|la,fo
+plank|Plank|bodyweight|core|t|1|0|ab|gl
+side-plank|Side Plank|bodyweight|core|t|1|0|ab|gl
+dead-bug|Dead Bug|bodyweight|core|bw|1|0|ab|
+ghd-situp|GHD Sit-up|machine|core|bw|1|0|ab|qu
+sit-up|Sit-up|bodyweight|core|bw|1|0|ab|
+russian-twist|Russian Twist|bodyweight|core|bw|1|2.5|ab|
+cable-woodchop|Cable Woodchop|cable|core|wr|2|1.25|ab|
+pallof-press|Pallof Press|cable|core|wr|2|1.25|ab|
+back-squat|Back Squat|barbell|legs|wr|1|2.5|qu|gl,ha,lb
+front-squat|Front Squat|barbell|legs|wr|1|2.5|qu|gl,ab
+goblet-squat|Goblet Squat|kettlebell|legs|wr|1|4|qu|gl,ab
+overhead-squat|Overhead Squat|barbell|weightlifting|wr|1|2.5|qu|gl,df,ab
+leg-press|Leg Press|machine|legs|wr|1|5|qu|gl,ha
+hack-squat|Hack Squat|machine|legs|wr|1|5|qu|gl
+leg-extension|Leg Extension|machine|legs|wr|1|2.5|qu|
+bulgarian-split-squat|Bulgarian Split Squat|dumbbell|legs|wr|2|2|qu|gl,ha
+lunge|Walking Lunge|dumbbell|legs|wr|2|2|qu|gl,ha
+step-up|Step-up|dumbbell|legs|wr|2|2|qu|gl,ha
+deadlift|Deadlift|barbell|legs|wr|1|5|gl|ha,lb,mb,fo
+sumo-deadlift|Sumo Deadlift|barbell|legs|wr|1|5|gl|qu,ha,lb,fo
+trap-bar-deadlift|Trap Bar Deadlift|barbell|legs|wr|1|5|gl|qu,ha,lb,fo
+rdl|Romanian Deadlift|barbell|legs|wr|1|2.5|ha|gl,lb
+good-morning|Good Morning|barbell|legs|wr|1|2.5|ha|gl,lb
+lying-leg-curl|Lying Leg Curl|machine|legs|wr|1|2.5|ha|ca
+seated-leg-curl|Seated Leg Curl|machine|legs|wr|1|2.5|ha|ca
+nordic-curl|Nordic Curl|bodyweight|legs|bw|1|0|ha|gl
+hip-thrust|Hip Thrust|barbell|legs|wr|1|5|gl|ha
+glute-bridge|Glute Bridge|bodyweight|legs|bw|1|5|gl|ha
+back-extension|Back Extension|bodyweight|legs|bw|1|2.5|lb|gl,ha
+standing-calf-raise|Standing Calf Raise|machine|legs|wr|1|5|ca|
+seated-calf-raise|Seated Calf Raise|machine|legs|wr|1|2.5|ca|
+snatch|Snatch|barbell|weightlifting|wr|1|2.5|gl|qu,tu,df,ha,lb
+power-snatch|Power Snatch|barbell|weightlifting|wr|1|2.5|gl|tu,df,qu,ha
+clean|Clean|barbell|weightlifting|wr|1|2.5|gl|qu,tu,ha,lb
+power-clean|Power Clean|barbell|weightlifting|wr|1|2.5|gl|tu,qu,ha,lb
+clean-and-jerk|Clean and Jerk|barbell|weightlifting|wr|1|2.5|gl|qu,df,tr,tu
+push-jerk|Push Jerk|barbell|weightlifting|wr|1|2.5|df|qu,tr,gl
+thruster|Thruster|barbell|weightlifting|wr|1|2.5|qu|df,gl,tr
+db-snatch|Dumbbell Snatch|dumbbell|weightlifting|wr|1|2.5|gl|df,tu,qu
+wall-ball|Wall Ball|other|metcon|wr|1|1|qu|df,gl,tr
+kb-swing|Kettlebell Swing|kettlebell|metcon|wr|1|4|gl|ha,lb,df
+turkish-get-up|Turkish Get-up|kettlebell|core|wr|2|4|ab|df,gl
+burpee|Burpee|bodyweight|metcon|bw|1|0|ch|qu,ab,df
+box-jump|Box Jump|bodyweight|metcon|bw|1|0|qu|gl,ca
+double-under|Double Under|bodyweight|metcon|bw|1|0|ca|fo
+handstand-push-up|Handstand Push-up|bodyweight|gymnastics|bw|1|0|df|tr,ds,tu
+rope-climb|Rope Climb|bodyweight|gymnastics|bw|1|0|la|bi,br,fo,ab
+sled-push|Sled Push|other|metcon|wd|1|5|qu|gl,ca
+row-erg|Row Erg|cardio|cardio|dt|1|0|mb|la,qu,ha
+ski-erg|Ski Erg|cardio|cardio|dt|1|0|la|tr,ab
+assault-bike|Assault Bike|cardio|cardio|dt|1|0|qu|df,ha
+run|Beh|cardio|cardio|dt|1|0|qu|ha,ca,gl
+stairs|Beh do schodov|cardio|cardio|dt|1|0|qu|gl,ca$t$, E'\n') l;
+insert into public.exercises (id, name, equipment, category, measure, sides, increment_kg) select f[1], f[2], f[3], f[4], f[5], f[6]::smallint, f[7]::numeric from s
+on conflict (id) do update set name = excluded.name, equipment = excluded.equipment, category = excluded.category, measure = excluded.measure, sides = excluded.sides, increment_kg = excluded.increment_kg where exercises.user_id is null;
 delete from public.exercise_muscles where user_id is null;
-insert into public.exercise_muscles (id, exercise_id, muscle_id, role) values
-  ('incline-db-press:cu', 'incline-db-press', 'cu', 'primary'),
-  ('incline-db-press:df', 'incline-db-press', 'df', 'secondary'),
-  ('incline-db-press:tr', 'incline-db-press', 'tr', 'secondary'),
-  ('flat-db-press:ch', 'flat-db-press', 'ch', 'primary'),
-  ('flat-db-press:df', 'flat-db-press', 'df', 'secondary'),
-  ('flat-db-press:tr', 'flat-db-press', 'tr', 'secondary'),
-  ('bench-press:ch', 'bench-press', 'ch', 'primary'),
-  ('bench-press:df', 'bench-press', 'df', 'secondary'),
-  ('bench-press:tr', 'bench-press', 'tr', 'secondary'),
-  ('incline-bb-press:cu', 'incline-bb-press', 'cu', 'primary'),
-  ('incline-bb-press:df', 'incline-bb-press', 'df', 'secondary'),
-  ('incline-bb-press:tr', 'incline-bb-press', 'tr', 'secondary'),
-  ('decline-press:ch', 'decline-press', 'ch', 'primary'),
-  ('decline-press:tr', 'decline-press', 'tr', 'secondary'),
-  ('decline-press:df', 'decline-press', 'df', 'secondary'),
-  ('machine-chest-press:ch', 'machine-chest-press', 'ch', 'primary'),
-  ('machine-chest-press:df', 'machine-chest-press', 'df', 'secondary'),
-  ('machine-chest-press:tr', 'machine-chest-press', 'tr', 'secondary'),
-  ('incline-machine-press:cu', 'incline-machine-press', 'cu', 'primary'),
-  ('incline-machine-press:df', 'incline-machine-press', 'df', 'secondary'),
-  ('incline-machine-press:tr', 'incline-machine-press', 'tr', 'secondary'),
-  ('smith-incline-press:cu', 'smith-incline-press', 'cu', 'primary'),
-  ('smith-incline-press:df', 'smith-incline-press', 'df', 'secondary'),
-  ('smith-incline-press:tr', 'smith-incline-press', 'tr', 'secondary'),
-  ('pec-deck:ch', 'pec-deck', 'ch', 'primary'),
-  ('pec-deck:df', 'pec-deck', 'df', 'secondary'),
-  ('cable-fly:ch', 'cable-fly', 'ch', 'primary'),
-  ('cable-fly:df', 'cable-fly', 'df', 'secondary'),
-  ('low-cable-fly:cu', 'low-cable-fly', 'cu', 'primary'),
-  ('low-cable-fly:df', 'low-cable-fly', 'df', 'secondary'),
-  ('db-fly:ch', 'db-fly', 'ch', 'primary'),
-  ('db-fly:df', 'db-fly', 'df', 'secondary'),
-  ('push-up:ch', 'push-up', 'ch', 'primary'),
-  ('push-up:tr', 'push-up', 'tr', 'secondary'),
-  ('push-up:df', 'push-up', 'df', 'secondary'),
-  ('push-up:ab', 'push-up', 'ab', 'secondary'),
-  ('ring-push-up:ch', 'ring-push-up', 'ch', 'primary'),
-  ('ring-push-up:tr', 'ring-push-up', 'tr', 'secondary'),
-  ('ring-push-up:df', 'ring-push-up', 'df', 'secondary'),
-  ('ring-push-up:ab', 'ring-push-up', 'ab', 'secondary'),
-  ('dip:ch', 'dip', 'ch', 'primary'),
-  ('dip:tr', 'dip', 'tr', 'secondary'),
-  ('dip:df', 'dip', 'df', 'secondary'),
-  ('assisted-dip:ch', 'assisted-dip', 'ch', 'primary'),
-  ('assisted-dip:tr', 'assisted-dip', 'tr', 'secondary'),
-  ('assisted-dip:df', 'assisted-dip', 'df', 'secondary'),
-  ('ohp:df', 'ohp', 'df', 'primary'),
-  ('ohp:ds', 'ohp', 'ds', 'secondary'),
-  ('ohp:tr', 'ohp', 'tr', 'secondary'),
-  ('ohp:tu', 'ohp', 'tu', 'secondary'),
-  ('push-press:df', 'push-press', 'df', 'primary'),
-  ('push-press:tr', 'push-press', 'tr', 'secondary'),
-  ('push-press:ds', 'push-press', 'ds', 'secondary'),
-  ('push-press:qu', 'push-press', 'qu', 'secondary'),
-  ('push-press:gl', 'push-press', 'gl', 'secondary'),
-  ('seated-db-press:df', 'seated-db-press', 'df', 'primary'),
-  ('seated-db-press:ds', 'seated-db-press', 'ds', 'secondary'),
-  ('seated-db-press:tr', 'seated-db-press', 'tr', 'secondary'),
-  ('machine-shoulder-press:df', 'machine-shoulder-press', 'df', 'primary'),
-  ('machine-shoulder-press:ds', 'machine-shoulder-press', 'ds', 'secondary'),
-  ('machine-shoulder-press:tr', 'machine-shoulder-press', 'tr', 'secondary'),
-  ('arnold-press:df', 'arnold-press', 'df', 'primary'),
-  ('arnold-press:ds', 'arnold-press', 'ds', 'secondary'),
-  ('arnold-press:tr', 'arnold-press', 'tr', 'secondary'),
-  ('cable-lateral-raise:ds', 'cable-lateral-raise', 'ds', 'primary'),
-  ('cable-lateral-raise:tu', 'cable-lateral-raise', 'tu', 'secondary'),
-  ('db-lateral-raise:ds', 'db-lateral-raise', 'ds', 'primary'),
-  ('db-lateral-raise:tu', 'db-lateral-raise', 'tu', 'secondary'),
-  ('machine-lateral-raise:ds', 'machine-lateral-raise', 'ds', 'primary'),
-  ('machine-lateral-raise:tu', 'machine-lateral-raise', 'tu', 'secondary'),
-  ('front-raise:df', 'front-raise', 'df', 'primary'),
-  ('front-raise:ds', 'front-raise', 'ds', 'secondary'),
-  ('plate-front-raise:df', 'plate-front-raise', 'df', 'primary'),
-  ('plate-front-raise:ds', 'plate-front-raise', 'ds', 'secondary'),
-  ('reverse-pec-deck:dr', 'reverse-pec-deck', 'dr', 'primary'),
-  ('reverse-pec-deck:mb', 'reverse-pec-deck', 'mb', 'secondary'),
-  ('reverse-pec-deck:tm', 'reverse-pec-deck', 'tm', 'secondary'),
-  ('rear-delt-fly:dr', 'rear-delt-fly', 'dr', 'primary'),
-  ('rear-delt-fly:mb', 'rear-delt-fly', 'mb', 'secondary'),
-  ('rear-delt-fly:tm', 'rear-delt-fly', 'tm', 'secondary'),
-  ('cable-rear-fly:dr', 'cable-rear-fly', 'dr', 'primary'),
-  ('cable-rear-fly:mb', 'cable-rear-fly', 'mb', 'secondary'),
-  ('face-pull:dr', 'face-pull', 'dr', 'primary'),
-  ('face-pull:mb', 'face-pull', 'mb', 'secondary'),
-  ('face-pull:tm', 'face-pull', 'tm', 'secondary'),
-  ('band-pull-apart:dr', 'band-pull-apart', 'dr', 'primary'),
-  ('band-pull-apart:mb', 'band-pull-apart', 'mb', 'secondary'),
-  ('lat-pulldown:la', 'lat-pulldown', 'la', 'primary'),
-  ('lat-pulldown:bi', 'lat-pulldown', 'bi', 'secondary'),
-  ('lat-pulldown:br', 'lat-pulldown', 'br', 'secondary'),
-  ('lat-pulldown:mb', 'lat-pulldown', 'mb', 'secondary'),
-  ('lat-pulldown:dr', 'lat-pulldown', 'dr', 'secondary'),
-  ('neutral-pulldown:la', 'neutral-pulldown', 'la', 'primary'),
-  ('neutral-pulldown:bi', 'neutral-pulldown', 'bi', 'secondary'),
-  ('neutral-pulldown:br', 'neutral-pulldown', 'br', 'secondary'),
-  ('neutral-pulldown:mb', 'neutral-pulldown', 'mb', 'secondary'),
-  ('single-arm-pulldown:la', 'single-arm-pulldown', 'la', 'primary'),
-  ('single-arm-pulldown:bi', 'single-arm-pulldown', 'bi', 'secondary'),
-  ('single-arm-pulldown:br', 'single-arm-pulldown', 'br', 'secondary'),
-  ('single-arm-pulldown:mb', 'single-arm-pulldown', 'mb', 'secondary'),
-  ('straight-arm-pulldown:la', 'straight-arm-pulldown', 'la', 'primary'),
-  ('straight-arm-pulldown:tr', 'straight-arm-pulldown', 'tr', 'secondary'),
-  ('straight-arm-pulldown:ab', 'straight-arm-pulldown', 'ab', 'secondary'),
-  ('db-pullover:la', 'db-pullover', 'la', 'primary'),
-  ('db-pullover:ch', 'db-pullover', 'ch', 'secondary'),
-  ('db-pullover:tr', 'db-pullover', 'tr', 'secondary'),
-  ('pull-up:la', 'pull-up', 'la', 'primary'),
-  ('pull-up:bi', 'pull-up', 'bi', 'secondary'),
-  ('pull-up:br', 'pull-up', 'br', 'secondary'),
-  ('pull-up:mb', 'pull-up', 'mb', 'secondary'),
-  ('pull-up:fo', 'pull-up', 'fo', 'secondary'),
-  ('chin-up:la', 'chin-up', 'la', 'primary'),
-  ('chin-up:bi', 'chin-up', 'bi', 'secondary'),
-  ('chin-up:br', 'chin-up', 'br', 'secondary'),
-  ('chin-up:mb', 'chin-up', 'mb', 'secondary'),
-  ('assisted-pull-up:la', 'assisted-pull-up', 'la', 'primary'),
-  ('assisted-pull-up:bi', 'assisted-pull-up', 'bi', 'secondary'),
-  ('assisted-pull-up:br', 'assisted-pull-up', 'br', 'secondary'),
-  ('assisted-pull-up:mb', 'assisted-pull-up', 'mb', 'secondary'),
-  ('kipping-pull-up:la', 'kipping-pull-up', 'la', 'primary'),
-  ('kipping-pull-up:bi', 'kipping-pull-up', 'bi', 'secondary'),
-  ('kipping-pull-up:br', 'kipping-pull-up', 'br', 'secondary'),
-  ('kipping-pull-up:ab', 'kipping-pull-up', 'ab', 'secondary'),
-  ('kipping-pull-up:fo', 'kipping-pull-up', 'fo', 'secondary'),
-  ('chest-to-bar:la', 'chest-to-bar', 'la', 'primary'),
-  ('chest-to-bar:bi', 'chest-to-bar', 'bi', 'secondary'),
-  ('chest-to-bar:br', 'chest-to-bar', 'br', 'secondary'),
-  ('chest-to-bar:mb', 'chest-to-bar', 'mb', 'secondary'),
-  ('chest-to-bar:fo', 'chest-to-bar', 'fo', 'secondary'),
-  ('bar-muscle-up:la', 'bar-muscle-up', 'la', 'primary'),
-  ('bar-muscle-up:ch', 'bar-muscle-up', 'ch', 'secondary'),
-  ('bar-muscle-up:tr', 'bar-muscle-up', 'tr', 'secondary'),
-  ('bar-muscle-up:bi', 'bar-muscle-up', 'bi', 'secondary'),
-  ('bar-muscle-up:br', 'bar-muscle-up', 'br', 'secondary'),
-  ('bar-muscle-up:ab', 'bar-muscle-up', 'ab', 'secondary'),
-  ('ring-row:mb', 'ring-row', 'mb', 'primary'),
-  ('ring-row:la', 'ring-row', 'la', 'secondary'),
-  ('ring-row:tm', 'ring-row', 'tm', 'secondary'),
-  ('ring-row:bi', 'ring-row', 'bi', 'secondary'),
-  ('ring-row:br', 'ring-row', 'br', 'secondary'),
-  ('ring-row:dr', 'ring-row', 'dr', 'secondary'),
-  ('inverted-row:mb', 'inverted-row', 'mb', 'primary'),
-  ('inverted-row:la', 'inverted-row', 'la', 'secondary'),
-  ('inverted-row:tm', 'inverted-row', 'tm', 'secondary'),
-  ('inverted-row:bi', 'inverted-row', 'bi', 'secondary'),
-  ('inverted-row:br', 'inverted-row', 'br', 'secondary'),
-  ('inverted-row:dr', 'inverted-row', 'dr', 'secondary'),
-  ('chest-supported-row:mb', 'chest-supported-row', 'mb', 'primary'),
-  ('chest-supported-row:la', 'chest-supported-row', 'la', 'secondary'),
-  ('chest-supported-row:tm', 'chest-supported-row', 'tm', 'secondary'),
-  ('chest-supported-row:bi', 'chest-supported-row', 'bi', 'secondary'),
-  ('chest-supported-row:br', 'chest-supported-row', 'br', 'secondary'),
-  ('chest-supported-row:dr', 'chest-supported-row', 'dr', 'secondary'),
-  ('chest-supported-db-row:mb', 'chest-supported-db-row', 'mb', 'primary'),
-  ('chest-supported-db-row:la', 'chest-supported-db-row', 'la', 'secondary'),
-  ('chest-supported-db-row:tm', 'chest-supported-db-row', 'tm', 'secondary'),
-  ('chest-supported-db-row:bi', 'chest-supported-db-row', 'bi', 'secondary'),
-  ('chest-supported-db-row:br', 'chest-supported-db-row', 'br', 'secondary'),
-  ('chest-supported-db-row:dr', 'chest-supported-db-row', 'dr', 'secondary'),
-  ('seated-cable-row:mb', 'seated-cable-row', 'mb', 'primary'),
-  ('seated-cable-row:la', 'seated-cable-row', 'la', 'secondary'),
-  ('seated-cable-row:tm', 'seated-cable-row', 'tm', 'secondary'),
-  ('seated-cable-row:bi', 'seated-cable-row', 'bi', 'secondary'),
-  ('seated-cable-row:br', 'seated-cable-row', 'br', 'secondary'),
-  ('seated-cable-row:dr', 'seated-cable-row', 'dr', 'secondary'),
-  ('db-row:la', 'db-row', 'la', 'primary'),
-  ('db-row:mb', 'db-row', 'mb', 'secondary'),
-  ('db-row:bi', 'db-row', 'bi', 'secondary'),
-  ('db-row:br', 'db-row', 'br', 'secondary'),
-  ('db-row:dr', 'db-row', 'dr', 'secondary'),
-  ('bb-row:mb', 'bb-row', 'mb', 'primary'),
-  ('bb-row:la', 'bb-row', 'la', 'secondary'),
-  ('bb-row:tm', 'bb-row', 'tm', 'secondary'),
-  ('bb-row:bi', 'bb-row', 'bi', 'secondary'),
-  ('bb-row:br', 'bb-row', 'br', 'secondary'),
-  ('bb-row:lb', 'bb-row', 'lb', 'secondary'),
-  ('bb-row:dr', 'bb-row', 'dr', 'secondary'),
-  ('pendlay-row:mb', 'pendlay-row', 'mb', 'primary'),
-  ('pendlay-row:la', 'pendlay-row', 'la', 'secondary'),
-  ('pendlay-row:tm', 'pendlay-row', 'tm', 'secondary'),
-  ('pendlay-row:bi', 'pendlay-row', 'bi', 'secondary'),
-  ('pendlay-row:br', 'pendlay-row', 'br', 'secondary'),
-  ('pendlay-row:lb', 'pendlay-row', 'lb', 'secondary'),
-  ('t-bar-row:mb', 't-bar-row', 'mb', 'primary'),
-  ('t-bar-row:la', 't-bar-row', 'la', 'secondary'),
-  ('t-bar-row:tm', 't-bar-row', 'tm', 'secondary'),
-  ('t-bar-row:bi', 't-bar-row', 'bi', 'secondary'),
-  ('t-bar-row:br', 't-bar-row', 'br', 'secondary'),
-  ('t-bar-row:lb', 't-bar-row', 'lb', 'secondary'),
-  ('shrug:tu', 'shrug', 'tu', 'primary'),
-  ('shrug:fo', 'shrug', 'fo', 'secondary'),
-  ('bb-shrug:tu', 'bb-shrug', 'tu', 'primary'),
-  ('bb-shrug:fo', 'bb-shrug', 'fo', 'secondary'),
-  ('upright-row:ds', 'upright-row', 'ds', 'primary'),
-  ('upright-row:tu', 'upright-row', 'tu', 'secondary'),
-  ('upright-row:bi', 'upright-row', 'bi', 'secondary'),
-  ('incline-db-curl:bi', 'incline-db-curl', 'bi', 'primary'),
-  ('incline-db-curl:br', 'incline-db-curl', 'br', 'secondary'),
-  ('incline-db-curl:fo', 'incline-db-curl', 'fo', 'secondary'),
-  ('preacher-curl:bi', 'preacher-curl', 'bi', 'primary'),
-  ('preacher-curl:br', 'preacher-curl', 'br', 'secondary'),
-  ('preacher-curl:fo', 'preacher-curl', 'fo', 'secondary'),
-  ('hammer-curl:br', 'hammer-curl', 'br', 'primary'),
-  ('hammer-curl:bi', 'hammer-curl', 'bi', 'primary'),
-  ('hammer-curl:fo', 'hammer-curl', 'fo', 'secondary'),
-  ('rope-hammer-curl:br', 'rope-hammer-curl', 'br', 'primary'),
-  ('rope-hammer-curl:bi', 'rope-hammer-curl', 'bi', 'primary'),
-  ('rope-hammer-curl:fo', 'rope-hammer-curl', 'fo', 'secondary'),
-  ('db-curl:bi', 'db-curl', 'bi', 'primary'),
-  ('db-curl:br', 'db-curl', 'br', 'secondary'),
-  ('db-curl:fo', 'db-curl', 'fo', 'secondary'),
-  ('ez-curl:bi', 'ez-curl', 'bi', 'primary'),
-  ('ez-curl:br', 'ez-curl', 'br', 'secondary'),
-  ('ez-curl:fo', 'ez-curl', 'fo', 'secondary'),
-  ('cable-curl:bi', 'cable-curl', 'bi', 'primary'),
-  ('cable-curl:br', 'cable-curl', 'br', 'secondary'),
-  ('cable-curl:fo', 'cable-curl', 'fo', 'secondary'),
-  ('concentration-curl:bi', 'concentration-curl', 'bi', 'primary'),
-  ('concentration-curl:br', 'concentration-curl', 'br', 'secondary'),
-  ('concentration-curl:fo', 'concentration-curl', 'fo', 'secondary'),
-  ('triceps-pushdown:tr', 'triceps-pushdown', 'tr', 'primary'),
-  ('overhead-cable-ext:tr', 'overhead-cable-ext', 'tr', 'primary'),
-  ('db-overhead-ext:tr', 'db-overhead-ext', 'tr', 'primary'),
-  ('skullcrusher:tr', 'skullcrusher', 'tr', 'primary'),
-  ('close-grip-bench:tr', 'close-grip-bench', 'tr', 'primary'),
-  ('close-grip-bench:ch', 'close-grip-bench', 'ch', 'secondary'),
-  ('close-grip-bench:df', 'close-grip-bench', 'df', 'secondary'),
-  ('cable-kickback:tr', 'cable-kickback', 'tr', 'primary'),
-  ('wrist-curl:fo', 'wrist-curl', 'fo', 'primary'),
-  ('reverse-wrist-curl:fo', 'reverse-wrist-curl', 'fo', 'primary'),
-  ('reverse-curl:fo', 'reverse-curl', 'fo', 'primary'),
-  ('reverse-curl:br', 'reverse-curl', 'br', 'primary'),
-  ('reverse-curl:bi', 'reverse-curl', 'bi', 'secondary'),
-  ('dead-hang:fo', 'dead-hang', 'fo', 'primary'),
-  ('dead-hang:la', 'dead-hang', 'la', 'secondary'),
-  ('farmer-carry:fo', 'farmer-carry', 'fo', 'primary'),
-  ('farmer-carry:tu', 'farmer-carry', 'tu', 'secondary'),
-  ('farmer-carry:ab', 'farmer-carry', 'ab', 'secondary'),
-  ('farmer-carry:gl', 'farmer-carry', 'gl', 'secondary'),
-  ('sandbag-carry:ab', 'sandbag-carry', 'ab', 'primary'),
-  ('sandbag-carry:gl', 'sandbag-carry', 'gl', 'secondary'),
-  ('sandbag-carry:qu', 'sandbag-carry', 'qu', 'secondary'),
-  ('sandbag-carry:tu', 'sandbag-carry', 'tu', 'secondary'),
-  ('sandbag-carry:fo', 'sandbag-carry', 'fo', 'secondary'),
-  ('cable-crunch:ab', 'cable-crunch', 'ab', 'primary'),
-  ('machine-crunch:ab', 'machine-crunch', 'ab', 'primary'),
-  ('hanging-leg-raise:ab', 'hanging-leg-raise', 'ab', 'primary'),
-  ('hanging-leg-raise:fo', 'hanging-leg-raise', 'fo', 'secondary'),
-  ('knee-raise:ab', 'knee-raise', 'ab', 'primary'),
-  ('knee-raise:fo', 'knee-raise', 'fo', 'secondary'),
-  ('toes-to-bar:ab', 'toes-to-bar', 'ab', 'primary'),
-  ('toes-to-bar:la', 'toes-to-bar', 'la', 'secondary'),
-  ('toes-to-bar:fo', 'toes-to-bar', 'fo', 'secondary'),
-  ('plank:ab', 'plank', 'ab', 'primary'),
-  ('plank:gl', 'plank', 'gl', 'secondary'),
-  ('side-plank:ab', 'side-plank', 'ab', 'primary'),
-  ('side-plank:gl', 'side-plank', 'gl', 'secondary'),
-  ('dead-bug:ab', 'dead-bug', 'ab', 'primary'),
-  ('ghd-situp:ab', 'ghd-situp', 'ab', 'primary'),
-  ('ghd-situp:qu', 'ghd-situp', 'qu', 'secondary'),
-  ('sit-up:ab', 'sit-up', 'ab', 'primary'),
-  ('russian-twist:ab', 'russian-twist', 'ab', 'primary'),
-  ('cable-woodchop:ab', 'cable-woodchop', 'ab', 'primary'),
-  ('pallof-press:ab', 'pallof-press', 'ab', 'primary'),
-  ('back-squat:qu', 'back-squat', 'qu', 'primary'),
-  ('back-squat:gl', 'back-squat', 'gl', 'secondary'),
-  ('back-squat:ha', 'back-squat', 'ha', 'secondary'),
-  ('back-squat:lb', 'back-squat', 'lb', 'secondary'),
-  ('front-squat:qu', 'front-squat', 'qu', 'primary'),
-  ('front-squat:gl', 'front-squat', 'gl', 'secondary'),
-  ('front-squat:ab', 'front-squat', 'ab', 'secondary'),
-  ('goblet-squat:qu', 'goblet-squat', 'qu', 'primary'),
-  ('goblet-squat:gl', 'goblet-squat', 'gl', 'secondary'),
-  ('goblet-squat:ab', 'goblet-squat', 'ab', 'secondary'),
-  ('overhead-squat:qu', 'overhead-squat', 'qu', 'primary'),
-  ('overhead-squat:gl', 'overhead-squat', 'gl', 'secondary'),
-  ('overhead-squat:df', 'overhead-squat', 'df', 'secondary'),
-  ('overhead-squat:ab', 'overhead-squat', 'ab', 'secondary'),
-  ('leg-press:qu', 'leg-press', 'qu', 'primary'),
-  ('leg-press:gl', 'leg-press', 'gl', 'secondary'),
-  ('leg-press:ha', 'leg-press', 'ha', 'secondary'),
-  ('hack-squat:qu', 'hack-squat', 'qu', 'primary'),
-  ('hack-squat:gl', 'hack-squat', 'gl', 'secondary'),
-  ('leg-extension:qu', 'leg-extension', 'qu', 'primary'),
-  ('bulgarian-split-squat:qu', 'bulgarian-split-squat', 'qu', 'primary'),
-  ('bulgarian-split-squat:gl', 'bulgarian-split-squat', 'gl', 'secondary'),
-  ('bulgarian-split-squat:ha', 'bulgarian-split-squat', 'ha', 'secondary'),
-  ('lunge:qu', 'lunge', 'qu', 'primary'),
-  ('lunge:gl', 'lunge', 'gl', 'secondary'),
-  ('lunge:ha', 'lunge', 'ha', 'secondary'),
-  ('step-up:qu', 'step-up', 'qu', 'primary'),
-  ('step-up:gl', 'step-up', 'gl', 'secondary'),
-  ('step-up:ha', 'step-up', 'ha', 'secondary'),
-  ('deadlift:gl', 'deadlift', 'gl', 'primary'),
-  ('deadlift:ha', 'deadlift', 'ha', 'secondary'),
-  ('deadlift:lb', 'deadlift', 'lb', 'secondary'),
-  ('deadlift:mb', 'deadlift', 'mb', 'secondary'),
-  ('deadlift:fo', 'deadlift', 'fo', 'secondary'),
-  ('sumo-deadlift:gl', 'sumo-deadlift', 'gl', 'primary'),
-  ('sumo-deadlift:qu', 'sumo-deadlift', 'qu', 'secondary'),
-  ('sumo-deadlift:ha', 'sumo-deadlift', 'ha', 'secondary'),
-  ('sumo-deadlift:lb', 'sumo-deadlift', 'lb', 'secondary'),
-  ('sumo-deadlift:fo', 'sumo-deadlift', 'fo', 'secondary'),
-  ('trap-bar-deadlift:gl', 'trap-bar-deadlift', 'gl', 'primary'),
-  ('trap-bar-deadlift:qu', 'trap-bar-deadlift', 'qu', 'secondary'),
-  ('trap-bar-deadlift:ha', 'trap-bar-deadlift', 'ha', 'secondary'),
-  ('trap-bar-deadlift:lb', 'trap-bar-deadlift', 'lb', 'secondary'),
-  ('trap-bar-deadlift:fo', 'trap-bar-deadlift', 'fo', 'secondary'),
-  ('rdl:ha', 'rdl', 'ha', 'primary'),
-  ('rdl:gl', 'rdl', 'gl', 'secondary'),
-  ('rdl:lb', 'rdl', 'lb', 'secondary'),
-  ('good-morning:ha', 'good-morning', 'ha', 'primary'),
-  ('good-morning:gl', 'good-morning', 'gl', 'secondary'),
-  ('good-morning:lb', 'good-morning', 'lb', 'secondary'),
-  ('lying-leg-curl:ha', 'lying-leg-curl', 'ha', 'primary'),
-  ('lying-leg-curl:ca', 'lying-leg-curl', 'ca', 'secondary'),
-  ('seated-leg-curl:ha', 'seated-leg-curl', 'ha', 'primary'),
-  ('seated-leg-curl:ca', 'seated-leg-curl', 'ca', 'secondary'),
-  ('nordic-curl:ha', 'nordic-curl', 'ha', 'primary'),
-  ('nordic-curl:gl', 'nordic-curl', 'gl', 'secondary'),
-  ('hip-thrust:gl', 'hip-thrust', 'gl', 'primary'),
-  ('hip-thrust:ha', 'hip-thrust', 'ha', 'secondary'),
-  ('glute-bridge:gl', 'glute-bridge', 'gl', 'primary'),
-  ('glute-bridge:ha', 'glute-bridge', 'ha', 'secondary'),
-  ('back-extension:lb', 'back-extension', 'lb', 'primary'),
-  ('back-extension:gl', 'back-extension', 'gl', 'secondary'),
-  ('back-extension:ha', 'back-extension', 'ha', 'secondary'),
-  ('standing-calf-raise:ca', 'standing-calf-raise', 'ca', 'primary'),
-  ('seated-calf-raise:ca', 'seated-calf-raise', 'ca', 'primary'),
-  ('snatch:gl', 'snatch', 'gl', 'primary'),
-  ('snatch:qu', 'snatch', 'qu', 'secondary'),
-  ('snatch:tu', 'snatch', 'tu', 'secondary'),
-  ('snatch:df', 'snatch', 'df', 'secondary'),
-  ('snatch:ha', 'snatch', 'ha', 'secondary'),
-  ('snatch:lb', 'snatch', 'lb', 'secondary'),
-  ('power-snatch:gl', 'power-snatch', 'gl', 'primary'),
-  ('power-snatch:tu', 'power-snatch', 'tu', 'secondary'),
-  ('power-snatch:df', 'power-snatch', 'df', 'secondary'),
-  ('power-snatch:qu', 'power-snatch', 'qu', 'secondary'),
-  ('power-snatch:ha', 'power-snatch', 'ha', 'secondary'),
-  ('clean:gl', 'clean', 'gl', 'primary'),
-  ('clean:qu', 'clean', 'qu', 'secondary'),
-  ('clean:tu', 'clean', 'tu', 'secondary'),
-  ('clean:ha', 'clean', 'ha', 'secondary'),
-  ('clean:lb', 'clean', 'lb', 'secondary'),
-  ('power-clean:gl', 'power-clean', 'gl', 'primary'),
-  ('power-clean:tu', 'power-clean', 'tu', 'secondary'),
-  ('power-clean:qu', 'power-clean', 'qu', 'secondary'),
-  ('power-clean:ha', 'power-clean', 'ha', 'secondary'),
-  ('power-clean:lb', 'power-clean', 'lb', 'secondary'),
-  ('clean-and-jerk:gl', 'clean-and-jerk', 'gl', 'primary'),
-  ('clean-and-jerk:qu', 'clean-and-jerk', 'qu', 'secondary'),
-  ('clean-and-jerk:df', 'clean-and-jerk', 'df', 'secondary'),
-  ('clean-and-jerk:tr', 'clean-and-jerk', 'tr', 'secondary'),
-  ('clean-and-jerk:tu', 'clean-and-jerk', 'tu', 'secondary'),
-  ('push-jerk:df', 'push-jerk', 'df', 'primary'),
-  ('push-jerk:qu', 'push-jerk', 'qu', 'secondary'),
-  ('push-jerk:tr', 'push-jerk', 'tr', 'secondary'),
-  ('push-jerk:gl', 'push-jerk', 'gl', 'secondary'),
-  ('thruster:qu', 'thruster', 'qu', 'primary'),
-  ('thruster:df', 'thruster', 'df', 'secondary'),
-  ('thruster:gl', 'thruster', 'gl', 'secondary'),
-  ('thruster:tr', 'thruster', 'tr', 'secondary'),
-  ('db-snatch:gl', 'db-snatch', 'gl', 'primary'),
-  ('db-snatch:df', 'db-snatch', 'df', 'secondary'),
-  ('db-snatch:tu', 'db-snatch', 'tu', 'secondary'),
-  ('db-snatch:qu', 'db-snatch', 'qu', 'secondary'),
-  ('wall-ball:qu', 'wall-ball', 'qu', 'primary'),
-  ('wall-ball:df', 'wall-ball', 'df', 'secondary'),
-  ('wall-ball:gl', 'wall-ball', 'gl', 'secondary'),
-  ('wall-ball:tr', 'wall-ball', 'tr', 'secondary'),
-  ('kb-swing:gl', 'kb-swing', 'gl', 'primary'),
-  ('kb-swing:ha', 'kb-swing', 'ha', 'secondary'),
-  ('kb-swing:lb', 'kb-swing', 'lb', 'secondary'),
-  ('kb-swing:df', 'kb-swing', 'df', 'secondary'),
-  ('turkish-get-up:ab', 'turkish-get-up', 'ab', 'primary'),
-  ('turkish-get-up:df', 'turkish-get-up', 'df', 'secondary'),
-  ('turkish-get-up:gl', 'turkish-get-up', 'gl', 'secondary'),
-  ('burpee:ch', 'burpee', 'ch', 'primary'),
-  ('burpee:qu', 'burpee', 'qu', 'secondary'),
-  ('burpee:ab', 'burpee', 'ab', 'secondary'),
-  ('burpee:df', 'burpee', 'df', 'secondary'),
-  ('box-jump:qu', 'box-jump', 'qu', 'primary'),
-  ('box-jump:gl', 'box-jump', 'gl', 'secondary'),
-  ('box-jump:ca', 'box-jump', 'ca', 'secondary'),
-  ('double-under:ca', 'double-under', 'ca', 'primary'),
-  ('double-under:fo', 'double-under', 'fo', 'secondary'),
-  ('handstand-push-up:df', 'handstand-push-up', 'df', 'primary'),
-  ('handstand-push-up:tr', 'handstand-push-up', 'tr', 'secondary'),
-  ('handstand-push-up:ds', 'handstand-push-up', 'ds', 'secondary'),
-  ('handstand-push-up:tu', 'handstand-push-up', 'tu', 'secondary'),
-  ('rope-climb:la', 'rope-climb', 'la', 'primary'),
-  ('rope-climb:bi', 'rope-climb', 'bi', 'secondary'),
-  ('rope-climb:br', 'rope-climb', 'br', 'secondary'),
-  ('rope-climb:fo', 'rope-climb', 'fo', 'secondary'),
-  ('rope-climb:ab', 'rope-climb', 'ab', 'secondary'),
-  ('sled-push:qu', 'sled-push', 'qu', 'primary'),
-  ('sled-push:gl', 'sled-push', 'gl', 'secondary'),
-  ('sled-push:ca', 'sled-push', 'ca', 'secondary'),
-  ('row-erg:mb', 'row-erg', 'mb', 'primary'),
-  ('row-erg:la', 'row-erg', 'la', 'secondary'),
-  ('row-erg:qu', 'row-erg', 'qu', 'secondary'),
-  ('row-erg:ha', 'row-erg', 'ha', 'secondary'),
-  ('ski-erg:la', 'ski-erg', 'la', 'primary'),
-  ('ski-erg:tr', 'ski-erg', 'tr', 'secondary'),
-  ('ski-erg:ab', 'ski-erg', 'ab', 'secondary'),
-  ('assault-bike:qu', 'assault-bike', 'qu', 'primary'),
-  ('assault-bike:df', 'assault-bike', 'df', 'secondary'),
-  ('assault-bike:ha', 'assault-bike', 'ha', 'secondary'),
-  ('run:qu', 'run', 'qu', 'primary'),
-  ('run:ha', 'run', 'ha', 'secondary'),
-  ('run:ca', 'run', 'ca', 'secondary'),
-  ('run:gl', 'run', 'gl', 'secondary'),
-  ('stairs:qu', 'stairs', 'qu', 'primary'),
-  ('stairs:gl', 'stairs', 'gl', 'secondary'),
-  ('stairs:ca', 'stairs', 'ca', 'secondary');
+insert into public.exercise_muscles (id, exercise_id, muscle_id, role) select f[1] || ':' || m, f[1], m, 'primary' from s, string_to_table(f[8], ',') m where m <> ''
+union all select f[1] || ':' || m, f[1], m, 'secondary' from s, string_to_table(f[9], ',') m where m <> '';
+drop table s;

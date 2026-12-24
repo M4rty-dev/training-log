@@ -1,4 +1,4 @@
-import type { PlanDay, Template, TemplateExercise } from '../db/types'
+import type { Event, PlanDay, Template, TemplateExercise } from '../db/types'
 
 /** Predvolený týždeň zo zadania. Id sú pevné, aby sa na dvoch zariadeniach nevytvoril dvakrát. */
 const T: [string, string, string, [string, number, number, number, number, number][]][] = [
@@ -15,3 +15,6 @@ const old = { updated_at: '2020-01-01T00:00:00.000Z', deleted: false, dirty: 1 a
 export const seedTemplates: Template[] = T.map(([id, name, note], sort) => ({ id, name, note, sort, ...old }))
 export const seedTemplateExercises: TemplateExercise[] = T.flatMap(([id, , , ex]) => ex.map(([exercise_id, sets, rep_min, rep_max, target_rir, rest_s], position) => ({ id: `${id}-${position + 1}`, template_id: id, exercise_id, position, sets, rep_min, rep_max, target_rir, rest_s, superset: false, note: '', ...old })))
 export const seedPlanDays: PlanDay[] = D.map(([weekday, sport, title, template_id, optional], i) => ({ id: `day-${i + 1}`, weekday, position: i, sport, title, template_id, optional, ...old }))
+
+/** Súťaž zo zadania. */
+export const seedEvents: Event[] = [{ id: 'polus-2027', title: 'Polus Tower Run', held_on: '2027-01-28', place: '', discipline: 'stairs', floors: 19, previous_s: 311, goal_s: 240, result_s: null, taper_days: 5, note: '', ...old }]

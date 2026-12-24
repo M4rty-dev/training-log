@@ -1,0 +1,15 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useState } from 'react'
+import type { Exercise } from '../data/exercises'
+import { db, patch } from '../db/db'
+import type { WorkoutExercise } from '../db/types'
+import { addSet, setsOf } from '../db/workout'
+import { num } from '../logic/format'
+import { spoken } from '../logic/spoken'
+import { Row, Sheet } from './kit'
+
+/** Diktuje sa mikrofónom na klávesnici, ten na iPhone funguje aj v appke na ploche. */
+export const Dictate = ({ we, onClose }: { we: WorkoutExercise; onClose: () => void }) => { const [t, set] = useState(''), r = spoken(t), ok = r.reps !== null && r.reps > 0; const save = async () => { let s = (await setsOf(we.id)).find(x => !x.done && x.type !== 'warmup'); if (!s) { await addSet(we.id); s = (await setsOf(we.id)).at(-1)! } await patch('workout_sets', s.id, { ...Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null)) }); onClose() }; return <Sheet title="Nadiktovať sériu" onClose={onClose} foot={<button className="btn btn-p w-full" disabled={!ok} onClick={save}>Vyplniť ďalšiu sériu</button>}><textarea className="field" rows={3} autoFocus aria-label="Nadiktovaná séria" placeholder="25 kilogramov, 10 opakovaní, RIR 2" value={t} onChange={e => set(e.target.value)} /><p className="text-mut mt-2">Ťukni na mikrofón na klávesnici a povedz sériu. Skontroluj, čo appka rozumela, a až potom ju odškrtni.</p><div className="grid grid-cols-3 gap-2">{([['kg', r.weight_kg], ['opakovania', r.reps], ['RIR', r.rir]] as const).map(([l, v]) => <div key={l} className="card text-center"><span className="num block text-[1.5rem]">{v === null ? '–' : num(v)}</span><span className="text-mut text-[.9rem]">{l}</span></div>)}</div></Sheet> }
+
+/** Rovnaké závažie na dvoch strojoch nie je rovnaký odpor, preto má každý vlastnú históriu a rekordy. */
+export const VariantSheet = ({ we, ex, onClose }: { we: WorkoutExercise; ex: Exercise; onClose: () => void }) => { const names = useLiveQuery(async () => [...new Set((await db.workout_exercises.where('exercise_id').equals(ex.id).toArray()).filter(x => !x.deleted && x.variant).map(x => x.variant))], [ex.id]) ?? [], [t, set] = useState(''), use = async (variant: string) => { await patch('workout_exercises', we.id, { variant: variant.trim().slice(0, 60) }); onClose() }; return <Sheet title="Ktorý stroj alebo vybavenie" onClose={onClose}><p className="text-mut">Váhy z rôznych strojov sa neporovnávajú. Pomenuj si ich, napríklad podľa značky alebo farby.</p><div className="list mb-4"><Row title="Bez označenia" right={!we.variant ? <b className="text-acc">teraz</b> : <span />} onClick={() => use('')} />{names.map(n => <Row key={n} title={n} right={we.variant === n ? <b className="text-acc">teraz</b> : <span />} onClick={() => use(n)} />)}</div><label className="block mb-3">Nový názov<input className="field mt-1" maxLength={60} value={t} onChange={e => set(e.target.value)} /></label><button className="btn btn-p w-full" disabled={!t.trim()} onClick={() => use(t)}>Použiť</button></Sheet> }

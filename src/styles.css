@@ -26,7 +26,7 @@ input, textarea, select { font: inherit; color: inherit }
 .field { width: 100%; min-height: 50px; padding: .7rem .9rem; border-radius: 12px; background: var(--s2); border: 2px solid transparent; font-size: 17px } .field:focus { outline: none; border-color: var(--acc) }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--s1) } .seg button { min-height: 44px; border-radius: 10px; font-weight: 600; font-size: .97rem; color: var(--mut) } .seg [aria-pressed=true] { background: var(--s3); color: var(--ink) }
 .card { background: var(--s1); border-radius: 18px; padding: 1rem }
-p { margin: 0 0 .6rem } p:last-child { margin-bottom: 0 }
+@layer base { p { margin: 0 0 .6rem } p:last-child { margin-bottom: 0 } }
 .list { background: var(--s1); border-radius: 18px; overflow: hidden } .list > * + * { border-top: 1px solid var(--s2) }
 .li { display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 60px; padding: .7rem 1rem; text-align: left } button.li:active, a.li:active { background: var(--s2) }
 .sw { width: 52px; height: 31px; border-radius: 16px; background: var(--s3); position: relative; flex: none; transition: background .2s } .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 25px; height: 25px; border-radius: 50%; background: #fff; transition: transform .2s } [aria-checked=true] .sw { background: var(--acc) } [aria-checked=true] .sw::after { transform: translateX(21px) }

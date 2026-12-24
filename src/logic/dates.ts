@@ -10,4 +10,4 @@ export const addDays = (d: Date, n: number) => { const x = new Date(d); x.setDat
 export const fmtDate = (d: string | Date) => new Date(d).toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric' })
 export const relDay = (d: string | Date, now = new Date()) => { const a = new Date(d); a.setHours(0, 0, 0, 0); const b = new Date(now); b.setHours(0, 0, 0, 0); const n = Math.round((+b - +a) / DAY); return n === 0 ? 'dnes' : n === 1 ? 'včera' : n > 1 && n < 7 ? `pred ${n} dňami` : fmtDate(d) }
 export const clock = (s: number) => { const n = Math.max(0, Math.floor(s)), h = Math.floor(n / 3600), m = Math.floor(n / 60) % 60, z = String(n % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${z}` : `${m}:${z}` }
-export const dur = (s: number) => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min` }
+export const dur = (s: number) => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` }

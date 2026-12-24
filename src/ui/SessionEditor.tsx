@@ -1,17 +1,20 @@
-import { ArrowDown, ArrowUp, Check, Delete, Ellipsis, Flame, Info, Link2, Plus, Repeat, StickyNote, Trash2, Trophy } from 'lucide-react'
+import { ArrowDown, ArrowUp, Check, Delete, Ellipsis, Flame, Info, Link2, Mic, Plus, Repeat, Tag, Weight, StickyNote, Trash2, Trophy } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Exercise, Measure } from '../data/exercises'
 import { MUSCLE_NAME } from '../data/muscles'
 import { db, patch, put, remove } from '../db/db'
 import type { SetType, WorkoutExercise, WorkoutSet } from '../db/types'
-import { addExercise, addSet, historyOf, itemsOf, moveItem, removeExercise, setsOf, startRest, swapExercise } from '../db/workout'
+import { addExercise, addSet, historyOf, itemsOf, moveItem, removeExercise, setWarmups, setsOf, startRest, swapExercise } from '../db/workout'
 import { clock, relDay } from '../logic/dates'
 import { num } from '../logic/format'
+import { warmups } from '../logic/plates'
 import { SET_TYPE, advise, recordIn, type Advice } from '../logic/training'
 import { ExercisePicker } from './ExercisePicker'
 import { go, useExercises } from './hooks'
 import { Confirm, Row, Sheet, Stepper } from './kit'
+import { PlateSheet } from './PlateSheet'
+import { Dictate, VariantSheet } from './SetTools'
 import { unlock } from './sound'
 
 type Field = 'weight_kg' | 'reps' | 'rir' | 'seconds' | 'meters'
@@ -26,7 +29,7 @@ interface Item { we: WorkoutExercise; sets: WorkoutSet[]; prev: WorkoutSet[]; pr
 /** Cviky a série jedného tréningu. live = práve prebieha (pauzy, odporúčania), inak úprava starého záznamu. */
 export const SessionEditor = ({ id, live, startedAt }: { id: string; live: boolean; startedAt: string }) => {
   const { get } = useExercises(), [cur, setCur] = useState<Cur | null>(null), [add, setAdd] = useState(false)
-  const items = useLiveQuery(async () => Promise.all((await itemsOf(id)).map(async (we): Promise<Item> => { const ex = get(we.exercise_id), h = await historyOf(we.exercise_id, startedAt), inc = (await db.exercise_prefs.get(we.exercise_id))?.increment_kg ?? ex.increment_kg; return { we, sets: await setsOf(we.id), prev: (h[0]?.sets ?? []).filter(s => s.type !== 'warmup'), prevAt: h[0]?.session.started_at ?? null, past: h.flatMap(x => x.sets), advice: advise(we, h.map(x => x.sets), inc, ex.measure), inc } })), [id, get, startedAt])
+  const items = useLiveQuery(async () => Promise.all((await itemsOf(id)).map(async (we): Promise<Item> => { const ex = get(we.exercise_id), h = await historyOf(we.exercise_id, startedAt, we.variant ?? ''), inc = (await db.exercise_prefs.get(we.exercise_id))?.increment_kg ?? ex.increment_kg; return { we, sets: await setsOf(we.id), prev: (h[0]?.sets ?? []).filter(s => s.type !== 'warmup'), prevAt: h[0]?.session.started_at ?? null, past: h.flatMap(x => x.sets), advice: advise(we, h.map(x => x.sets), inc, ex.measure), inc } })), [id, get, startedAt])
   if (!items) return null
 
   /* sivé číslo v klávesnici: opakovania z poslednej hotovej série, na potvrdenie stačí jedno ťuknutie */
@@ -49,7 +52,7 @@ export const SessionEditor = ({ id, live, startedAt }: { id: string; live: boole
     unlock(); if (s.done) return patch('workout_sets', s.id, { done: false, done_at: null })
     const ex = get(it.we.exercise_id), f = FIELDS[ex.measure], w = s.weight_kg ?? ph; let row = s
     if (f.includes('weight_kg') && s.weight_kg === null && (w !== null || ex.measure === 'bw')) { row = { ...s, weight_kg: w ?? 0 }; await patch('workout_sets', s.id, { weight_kg: w ?? 0 }) }
-    const miss = f.find(x => x !== 'rir' && row[x] === null); if (miss) return setCur({ set: row, field: miss, ex, we: it.we, inc: it.inc, ph: null }); await complete(it, row, i)
+    const miss = f.find(x => x !== 'rir' && row[x] === null); if (miss) return setCur({ set: row, field: miss, ex, we: it.we, inc: it.inc, ph: miss === 'reps' ? repsPh(it, row) : null }); await complete(it, row, i)
   }
   return <>
     {items.length === 0 && <p className="text-mut mb-4">Zatiaľ bez cvikov.</p>}
@@ -67,7 +70,7 @@ const Block = ({ it, i, items, live, cur, open, check, linked }: { it: Item; i: 
   return <section id={'we-' + we.id} className={`rounded-[20px] bg-s1 px-3 pt-3 pb-3 ${we.superset ? 'mb-1 rounded-b-md' : 'mb-4'} ${linked ? 'rounded-t-md' : ''}`} aria-label={ex.name}>
     {(we.superset || linked) && <p className="flex items-center gap-1.5 text-acc font-semibold text-[.9rem] px-1 mb-1"><Link2 size={16} />Superset</p>}
     <div className="flex items-start"><button className="flex-1 min-w-0 text-left px-1" onClick={() => go('cvik/' + ex.id)}><h2>{ex.name}</h2><span className="block text-mut text-[.9rem] leading-snug">{ex.primary.map(m => MUSCLE_NAME[m]).join(', ')}{ex.secondary.length > 0 && <span className="opacity-75">, pomáha {ex.secondary.map(m => MUSCLE_NAME[m].toLowerCase()).join(', ')}</span>}</span></button><button className="icb" aria-label={`Možnosti: ${ex.name}`} onClick={() => setMenu(true)}><Ellipsis size={24} /></button></div>
-    <p className="px-1 mt-1.5 font-semibold">{targetText(we, ex.measure)}</p>
+    <p className="px-1 mt-1.5 font-semibold">{targetText(we, ex.measure)}</p>{we.variant && <p className="px-1 text-mut text-[.92rem]">{we.variant}</p>}
     {live && (ex.measure === 'wr' || ex.measure === 'bw' || ex.measure === 'as') && <p className="px-1 mt-1 text-[.95rem] leading-snug"><b className={advice.kind === 'up' ? 'text-ok' : 'text-acc'}>{advice.weight !== null && (ex.measure !== 'bw' || advice.weight > 0) ? `${num(advice.weight)} kg. ` : ''}</b><span className="text-mut">{advice.why}</span></p>}
     {we.note && <p className="px-1 mt-1.5 flex gap-2 text-[.95rem]"><StickyNote size={17} className="flex-none mt-1 text-gold" />{we.note}</p>}
     <div className="sets mt-2" style={{ gridTemplateColumns: `24px minmax(0,1.15fr) ${f.map(x => x === 'rir' ? 'minmax(0,.75fr)' : 'minmax(0,1.1fr)').join(' ')} 48px` }}>
@@ -87,15 +90,18 @@ const Block = ({ it, i, items, live, cur, open, check, linked }: { it: Item; i: 
 const TypeSheet = ({ s, onClose }: { s: WorkoutSet; onClose: () => void }) => <Sheet title="Séria" onClose={onClose}><div className="list mb-3">{(Object.keys(SET_TYPE) as SetType[]).map(t => <Row key={t} title={SET_TYPE[t][1]} sub={{ warmup: 'Nepočíta sa do objemu ani rekordov', work: undefined, drop: 'Hneď po sérii, s menšou váhou', failure: 'Do posledného možného opakovania', backoff: 'Ľahšia séria po hlavných' }[t]} right={s.type === t ? <Check className="text-acc" /> : <span />} onClick={async () => { await patch('workout_sets', s.id, { type: t }); onClose() }} />)}</div><button className="btn btn-d w-full" onClick={async () => { await remove('workout_sets', s.id); onClose() }}><Trash2 size={19} />Odstrániť sériu</button></Sheet>
 
 const Menu = ({ it, ex, i, items, live, onClose }: { it: Item; ex: Exercise; i: number; items: Item[]; live: boolean; onClose: () => void }) => {
-  const { we } = it, [swap, setSwap] = useState(false), [del, setDel] = useState(false), [note, setNote] = useState(we.note), set = (f: Partial<WorkoutExercise>) => patch('workout_exercises', we.id, f), run = (f: () => unknown) => async () => { await f(); onClose() }, ics: ReactNode[] = [<Flame key={0} />, <Link2 key={1} />, <ArrowUp key={2} />, <ArrowDown key={3} />, <Repeat key={4} />, <Info key={5} />]
+  const { we } = it, { get } = useExercises(), [swap, setSwap] = useState(false), [del, setDel] = useState(false), [note, setNote] = useState(we.note), [tool, setTool] = useState<'' | 'plates' | 'var' | 'dict'>(''), heavy = it.sets.find(s => s.type !== 'warmup' && s.weight_kg !== null)?.weight_kg ?? it.advice.weight ?? it.prev[0]?.weight_kg ?? 0, warm = warmups(heavy, { inc: it.inc, equipment: ex.equipment, measure: ex.measure, rep_max: we.rep_max, compound: ex.secondary.length >= 2, fresh: !items.slice(0, i).some(y => y.sets.some(s => s.done) && [...get(y.we.exercise_id).primary, ...get(y.we.exercise_id).secondary].some(m => ex.primary.includes(m))) }), set = (f: Partial<WorkoutExercise>) => patch('workout_exercises', we.id, f), run = (f: () => unknown) => async () => { await f(); onClose() }, ics: ReactNode[] = [<Flame key={0} />, <Link2 key={1} />, <ArrowUp key={2} />, <ArrowDown key={3} />, <Repeat key={4} />, <Info key={5} />]
   if (swap) return <ExercisePicker title="Vymeniť cvik" near={ex} onClose={onClose} onPick={e => swapExercise(we, e)} />
+  if (tool === 'plates') return <PlateSheet weight={heavy || null} onClose={() => setTool('')} />
+  if (tool === 'var') return <VariantSheet we={we} ex={ex} onClose={onClose} />
+  if (tool === 'dict') return <Dictate we={we} onClose={onClose} />
   if (del) return <Confirm title={`Odstrániť ${ex.name}?`} text="Zmaže sa cvik aj jeho série z tohto tréningu. Šablóna ostane rovnaká." yes="Odstrániť" onYes={() => removeExercise(we)} onClose={onClose} />
   return <Sheet title={ex.name} onClose={async () => { if (note !== we.note) await set({ note: note.slice(0, 500) }); onClose() }}>
     <label className="block mb-4">Poznámka k cviku<textarea className="field mt-1" rows={2} maxLength={500} placeholder="Napríklad nastavenie sedadla" value={note} onChange={e => setNote(e.target.value)} onBlur={() => set({ note: note.slice(0, 500) })} /></label>
     <Stepper label="Pauza" value={we.rest_s} step={15} max={900} fmt={clock} set={v => set({ rest_s: v })} />
     <Stepper label="Opakovania od" value={we.rep_min} min={1} max={we.rep_max} set={v => set({ rep_min: v })} /><Stepper label="Opakovania do" value={we.rep_max} min={we.rep_min} max={200} set={v => set({ rep_max: v })} />
     <Stepper label="Krok váhy (kg)" value={it.inc} step={.25} min={0} max={20} fmt={num} set={async v => { const p = await db.exercise_prefs.get(ex.id); await put('exercise_prefs', { note: '', ...p, id: ex.id, increment_kg: v }) }} />
-    <div className="list my-4">{live && <Row lead={ics[0]} title="Pridať rozcvičovaciu sériu" right={<span />} onClick={run(() => addSet(we.id, 'warmup'))} />}{(we.superset || i < items.length - 1) && <Row lead={ics[1]} title={we.superset ? 'Zrušiť superset' : `Superset s ${items[i + 1] ? 'ďalším cvikom' : ''}`} sub={we.superset ? undefined : 'Pauza sa spustí až po druhom cviku'} right={<span />} onClick={run(() => set({ superset: !we.superset }))} />}{i > 0 && <Row lead={ics[2]} title="Posunúť vyššie" right={<span />} onClick={run(() => moveItem('workout_exercises', items.map(x => x.we), i, -1))} />}{i < items.length - 1 && <Row lead={ics[3]} title="Posunúť nižšie" right={<span />} onClick={run(() => moveItem('workout_exercises', items.map(x => x.we), i, 1))} />}<Row lead={ics[4]} title="Vymeniť za iný cvik" sub="Hotové série ostanú pri pôvodnom cviku" right={<span />} onClick={() => setSwap(true)} /><Row lead={ics[5]} title="Technika a história" onClick={run(() => go('cvik/' + ex.id))} /></div>
+    <div className="list my-4">{live && warm.length > 0 && <Row lead={ics[0]} title="Rozcvička podľa váhy" sub={warm.map(w => `${num(w.weight_kg)} kg × ${w.reps}`).join(', ')} right={<span />} onClick={run(() => setWarmups(we.id, warm))} />}{live && <Row lead={ics[0]} title="Pridať rozcvičovaciu sériu" right={<span />} onClick={run(() => addSet(we.id, 'warmup'))} />}{ex.equipment === 'barbell' && <Row lead={<Weight />} title="Kotúče na činku" onClick={() => setTool('plates')} />}{live && ex.measure !== 't' && ex.measure !== 'dt' && <Row lead={<Mic />} title="Nadiktovať sériu" onClick={() => setTool('dict')} />}<Row lead={<Tag />} title="Stroj alebo vybavenie" sub={we.variant || 'Vlastná história pre každý stroj'} onClick={() => setTool('var')} />{(we.superset || i < items.length - 1) && <Row lead={ics[1]} title={we.superset ? 'Zrušiť superset' : `Superset s ${items[i + 1] ? 'ďalším cvikom' : ''}`} sub={we.superset ? undefined : 'Pauza sa spustí až po druhom cviku'} right={<span />} onClick={run(() => set({ superset: !we.superset }))} />}{i > 0 && <Row lead={ics[2]} title="Posunúť vyššie" right={<span />} onClick={run(() => moveItem('workout_exercises', items.map(x => x.we), i, -1))} />}{i < items.length - 1 && <Row lead={ics[3]} title="Posunúť nižšie" right={<span />} onClick={run(() => moveItem('workout_exercises', items.map(x => x.we), i, 1))} />}<Row lead={ics[4]} title="Vymeniť za iný cvik" sub="Hotové série ostanú pri pôvodnom cviku" right={<span />} onClick={() => setSwap(true)} /><Row lead={ics[5]} title="Technika a história" onClick={run(() => go('cvik/' + ex.id))} /></div>
     <button className="btn btn-d w-full" onClick={() => setDel(true)}><Trash2 size={19} />Odstrániť cvik</button>
   </Sheet>
 }
