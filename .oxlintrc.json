@@ -1,0 +1,1 @@
+{ "rules": { "no-unused-vars": ["warn", { "varsIgnorePattern": "^_", "argsIgnorePattern": "^_", "destructuredArrayIgnorePattern": "^_" }], "no-unused-expressions": "off" } }

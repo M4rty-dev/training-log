@@ -9,7 +9,10 @@
     "preview": "vite preview --port 4173",
     "test": "vitest run",
     "e2e": "playwright test",
-    "seed": "node scripts/seed-sql.mjs"
+    "seed": "node scripts/seed-sql.mjs",
+    "lint": "oxlint src tests e2e supabase/functions",
+    "stack": "node stack/server.mjs",
+    "check": "npm run lint && tsc --noEmit && vitest run"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

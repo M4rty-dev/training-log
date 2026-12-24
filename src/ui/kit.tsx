@@ -8,7 +8,7 @@ export const Sheet = ({ title, onClose, children, foot }: { title: string; onClo
   return <dialog ref={r} className="sheet" aria-label={title} onCancel={e => { e.preventDefault(); onClose() }} onClick={e => { if (e.target === r.current) onClose() }}>
     <div className="flex items-center gap-2 pl-5 pr-2 pt-3 pb-1"><h2 className="flex-1 min-w-0" tabIndex={-1} autoFocus style={{ outline: 'none' }}>{title}</h2><button className="icb" onClick={onClose} aria-label="Zavrieť"><X size={22} /></button></div>
     <div className="overflow-y-auto overscroll-contain px-5 pt-2 pb-5 min-h-0">{children}</div>
-    <div className="px-5" style={{ paddingBottom: 'calc(16px + env(safe-area-inset-bottom))' }}>{foot}</div>
+    <div className={foot ? 'px-5 pt-3 border-t border-s2' : ''} style={{ paddingBottom: 'calc(16px + env(safe-area-inset-bottom))' }}>{foot}</div>
   </dialog>
 }
 export const Confirm = ({ title, text, yes, safe, onYes, onClose }: { title: string; text: string; yes: string; safe?: boolean; onYes: () => void; onClose: () => void }) => <Sheet title={title} onClose={onClose} foot={<div className="grid grid-cols-2 gap-3"><button className="btn" onClick={onClose}>Nechať tak</button><button className={safe ? 'btn btn-p' : 'btn btn-d'} onClick={() => { onYes(); onClose() }}>{yes}</button></div>}><p className="text-mut">{text}</p></Sheet>

@@ -5,7 +5,7 @@ export const DEFAULT_PLATES = '25x4, 20x4, 15x2, 10x4, 5x4, 2.5x4, 1.25x4'
 /** Najbližšia dosiahnuteľná váha a kotúče na jednu stranu. Pri rovnosti ľahšia váha, potom menej kotúčov. */
 export const loadBar = (target: number, bar: number, plates: [number, number][]) => {
   const U = 100, want = Math.max(0, Math.round((target - bar) / 2 * U)), best = new Map<number, number[]>([[0, []]])
-  for (const [k, total] of plates) { const w = Math.round(k * U), n = Math.floor(total / 2); for (const [sum, list] of [...best]) for (let i = 1; i <= n; i++) { const s = sum + w * i; if (s > want + 2500) break; const l = [...list, ...Array<number>(i).fill(k)], o = best.get(s); if (!o || o.length > l.length) best.set(s, l) } }
+  for (const [k, total] of plates) { /* kópia je nutná, mapa sa počas prechodu mení */ const w = Math.round(k * U), n = Math.floor(total / 2); for (const [sum, list] of [...best]) for (let i = 1; i <= n; i++) { const s = sum + w * i; if (s > want + 2500) break; const l = [...list, ...Array<number>(i).fill(k)], o = best.get(s); if (!o || o.length > l.length) best.set(s, l) } }
   let pick = 0; for (const s of best.keys()) { const d = Math.abs(s - want), p = Math.abs(pick - want); if (d < p || (d === p && s < pick)) pick = s }
   const side = best.get(pick)!.sort((a, b) => b - a); return { side, total: bar + pick * 2 / U, exact: Math.abs(bar + pick * 2 / U - target) < .005 }
 }
