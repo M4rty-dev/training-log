@@ -1,0 +1,136 @@
+# id | názov | vybavenie | kategória | primárne svaly | sekundárne | meranie | strany | krok kg | technika | chyby (;) | alternatívy (,)
+# vybavenie: barbell dumbbell cable machine bodyweight kettlebell cardio other
+# meranie: wr = váha a opakovania, bw = vlastná váha + pridaná, as = dopomoc, t = čas, dt = vzdialenosť a čas, wd = váha a vzdialenosť
+# strany: 1 = váha je celá záťaž, 2 = váha je na jednu ruku alebo nohu, do objemu sa počíta dvakrát
+incline-db-press|Incline Dumbbell Press|dumbbell|push|cu|df,tr|wr|2|2|Lavička na 15 až 30 stupňov. Lopatky stiahni dozadu a dole, jednoručky spúšťaj k hornej časti hrudníka a tlač hore bez búchania o seba.|Príliš strmá lavička; lakte vytočené do 90 stupňov; odlepený zadok|incline-bb-press,incline-machine-press,flat-db-press
+flat-db-press|Dumbbell Bench Press|dumbbell|push|ch|df,tr|wr|2|2|Ľahni si s jednoručkami nad ramenami, lopatky pritlač k lavičke. Spúšťaj do natiahnutia hrudníka a tlač po miernom oblúku.|Krátky rozsah; ramená idú dopredu; zápästia zalomené dozadu|bench-press,machine-chest-press,incline-db-press
+bench-press|Bench Press|barbell|push|ch|df,tr|wr|1|2.5|Oči pod osou, chodidlá na zemi, lopatky stiahnuté. Os spusti na spodnú časť hrudníka, lakte asi 45 až 70 stupňov od tela, a vytlač nad ramená.|Odrážanie od hrudníka; odlepený zadok; tréning do zlyhania bez istenia|flat-db-press,machine-chest-press,push-up
+incline-bb-press|Incline Barbell Press|barbell|push|cu|df,tr|wr|1|2.5|Lavička na 15 až 30 stupňov. Os spúšťaj na hornú časť hrudníka, predlaktia drž zvislo.|Príliš strmý sklon; os spúšťaná na krk; stratené lopatky|incline-db-press,incline-machine-press
+decline-press|Decline Bench Press|barbell|push|ch|tr,df|wr|1|2.5|Zafixuj nohy, os spúšťaj na spodný hrudník a tlač kolmo hore.|Os príliš vysoko; nekontrolovaný spust|bench-press,dip
+machine-chest-press|Machine Chest Press|machine|push|ch|df,tr|wr|1|2.5|Sedadlo nastav tak, aby boli rukoväte v strede hrudníka. Lopatky drž na opierke, tlač dopredu a pomaly vracaj do natiahnutia.|Sedadlo príliš nízko; ramená sa odlepujú; závažie dopadá|flat-db-press,bench-press,push-up
+incline-machine-press|Incline Machine Press|machine|push|cu|df,tr|wr|1|2.5|Rukoväte vo výške hornej časti hrudníka. Tlač hore a dopredu, chrbát ostáva opretý.|Krčenie ramien; skrátený spodok pohybu|incline-db-press,low-cable-fly
+smith-incline-press|Smith Machine Incline Press|machine|push|cu|df,tr|wr|1|2.5|Lavičku umiestni tak, aby os klesala na horný hrudník. Pohyb veď pomaly dole a plynulo hore.|Lavička posunutá príliš dopredu; zablokovanie až po odrazení|incline-bb-press,incline-machine-press
+pec-deck|Pec Deck|machine|push|ch|df|wr|1|2.5|Rukoväte vo výške hrudníka, lakte mierne pokrčené. Priťahuj oblúkom k sebe a pomaly otváraj do príjemného natiahnutia.|Tlačenie rukami namiesto pohybu v ramene; prehnané otváranie; krčenie ramien|cable-fly,db-fly
+cable-fly|Cable Fly|cable|push|ch|df|wr|2|1.25|Kladky vo výške ramien, krok dopredu. Ruky veď oblúkom pred hrudník s rovnakým uhlom v lakti.|Zmena na tlak; hojdanie trupom; príliš veľká váha|pec-deck,db-fly
+low-cable-fly|Low to High Cable Fly|cable|push|cu|df|wr|2|1.25|Kladky dole. Ruky veď oblúkom od bokov pred horný hrudník a krátko podrž.|Práca hlavne ramenami; zaklonený trup|incline-db-press,cable-fly
+db-fly|Dumbbell Fly|dumbbell|push|ch|df|wr|2|1|Lakte mierne pokrčené, ruky otváraj do natiahnutia hrudníka a vráť rovnakým oblúkom.|Príliš ťažké jednoručky; vystreté lakte; prehĺbenie cez bolesť|pec-deck,cable-fly
+push-up|Push-up|bodyweight|push|ch|tr,df,ab|bw|1|2.5|Telo v jednej priamke, ruky mierne širšie než ramená. Hrudník spusti tesne nad zem a vytlač sa.|Prepadnutý driek; polovičný rozsah; lakte do strán|bench-press,machine-chest-press,ring-push-up
+ring-push-up|Ring Push-up|bodyweight|push|ch|tr,df,ab|bw|1|2.5|Kruhy tesne nad zemou, dole ich drž pri hrudníku, hore vytoč dlane mierne dopredu.|Kruhy utekajú do strán; prepadnutý driek|push-up,dip
+dip|Dip|bodyweight|push|ch|tr,df|bw|1|2.5|Mierny predklon, spúšťaj sa, kým je rameno približne rovnobežne so zemou, potom vytlač.|Pád do spodnej polohy; ramená vytiahnuté k ušiam; hĺbka cez bolesť|assisted-dip,machine-chest-press,triceps-pushdown
+assisted-dip|Assisted Dip Machine|machine|push|ch|tr,df|as|1|5|Kolená na plošine, trup mierne vpred. Čím väčšia váha na stroji, tým väčšia dopomoc.|Odraz od plošiny; krátky rozsah|dip,machine-chest-press
+ohp|Overhead Press|barbell|push|df|ds,tr,tu|wr|1|2.5|Os na predných ramenách, zadok a brucho pevné. Tlač rovno hore a hlavu daj pod os.|Záklon v drieku; os obchádza hlavu oblúkom; pomáhanie nohami|seated-db-press,machine-shoulder-press,push-press
+push-press|Push Press|barbell|weightlifting|df|tr,ds,qu,gl|wr|1|2.5|Krátky zvislý podrep, výbušný odraz nohami a dotlačenie nad hlavu.|Podrep dopredu na špičky; skoré tlačenie rukami|ohp,push-jerk,thruster
+seated-db-press|Seated Dumbbell Shoulder Press|dumbbell|push|df|ds,tr|wr|2|2|Opierka takmer zvislá. Jednoručky spúšťaj k úrovni uší a tlač nad hlavu.|Záklon; príliš krátky rozsah; lakte príliš vzad|ohp,machine-shoulder-press,arnold-press
+machine-shoulder-press|Machine Shoulder Press|machine|push|df|ds,tr|wr|1|2.5|Rukoväte začínajú vo výške brady až uší. Tlač hore, chrbát opretý.|Sedadlo príliš nízko; odlepený driek|seated-db-press,ohp
+arnold-press|Arnold Press|dumbbell|push|df|ds,tr|wr|2|2|Začni s dlaňami k sebe pred tvárou, počas tlaku ich vytoč dopredu.|Rýchle vytočenie; priveľká váha|seated-db-press
+cable-lateral-raise|Cable Lateral Raise|cable|push|ds|tu|wr|2|1.25|Kladka dole, stoj bokom. Ruku dvíhaj do strany po výšku ramena, vedie lakeť, spúšťaj pomaly.|Krčenie ramena k uchu; hojdanie trupom; dvíhanie dopredu|db-lateral-raise,machine-lateral-raise
+db-lateral-raise|Dumbbell Lateral Raise|dumbbell|push|ds|tu|wr|2|1|Mierny predklon, lakte jemne pokrčené. Zdvihni do výšky ramien a kontrolovane spusti.|Švih; ramená k ušiam; priťažké jednoručky|cable-lateral-raise,machine-lateral-raise
+machine-lateral-raise|Machine Lateral Raise|machine|push|ds|tu|wr|1|2.5|Osi stroja zarovnaj s ramenami, tlač lakťami do strán.|Krčenie ramien; odraz zo spodku|cable-lateral-raise,db-lateral-raise
+front-raise|Front Raise|dumbbell|push|df|ds|wr|2|1|Zdvihni ruku pred seba po výšku ramien a pomaly vráť.|Záklon; švih|ohp,plate-front-raise
+plate-front-raise|Plate Front Raise|other|push|df|ds|wr|1|2.5|Kotúč drž za okraje, zdvihni ho pred oči a pomaly spusti.|Prehýbanie drieku; švih|front-raise
+reverse-pec-deck|Reverse Pec Deck|machine|pull|dr|mb,tm|wr|1|2.5|Hrudník na opierke, rukoväte vo výške ramien. Ruky otváraj do strán, lopatky nechaj čo najviac v pokoji.|Priťahovanie lopatkami namiesto ramena; krátky rozsah; odtláčanie hrudníkom|face-pull,rear-delt-fly,cable-rear-fly
+rear-delt-fly|Bent-over Rear Delt Fly|dumbbell|pull|dr|mb,tm|wr|2|1|Predklon s rovným chrbtom, ruky dvíhaj do strán s mierne pokrčenými lakťami.|Dvíhanie trupu; príliš ťažké jednoručky|reverse-pec-deck,cable-rear-fly
+cable-rear-fly|Cable Rear Delt Fly|cable|pull|dr|mb|wr|2|1.25|Kladky vo výške ramien prekríž, ruky otváraj do strán po oblúku.|Pokrčenie lakťov do príťahu; záklon|reverse-pec-deck,rear-delt-fly
+face-pull|Face Pull|cable|pull|dr|mb,tm|wr|1|1.25|Lano vo výške tváre, priťahuj k očiam a konce lana ťahaj od seba.|Záklon; príťah k hrudníku; priveľká váha|reverse-pec-deck,band-pull-apart
+band-pull-apart|Band Pull-apart|other|pull|dr|mb|bw|1|0|Gumu drž pred sebou s vystretými rukami a roztiahni ju k hrudníku.|Krčenie ramien; prehnutý driek|face-pull,cable-rear-fly
+lat-pulldown|Lat Pulldown|cable|pull|la|bi,br,mb,dr|wr|1|2.5|Stehná zafixuj, hrudník hore. Najprv stiahni lopatky, potom ťahaj tyč k hornej časti hrudníka a pomaly vracaj do natiahnutia.|Veľký záklon; ťah za hlavu; skrátený vrch|neutral-pulldown,pull-up,assisted-pull-up
+neutral-pulldown|Neutral Grip Lat Pulldown|cable|pull|la|bi,br,mb|wr|1|2.5|Dlane proti sebe. Lakte ťahaj dole k bokom, hore nechaj široký sval natiahnuť.|Švih trupom; práca iba rukami|lat-pulldown,chin-up,single-arm-pulldown
+single-arm-pulldown|Single Arm Lat Pulldown|cable|pull|la|bi,br,mb|wr|2|1.25|Jednou rukou ťahaj lakeť k boku, trup drž rovno.|Rotácia trupu; krátky rozsah|neutral-pulldown,lat-pulldown
+straight-arm-pulldown|Straight Arm Pulldown|cable|pull|la|tr,ab|wr|1|1.25|Mierny predklon, takmer vystretými rukami stiahni tyč k stehnám.|Pokrčenie lakťov; hojdanie|db-pullover,lat-pulldown
+db-pullover|Dumbbell Pullover|dumbbell|pull|la|ch,tr|wr|1|2|Ľahni si na lavičku, jednoručku spúšťaj za hlavu do príjemného natiahnutia.|Prehnutý driek; veľké pokrčenie lakťov|straight-arm-pulldown
+pull-up|Pull-up|bodyweight|pull|la|bi,br,mb,fo|bw|1|2.5|Vis na vystretých rukách, stiahni lopatky a vytiahni bradu nad hrazdu. Spúšťaj sa kontrolovane.|Kopanie nohami; polovičný rozsah; brada natiahnutá hore|assisted-pull-up,lat-pulldown,chin-up
+chin-up|Chin-up|bodyweight|pull|la|bi,br,mb|bw|1|2.5|Podhmat na šírku ramien, hrudník ťahaj k hrazde.|Švih; nedotiahnutý spodok|pull-up,neutral-pulldown
+assisted-pull-up|Assisted Pull-up Machine|machine|pull|la|bi,br,mb|as|1|5|Kolená na plošine, celý rozsah. Väčšia váha na stroji znamená väčšiu dopomoc.|Odraz od plošiny; krátky rozsah|pull-up,lat-pulldown
+kipping-pull-up|Kipping Pull-up|bodyweight|gymnastics|la|bi,br,ab,fo|bw|1|0|Z hojdania medzi dutou a oblúkovou polohou premeň švih na príťah. Najprv zvládni niekoľko striktných.|Kipping bez silového základu; pád do visu|pull-up,chest-to-bar
+chest-to-bar|Chest-to-Bar Pull-up|bodyweight|gymnastics|la|bi,br,mb,fo|bw|1|0|Hrudníkom sa dotkni hrazdy, lakte ťahaj dozadu.|Dotyk krkom; strata napätia v páse|pull-up,kipping-pull-up
+bar-muscle-up|Bar Muscle-up|bodyweight|gymnastics|la|ch,tr,bi,br,ab|bw|1|0|Silný kip, hrazdu ťahaj k pásu a rýchlo prejdi do opory.|Prechod po jednom lakti; slabý kip|chest-to-bar,dip
+ring-row|Ring Row|bodyweight|pull|mb|la,tm,bi,br,dr|bw|1|0|Telo v priamke pod kruhmi, hrudník ťahaj ku kruhom.|Prepadnuté boky; krčenie ramien|seated-cable-row,inverted-row
+inverted-row|Inverted Row|bodyweight|pull|mb|la,tm,bi,br,dr|bw|1|2.5|Pod osou v stojane, telo rovné, hrudník k osi.|Prepadnuté boky; krátky rozsah|ring-row,chest-supported-row
+chest-supported-row|Chest-Supported Row|machine|pull|mb|la,tm,bi,br,dr|wr|1|2.5|Hrudník opri, ruky nechaj dole natiahnuť. Lakte ťahaj dozadu a stiahni lopatky.|Odlepený hrudník; švih; krátky spodok|seated-cable-row,db-row,t-bar-row
+chest-supported-db-row|Chest-Supported Dumbbell Row|dumbbell|pull|mb|la,tm,bi,br,dr|wr|2|2|Ľahni si bruchom na šikmú lavičku a jednoručky ťahaj k bokom.|Dvíhanie hrudníka; krčenie ramien|chest-supported-row,db-row
+seated-cable-row|Seated Cable Row|cable|pull|mb|la,tm,bi,br,dr|wr|1|2.5|Rovný chrbát, vpredu nechaj lopatky vysunúť, potom ťahaj rukoväť k bruchu.|Hojdanie v drieku; guľatý chrbát; ramená k ušiam|chest-supported-row,db-row,neutral-pulldown
+db-row|One Arm Dumbbell Row|dumbbell|pull|la|mb,bi,br,dr|wr|2|2|Opri sa o lavičku, jednoručku ťahaj k boku a kontrolovane spusti.|Rotácia trupu; ťah k ramenu|seated-cable-row,chest-supported-row
+bb-row|Barbell Row|barbell|pull|mb|la,tm,bi,br,lb,dr|wr|1|2.5|Predklon s rovným chrbtom, os ťahaj k spodným rebrám.|Vzpriamovanie sa švihom; guľatý chrbát|chest-supported-row,pendlay-row
+pendlay-row|Pendlay Row|barbell|pull|mb|la,tm,bi,br,lb|wr|1|2.5|Trup takmer vodorovne, každé opakovanie začína zo zeme.|Dvíhanie trupu; guľatý chrbát|bb-row,chest-supported-row
+t-bar-row|T-Bar Row|machine|pull|mb|la,tm,bi,br,lb|wr|1|2.5|Predklon s pevným stredom tela, rukoväť ťahaj k hrudníku.|Švih; guľatý driek|chest-supported-row,bb-row
+shrug|Dumbbell Shrug|dumbbell|pull|tu|fo|wr|2|2|Ramená zdvihni rovno k ušiam, krátko podrž a spusti.|Krúženie ramenami; pokrčené lakte|bb-shrug
+bb-shrug|Barbell Shrug|barbell|pull|tu|fo|wr|1|5|Os pred stehnami, ramená rovno hore.|Pomoc nohami; krátky rozsah|shrug
+upright-row|Upright Row|cable|pull|ds|tu,bi|wr|1|2.5|Širší úchop, lakte ťahaj hore najviac po výšku ramien.|Úzky úchop; dvíhanie nad ramená cez bolesť|cable-lateral-raise
+incline-db-curl|Incline Dumbbell Curl|dumbbell|arms|bi|br,fo|wr|2|1|Lavička na 45 až 60 stupňov, ruky visia za telom. Lakte drž na mieste a ohýbaj.|Lakte idú dopredu; skrátený spodok; švih|preacher-curl,cable-curl,db-curl
+preacher-curl|Preacher Curl|machine|arms|bi|br,fo|wr|1|1.25|Celé ramená na opierke. Spúšťaj pomaly takmer do vystretia a ohni bez odlepenia.|Prudké vystretie v spodku; dvíhanie ramien|incline-db-curl,cable-curl,ez-curl
+hammer-curl|Hammer Curl|dumbbell|arms|br,bi|fo|wr|2|1|Dlane proti sebe, lakte pri tele, ohýbaj bez hojdania.|Švih trupom; lakte dopredu|rope-hammer-curl,db-curl
+rope-hammer-curl|Rope Hammer Curl|cable|arms|br,bi|fo|wr|1|1.25|Lano na dolnej kladke, lakte pri tele, ťahaj k ramenám.|Hojdanie; lakte dopredu|hammer-curl
+db-curl|Dumbbell Curl|dumbbell|arms|bi|br,fo|wr|2|1|Lakte pri tele, počas pohybu vytoč dlane hore.|Švih; krátky rozsah|cable-curl,incline-db-curl
+ez-curl|EZ Bar Curl|barbell|arms|bi|br,fo|wr|1|2.5|Úchop na šikmých častiach osi, lakte pri tele.|Záklon; lakte dopredu|db-curl,cable-curl
+cable-curl|Cable Curl|cable|arms|bi|br,fo|wr|1|1.25|Dolná kladka, lakte pri tele, plynulý pohyb hore aj dole.|Hojdanie; rýchly spust|db-curl,preacher-curl
+concentration-curl|Concentration Curl|dumbbell|arms|bi|br,fo|wr|2|1|V sede opri lakeť o vnútro stehna a ohýbaj.|Pohyb v ramene; krátky rozsah|preacher-curl
+triceps-pushdown|Triceps Pushdown|cable|arms|tr||wr|1|1.25|Lakte pri tele, tlač dole do vystretia a pomaly vráť.|Lakte idú dopredu; pomáhanie trupom|overhead-cable-ext,skullcrusher
+overhead-cable-ext|Overhead Cable Triceps Extension|cable|arms|tr||wr|1|1.25|Chrbtom ku kladke, lakte pri hlave. Nechaj triceps natiahnuť a vystri ruky.|Lakte do strán; prehnutý driek|triceps-pushdown,db-overhead-ext
+db-overhead-ext|Dumbbell Overhead Extension|dumbbell|arms|tr||wr|1|2|Jednoručku drž oboma rukami nad hlavou, spúšťaj za hlavu.|Lakte od seba; prehnutý driek|overhead-cable-ext
+skullcrusher|Skullcrusher|barbell|arms|tr||wr|1|2.5|Ležíš, ramená mierne za kolmicou, os spúšťaj za čelo a vystri.|Lakte do strán; os na čelo príliš rýchlo|overhead-cable-ext,triceps-pushdown
+close-grip-bench|Close Grip Bench Press|barbell|push|tr|ch,df|wr|1|2.5|Úchop na šírku ramien, lakte bližšie k telu.|Príliš úzky úchop; zalomené zápästia|triceps-pushdown,dip
+cable-kickback|Cable Triceps Kickback|cable|arms|tr||wr|2|1.25|V predklone drž rameno pri tele a vystri lakeť.|Pohyb v ramene; švih|triceps-pushdown
+wrist-curl|Wrist Curl|dumbbell|arms|fo||wr|2|1|Predlaktia opri o stehná alebo lavičku, ohýbaj iba zápästia.|Dvíhanie predlaktí; krátky rozsah|reverse-wrist-curl,farmer-carry
+reverse-wrist-curl|Reverse Wrist Curl|dumbbell|arms|fo||wr|2|1|Dlane dole, dvíhaj chrbty rúk.|Priťažká váha; švih|wrist-curl
+reverse-curl|Reverse Curl|barbell|arms|fo,br|bi|wr|1|2.5|Nadhmat, lakte pri tele, ohýbaj os k ramenám.|Zalomené zápästia; švih|hammer-curl
+dead-hang|Dead Hang|bodyweight|grip|fo|la|t|1|0|Vis na hrazde s aktívnymi ramenami.|Úplne uvoľnené ramená cez bolesť|farmer-carry
+farmer-carry|Farmer Carry|dumbbell|carry|fo|tu,ab,gl|wd|2|2|Vzpriamene kráčaj krátkymi krokmi, brucho pevné.|Nakláňanie do strán; dlhé kroky|dead-hang,sandbag-carry
+sandbag-carry|Sandbag Carry|other|carry|ab|gl,qu,tu,fo|wd|1|5|Vrece objím pred hrudníkom, drž sa vzpriamene.|Záklon; guľatý driek pri zdvihu|farmer-carry
+cable-crunch|Cable Crunch|cable|core|ab||wr|1|2.5|Kľak pod kladkou, lano pri hlave. Ohýbaj chrbticu, boky ostávajú na mieste.|Sadanie na päty; ťahanie rukami|machine-crunch,hanging-leg-raise
+machine-crunch|Machine Crunch|machine|core|ab||wr|1|2.5|Rebrá priťahuj k panve a pomaly vracaj.|Ťahanie rukami; švih|cable-crunch
+hanging-leg-raise|Hanging Leg Raise|bodyweight|core|ab|fo|bw|1|0|Z visu dvíhaj nohy a na konci podsaď panvu.|Hojdanie; pohyb iba v bedrách|toes-to-bar,knee-raise
+knee-raise|Hanging Knee Raise|bodyweight|core|ab|fo|bw|1|0|Kolená dvíhaj k hrudníku s podsadením panvy.|Švih; rýchly spust|hanging-leg-raise
+toes-to-bar|Toes-to-Bar|bodyweight|gymnastics|ab|la,fo|bw|1|0|Zo švihu dostaň špičky na hrazdu, ruky aktívne tlačia dole.|Strata rytmu; pokrčené ruky|hanging-leg-raise
+plank|Plank|bodyweight|core|ab|gl|t|1|0|Lakte pod ramenami, telo v priamke, zadok stiahnutý.|Prepadnutý driek; zadržaný dych|side-plank,dead-bug
+side-plank|Side Plank|bodyweight|core|ab|gl|t|1|0|Lakeť pod ramenom, boky vysoko.|Prepadnuté boky; rotácia|plank
+dead-bug|Dead Bug|bodyweight|core|ab||bw|1|0|Driek pritlač k zemi, striedavo vystieraj opačnú ruku a nohu.|Odlepený driek; rýchle tempo|plank
+ghd-situp|GHD Sit-up|machine|core|ab|qu|bw|1|0|Začni v malom rozsahu a pridávaj ho postupne.|Prudký pád do záklonu; veľa opakovaní hneď na začiatku|sit-up
+sit-up|Sit-up|bodyweight|core|ab||bw|1|0|Chodidlá spolu alebo zaistené, sadni si celým rozsahom.|Ťahanie za krk; trhnutie|cable-crunch
+russian-twist|Russian Twist|bodyweight|core|ab||bw|1|2.5|Mierny záklon, otáčaj hrudník zo strany na stranu.|Pohyb iba rukami; guľatý chrbát|cable-woodchop
+cable-woodchop|Cable Woodchop|cable|core|ab||wr|2|1.25|Ťahaj kladku šikmo cez telo, otáča sa hrudník aj boky.|Práca iba rukami|russian-twist
+pallof-press|Pallof Press|cable|core|ab||wr|2|1.25|Kladka zboku, ruky vystri pred seba a nenechaj sa otočiť.|Otáčanie trupu; príliš blízko pri kladke|plank
+back-squat|Back Squat|barbell|legs|qu|gl,ha,lb|wr|1|2.5|Os na trapézoch, nádych do brucha, drep aspoň po vodorovné stehná, kolená v smere špičiek.|Kolená dovnútra; dvíhanie bokov skôr než hrudníka; odlepené päty|front-squat,leg-press,goblet-squat
+front-squat|Front Squat|barbell|legs|qu|gl,ab|wr|1|2.5|Os na predných ramenách, lakte vysoko, trup vzpriamene.|Klesajúce lakte; guľatý chrbát|back-squat,goblet-squat
+goblet-squat|Goblet Squat|kettlebell|legs|qu|gl,ab|wr|1|4|Kettlebell drž pri hrudníku, sadni si medzi kolená.|Predklon; odlepené päty|back-squat,leg-press
+overhead-squat|Overhead Squat|barbell|weightlifting|qu|gl,df,ab|wr|1|2.5|Široký úchop, os nad stredom chodidla počas celého drepu.|Os dopredu; pokrčené lakte|front-squat,snatch
+leg-press|Leg Press|machine|legs|qu|gl,ha|wr|1|5|Chodidlá na šírku ramien, spúšťaj, kým driek ostáva opretý.|Odlepený driek; prudké vystretie kolien|back-squat,hack-squat
+hack-squat|Hack Squat|machine|legs|qu|gl|wr|1|5|Chrbát na opierke, kontrolovane dole, tlač cez celé chodidlo.|Odlepené päty; krátky rozsah|leg-press
+leg-extension|Leg Extension|machine|legs|qu||wr|1|2.5|Os stroja zarovnaj s kolenom, vystri a pomaly spusti.|Švih; odlepený zadok|leg-press
+bulgarian-split-squat|Bulgarian Split Squat|dumbbell|legs|qu|gl,ha|wr|2|2|Zadná noha na lavičke, klesaj zvislo, tlač prednou nohou.|Príliš krátky postoj; koleno dovnútra|lunge,step-up
+lunge|Walking Lunge|dumbbell|legs|qu|gl,ha|wr|2|2|Dlhší krok, zadné koleno tesne nad zem, trup vzpriamene.|Koleno dovnútra; náraz kolena o zem|bulgarian-split-squat,step-up
+step-up|Step-up|dumbbell|legs|qu|gl,ha|wr|2|2|Celé chodidlo na debnu, vystúp bez odrazu zo zeme.|Odraz spodnou nohou; koleno dovnútra|lunge,box-jump
+deadlift|Deadlift|barbell|legs|gl|ha,lb,mb,fo|wr|1|5|Os nad stredom chodidla, chrbát pevný, tlač zem od seba a os drž pri tele.|Guľatý driek; os ďaleko od tela; trhnutie|rdl,trap-bar-deadlift
+sumo-deadlift|Sumo Deadlift|barbell|legs|gl|qu,ha,lb,fo|wr|1|5|Široký postoj, kolená v smere špičiek, hrudník hore.|Boky vystrelia skôr; kolená dovnútra|deadlift
+trap-bar-deadlift|Trap Bar Deadlift|barbell|legs|gl|qu,ha,lb,fo|wr|1|5|Stoj v strede osi, chrbát pevný, vstaň tlakom do zeme.|Guľatý driek; trhnutie|deadlift
+rdl|Romanian Deadlift|barbell|legs|ha|gl,lb|wr|1|2.5|Mierne pokrčené kolená, boky posúvaj dozadu, os po stehnách, kým cítiš natiahnutie.|Guľatý chrbát; drepovanie; os od tela|deadlift,lying-leg-curl
+good-morning|Good Morning|barbell|legs|ha|gl,lb|wr|1|2.5|Os na chrbte, boky dozadu, chrbát rovný.|Guľatý chrbát; priveľká váha|rdl
+lying-leg-curl|Lying Leg Curl|machine|legs|ha|ca|wr|1|2.5|Boky pritlač k lavičke, päty ťahaj k zadku.|Dvíhanie bokov; rýchly spust|seated-leg-curl,rdl
+seated-leg-curl|Seated Leg Curl|machine|legs|ha|ca|wr|1|2.5|Opierku nad kolenami dotiahni, ohýbaj plným rozsahom.|Uvoľnená opierka; krátky rozsah|lying-leg-curl
+nordic-curl|Nordic Curl|bodyweight|legs|ha|gl|bw|1|0|Členky zaistené, telo v priamke, spúšťaj sa čo najpomalšie.|Ohnuté boky; pád|lying-leg-curl
+hip-thrust|Hip Thrust|barbell|legs|gl|ha|wr|1|5|Lopatky na lavičke, os na bokoch, hore vystri boky a podsaď panvu.|Prehnutý driek; krátky rozsah|glute-bridge,rdl
+glute-bridge|Glute Bridge|bodyweight|legs|gl|ha|bw|1|5|Chodidlá blízko zadku, zdvihni boky do priamky.|Prehýbanie drieku|hip-thrust
+back-extension|Back Extension|bodyweight|legs|lb|gl,ha|bw|1|2.5|Opierka pod bokmi, vystri sa do priamky, nie do záklonu.|Prehnaný záklon; švih|rdl
+standing-calf-raise|Standing Calf Raise|machine|legs|ca||wr|1|5|Päty spusti do natiahnutia, vystúp na špičky a krátko podrž.|Odrážanie; krátky rozsah|seated-calf-raise
+seated-calf-raise|Seated Calf Raise|machine|legs|ca||wr|1|2.5|Opierka na stehnách, plný rozsah v členku.|Odrážanie; rýchle tempo|standing-calf-raise
+snatch|Snatch|barbell|weightlifting|gl|qu,tu,df,ha,lb|wr|1|2.5|Široký úchop, os blízko tela, výbušné vystretie bokov a rýchle podsadenie pod os.|Skorý ťah rukami; os ďaleko od tela|power-snatch,overhead-squat
+power-snatch|Power Snatch|barbell|weightlifting|gl|tu,df,qu,ha|wr|1|2.5|Ako trh, ale os chytíš nad vodorovným drepom.|Vytláčanie na konci; skorý ťah rukami|snatch,db-snatch
+clean|Clean|barbell|weightlifting|gl|qu,tu,ha,lb|wr|1|2.5|Os po stehnách, vystretie bokov, rýchle lakte a chytenie v drepe.|Pomalé lakte; os oblúkom|power-clean,front-squat
+power-clean|Power Clean|barbell|weightlifting|gl|tu,qu,ha,lb|wr|1|2.5|Premiestnenie s chytením nad vodorovným drepom.|Skákanie dopredu; pomalé lakte|clean,kb-swing
+clean-and-jerk|Clean and Jerk|barbell|weightlifting|gl|qu,df,tr,tu|wr|1|2.5|Premiestni os na ramená, podrep, odraz a výraz nad hlavu.|Unáhlený výraz; os pred hlavou|clean,push-jerk
+push-jerk|Push Jerk|barbell|weightlifting|df|qu,tr,gl|wr|1|2.5|Podrep, odraz a rýchle podsadenie pod os s vystretými rukami.|Dotláčanie rukami; podrep dopredu|push-press
+thruster|Thruster|barbell|weightlifting|qu|df,gl,tr|wr|1|2.5|Z predného drepu vstaň výbušne a plynulo pokračuj tlakom nad hlavu.|Pauza medzi drepom a tlakom; klesajúce lakte|front-squat,push-press
+db-snatch|Dumbbell Snatch|dumbbell|weightlifting|gl|df,tu,qu|wr|1|2.5|Jednoručka zo zeme nad hlavu jedným pohybom, striedaj ruky.|Guľatý chrbát; vedenie oblúkom|power-snatch,kb-swing
+wall-ball|Wall Ball|other|metcon|qu|df,gl,tr|wr|1|1|Drep s loptou pri hrudníku, vstaň a hoď ju na cieľ.|Plytký drep; hádzanie iba rukami|thruster,goblet-squat
+kb-swing|Kettlebell Swing|kettlebell|metcon|gl|ha,lb,df|wr|1|4|Pohyb vychádza z bokov, kettlebell letí, ruky iba držia.|Drepovanie; dvíhanie ramenami; guľatý chrbát|rdl,db-snatch
+turkish-get-up|Turkish Get-up|kettlebell|core|ab|df,gl|wr|2|4|Pomaly vstaň zo zeme s kettlebellom nad hlavou, oči na záťaži.|Náhlenie; pokrčený lakeť|plank
+burpee|Burpee|bodyweight|metcon|ch|qu,ab,df|bw|1|0|Hrudník na zem, vyskoč s nohami k rukám a výskok s vystretými bokmi.|Prepadnutý driek; nevystreté boky|push-up
+box-jump|Box Jump|bodyweight|metcon|qu|gl,ca|bw|1|0|Doskoč celým chodidlom, vystri boky, zostúp po jednej nohe.|Doskok na okraj; zoskakovanie pri únave|step-up
+double-under|Double Under|bodyweight|metcon|ca|fo|bw|1|0|Výskok rovno hore, švihadlo točia zápästia.|Skákanie s pokrčenými kolenami; točenie ramenami|box-jump
+handstand-push-up|Handstand Push-up|bodyweight|gymnastics|df|tr,ds,tu|bw|1|0|Hlava a ruky tvoria trojuholník, spúšťaj sa kontrolovane.|Prehnutý driek; dopad na hlavu|ohp,seated-db-press
+rope-climb|Rope Climb|bodyweight|gymnastics|la|bi,br,fo,ab|bw|1|0|Lano zafixuj nohami, vystri sa a prechyť rukami. Dole zliezaj, neskáč.|Lezenie iba rukami; šmyk po lane|pull-up
+sled-push|Sled Push|other|metcon|qu|gl,ca|wd|1|5|Trup naklonený, krátke silné kroky.|Vzpriamený trup; dlhé kroky|leg-press
+row-erg|Row Erg|cardio|cardio|mb|la,qu,ha|dt|1|0|Poradie nohy, trup, ruky, späť naopak.|Skorý ťah rukami; guľatý chrbát|ski-erg,assault-bike
+ski-erg|Ski Erg|cardio|cardio|la|tr,ab|dt|1|0|Ťahaj zhora dole s ohnutím v bokoch.|Ťah iba rukami|row-erg
+assault-bike|Assault Bike|cardio|cardio|qu|df,ha|dt|1|0|Tlač nohami aj rukami, rovnomerné tempo.|Prestrelený začiatok|row-erg
+run|Beh|cardio|cardio|qu|ha,ca,gl|dt|1|0|Kratší krok, dopad pod telom, uvoľnené ramená.|Dlhý krok; rýchly začiatok|assault-bike
+stairs|Beh do schodov|cardio|cardio|qu|gl,ca|dt|1|0|Mierny predklon od členkov, celé alebo predné chodidlo na schod, pomáhaj si rukami.|Príliš rýchle prvé poschodia; ohnutý driek|step-up
