@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test'
+export default defineConfig({ testDir: 'e2e', timeout: 25_000, workers: 2, use: { baseURL: 'http://localhost:4173', viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'sk-SK', timezoneId: 'Europe/Bratislava', launchOptions: { executablePath: process.env.CHROME || undefined } }, webServer: { command: 'npm run preview', port: 4173, reuseExistingServer: true } })
