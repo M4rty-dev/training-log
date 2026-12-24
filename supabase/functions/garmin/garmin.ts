@@ -1,7 +1,8 @@
 // Čítanie z oficiálneho Garmin Connect Personal API (https://developer.garmin.com/gc-developer-program/personal/personal-api/).
 // Iba GET. Tu je všetko, čo závisí od Garminu, takže pri zmene ich rozhrania sa mení iba tento súbor.
 
-export const BASE = 'https://personal.connectapi.garmin.com'
+/** Adresa sa dá zmeniť iba na serveri, slúži na testy. */
+export const BASE = (globalThis as { Deno?: { env: { get: (k: string) => string | undefined } } }).Deno?.env.get('GARMIN_BASE_URL') ?? 'https://personal.connectapi.garmin.com'
 export class GarminError extends Error { constructor(message: string, readonly status: number) { super(message) } }
 type Fetch = typeof fetch
 type J = Record<string, any>
@@ -76,10 +77,10 @@ export const toDays = (sum: J | null, sleeps: J[] | null, hrv: J | null, vo2: J[
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10), DAY = 864e5
 /** Úseky po najviac 28 dňoch, lebo spánok má limit 31 dní na požiadavku. */
 export const chunks = (from: string, to: string, size = 28): [string, string][] => { const o: [string, string][] = []; for (let a = Date.parse(from); a <= Date.parse(to); a += size * DAY) o.push([iso(a), iso(Math.min(a + (size - 1) * DAY, Date.parse(to)))]); return o }
-export const pullActivities = async (c: Client, from: string, to: string) => { const out: NonNullable<ReturnType<typeof toActivity>>[] = []; for (let start = 0; start < 2000; start += 50) { const page: J[] = (await c.get('/activitylist-service/activities/search/activities', { start, limit: 50, startDate: from, endDate: to })) ?? []; out.push(...page.map(toActivity).filter(x => !!x)); if (page.length < 50) break } return out }
+export const pullActivities = async (c: Client, from: string, to: string) => { const out: NonNullable<ReturnType<typeof toActivity>>[] = []; for (let start = 0; start < 2000; start += 50) { const page: J[] = (await c.get('/activitylist-service/activities/search/activities', { start, limit: 50, startDate: from, endDate: to })) ?? []; out.push(...page.map(toActivity).filter(x => !!x)); if (page.length < 50) break } return [...new Map(out.map(a => [a.id, a])).values()] }
 /** Keď jeden zdroj zlyhá (hodinky ho nepodporujú), ostatné sa uložia aj tak. Iba zlý token skončí celé. */
 export const pullDays = async (c: Client, from: string, to: string) => {
   const soft = async (p: Promise<any>) => { try { return await p } catch (e) { if (e instanceof GarminError && [401, 429, 0].includes(e.status)) throw e; return null } }, out: Day[] = []
   for (const [a, b] of chunks(from, to)) out.push(...toDays(await soft(c.get('/usersummary-service/v2/dailysummaries', { startDate: a, endDate: b })), await soft(c.get('/sleep-service/sleep/dailySleepSummariesByDate', { startDate: a, endDate: b })), await soft(c.get(`/hrv-service/hrv/daily/${a}/${b}`)), await soft(c.get(`/metrics-service/metrics/maxmet/daily/${a}/${b}`))))
-  return out
+  return [...new Map(out.map(d => [d.id, d])).values()] /* databáza odmietne ten istý deň dvakrát v jednej dávke */
 }

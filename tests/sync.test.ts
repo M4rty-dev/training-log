@@ -3,7 +3,9 @@ import { PGlite } from '@electric-sql/pglite'
 import { beforeAll, beforeEach, expect, it } from 'vitest'
 import { BUILTIN } from '../src/data/exercises'
 import { exportAll, exportCsv, importAll } from '../src/db/backup'
-import { SYNCED, alive, db, patch, put, type SyncedTable } from '../src/db/db'
+import { AOS } from '../src/data/aos'
+import { toActivity } from '../supabase/functions/garmin/garmin'
+import { DEFAULT_SETTINGS, SYNCED, alive, db, patch, put, type SyncedTable } from '../src/db/db'
 import { restoreConflict, syncOnce, wipe, type Remote } from '../src/db/sync'
 import { activeSession, addSet, discardSession, finishSession, historyOf, itemsOf, setsOf, startSession, swapExercise } from '../src/db/workout'
 
@@ -113,3 +115,16 @@ it('fotky: iba vlastný priečinok', async () => {
   const add = (u: string | null, name: string, bucket = 'photos') => as(u, q => q('insert into storage.objects (bucket_id, name) values ($1, $2)', [bucket, name])); await add(A, `${A}/1.jpg`); await expect(add(B, `${A}/2.jpg`)).rejects.toThrow('row-level'); await expect(add(null, `${A}/2.jpg`)).rejects.toThrow('row-level'); await expect(add(A, `${A}/2.jpg`, 'iny')).rejects.toThrow('row-level')
   expect((await as(B, q => q('select 1 from storage.objects'))).length).toBe(0); expect((await as(B, q => q('delete from storage.objects returning 1'))).length).toBe(0); expect((await as(A, q => q('delete from storage.objects returning 1'))).length).toBe(1); expect((await pg.query('select public from storage.buckets')).rows).toEqual([{ public: false }])
 })
+it('všetko, čo appka zapisuje, databáza prijme a druhé zariadenie dostane rovnaké', async () => {
+  const day = '2026-12-20', rows: [SyncedTable, Record<string, unknown>][] = [
+    ['user_settings', { ...DEFAULT_SETTINGS, mode: 'competition', mode_until: '2027-01-28', photo_weeks: 4, gym_id: 'g', focus: 'Schody' }], ['gyms', { id: 'g', name: 'Gym', equipment: 'cable,machine', bar_kg: 20, plates: '20x4, 2.5x2', note: '' }], ['checkins', { id: day, sleep_h: 7.5, sleep_q: 4, energy: 3, soreness: 2, stress: 1, motivation: 5, resting_hr: 50, hrv: null, pain: '', note: '' }], ['nutrition', { id: day, protein_g: 120, water_ml: 1750, kcal: null }],
+    ['goals', { id: 'g1', kind: 'weight', title: 'Tlak 40', ref_id: 'incline-db-press', start_value: 24, target: 40, due_on: null, done_on: null, note: '' }], ['events', { id: 'e1', title: 'Beh', held_on: '2027-05-01', place: '', discipline: 'run', floors: null, previous_s: null, goal_s: 1500, result_s: null, taper_days: 0, note: '' }], ...AOS.map(t => ['tests', { ...t }] as [SyncedTable, Record<string, unknown>]), ['test_results', { id: 'r1', test_id: 'aos-clnkovy', value: 31.4, measured_on: day, note: '' }],
+    ['experiments', { id: 'x1', title: 'Série', hypothesis: '', a_name: '2', b_name: '3', start_on: '2026-10-01', split_on: '2026-11-01', end_on: '2026-12-01', exercises: 'bench-press,pec-deck', note: '' }], ['muscle_targets', { id: 'ds', min_sets: 8, max_sets: 16 }], ['body_measurements', { id: 'bm', kind: 'thigh', value: 58.5, measured_on: day }], ['photos', { id: 'p1', pose: 'front', taken_on: day, weight_kg: 78.4, width: 1200, height: 1600, bytes: 300000, note: '', uploaded: true }],
+    ['sessions', { id: 'cf', template_id: null, sport: 'crossfit', title: 'Fran', status: 'done', started_at: '2026-12-20T16:00:00.000Z', ended_at: '2026-12-20T17:00:00.000Z', note: '', gym_id: null, data: { wod_type: 'fortime', time_s: 310, rx: true, muscles: ['df', 'qu'], wod: 'Thrusters\nPull-ups' } }], ['watch_days', { id: day, resting_hr: 50, sleep_s: 27000, deep_s: null, light_s: null, rem_s: null, awake_s: null, sleep_score: null, steps: 9000, floors: 12.5, distance_m: null, calories: 2900, stress: 30, hrv: null, hrv_status: null, bb_high: null, bb_low: null, vo2max: 54.3 }],
+    ['activities', { ...toActivityRow(), session_id: 'cf' }], ['exercises', { id: 'own-1', name: 'Vlastný', equipment: 'other', category: 'custom', measure: 'wr', sides: 1, increment_kg: 2.5, technique: '', mistakes: '', alternatives: '' }], ['exercise_muscles', { id: 'own-1:ch', exercise_id: 'own-1', muscle_id: 'ch', role: 'primary' }], ['exercise_prefs', { id: 'own-1', increment_kg: null, note: 'sedadlo 4' }],
+  ]
+  for (const [t, r] of rows) await put(t, r); const { id } = await train(); await finishSession(id); await syncOnce(remote(A)); const snap = async () => Object.fromEntries(await Promise.all(SYNCED.map(async t => [t, (await db.table(t).toArray()).map(({ dirty: _, base_at: __, updated_at: ___, ...x }) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, /_at$/.test(k) && v ? new Date(v as string).toISOString() : v]))).sort((a, b) => String(a.id).localeCompare(String(b.id)))]))), before = await snap()
+  expect(await db.sessions.where('dirty').equals(1).count()).toBe(0); await wipe(); await syncOnce(remote(A)); expect(await snap()).toEqual(before); expect(await db.conflicts.count()).toBe(0)
+  const file = await exportAll(); await wipe(); await importAll(file); expect((await snap()).activities).toEqual(before.activities)
+})
+const toActivityRow = () => { const { vo2: _, ...a } = toActivity({ activityId: 5, activityName: 'CrossFit', startTimeGMT: '2026-12-20 16:02:00', duration: 3500, activityType: { typeKey: 'indoor_cardio' }, averageHR: 150, distance: null })!; return { ...a, hr_source: 'unknown', hidden: false } }
