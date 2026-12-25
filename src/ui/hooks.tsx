@@ -1,3 +1,4 @@
+import { liveQuery } from 'dexie'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { BUILTIN, type Exercise } from '../data/exercises'
@@ -23,10 +24,17 @@ export const ExerciseProvider = ({ children }: { children: ReactNode }) => {
 export const useExercises = () => useContext(Ctx)
 
 export interface Full { session: Session; items: { we: WorkoutExercise; sets: WorkoutSet[] }[] }
-/** Všetky dokončené tréningy aj so sériami, od najnovšieho. */
-export const useHistory = () => useLiveQuery(async () => {
+const loadHistory = async () => {
   const [s, w, x] = await Promise.all([db.sessions.where('status').equals('done').toArray(), db.workout_exercises.toArray(), db.workout_sets.toArray()]), by = new Map<string, WorkoutSet[]>(), bw = new Map<string, Full['items']>()
   for (const y of alive(x)) (by.get(y.workout_exercise_id) ?? by.set(y.workout_exercise_id, []).get(y.workout_exercise_id)!).push(y)
   for (const y of alive(w)) (bw.get(y.session_id) ?? bw.set(y.session_id, []).get(y.session_id)!).push({ we: y, sets: (by.get(y.id) ?? []).sort((a, b) => a.position - b.position) })
   return alive(s).sort((a, b) => b.started_at.localeCompare(a.started_at)).map((session): Full => ({ session, items: (bw.get(session.id) ?? []).sort((a, b) => a.we.position - b.we.position) }))
-})
+}
+/** Jedna spoločná kópia pre všetky obrazovky. Načíta sa raz a obnoví sa, keď sa zmení databáza. */
+let hist: Full[] | undefined, sub1: { unsubscribe: () => void } | null = null, idle = 0; const watch = new Set<() => void>()
+/* počas tréningu históriu nikto nesleduje, preto sa pri každej sérii nečíta celá databáza */
+const watchHistory = (f: () => void) => { watch.add(f); clearTimeout(idle); sub1 ??= liveQuery(loadHistory).subscribe({ next: v => { hist = v; watch.forEach(g => g()) }, error: e => { sub1 = null; console.error(e) } }); return () => { watch.delete(f); if (!watch.size) idle = window.setTimeout(() => { sub1?.unsubscribe(); sub1 = null }, 300) } }
+/** To, čo už je načítané, bez čakania */
+export const cachedHistory = () => hist
+/** Všetky dokončené tréningy aj so sériami, od najnovšieho. */
+export const useHistory = () => useSyncExternalStore(watchHistory, () => hist)

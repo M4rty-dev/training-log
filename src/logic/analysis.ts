@@ -48,6 +48,8 @@ export const balance = (hist: Full[], get: Get): Pair[] => {
   return [{ a: 'Prsia', b: 'Chrbát', x: uniq(['cu', 'ch']), y: uniq(['la', 'mb']) }, { a: 'Predné ramená', b: 'Zadné ramená', x: l.df.weighted, y: l.dr.weighted }, { a: 'Biceps a brachialis', b: 'Triceps', x: uniq(['bi', 'br']), y: uniq(['tr']) }, { a: 'Príťahy vodorovné', b: 'Príťahy zvislé', x: n('hpull'), y: n('vpull') }, { a: 'Tlaky vodorovné', b: 'Tlaky zvislé', x: n('hpush'), y: n('vpush') }]
 }
 
+/** Série cviku po tréningoch, od najnovšieho. Rovnaké ako historyOf, ale z už načítanej histórie. */
+export const pastOf = (hist: Full[], id: string, variant?: string) => hist.map(f => f.items.filter(i => i.we.exercise_id === id && (variant === undefined || (i.we.variant ?? '') === variant)).flatMap(i => i.sets).filter(s => s.done)).filter(s => s.length)
 /** Index výkonu = váha × (1 + opakovania / 30). Slúži iba na porovnanie toho istého cviku v čase, aj pri vyšších opakovaniach. */
 export const index = (s: SetLike) => (s.weight_kg ?? 0) > 0 ? s.weight_kg! * (1 + (s.reps ?? 0) / 30) : (s.reps ?? 0)
 export interface Point { at: string; session_id: string; weight: number; reps: number; e1rm: number | null; index: number; volume: number; sets: number; rir: number | null; drop: number | null; rest: number | null }

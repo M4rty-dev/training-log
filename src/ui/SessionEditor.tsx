@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, Check, Delete, Ellipsis, Flame, Info, Link2, Mic, Plus, Repeat, Tag, Weight, StickyNote, Trash2, Trophy } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useState, type ReactNode } from 'react'
+import Dexie from 'dexie'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Exercise, Measure } from '../data/exercises'
 import { MUSCLE_NAME } from '../data/muscles'
 import { db, patch, put, remove } from '../db/db'
@@ -11,7 +12,7 @@ import { num } from '../logic/format'
 import { warmups } from '../logic/plates'
 import { SET_TYPE, advise, recordIn, type Advice } from '../logic/training'
 import { ExercisePicker } from './ExercisePicker'
-import { go, useExercises } from './hooks'
+import { cachedHistory, go, useExercises } from './hooks'
 import { Confirm, Row, Sheet, Stepper } from './kit'
 import { PlateSheet } from './PlateSheet'
 import { Dictate, VariantSheet } from './SetTools'
@@ -29,7 +30,9 @@ interface Item { we: WorkoutExercise; sets: WorkoutSet[]; prev: WorkoutSet[]; pr
 /** Cviky a série jedného tréningu. live = práve prebieha (pauzy, odporúčania), inak úprava starého záznamu. */
 export const SessionEditor = ({ id, live, startedAt }: { id: string; live: boolean; startedAt: string }) => {
   const { get } = useExercises(), [cur, setCur] = useState<Cur | null>(null), [add, setAdd] = useState(false)
-  const items = useLiveQuery(async () => Promise.all((await itemsOf(id)).map(async (we): Promise<Item> => { const ex = get(we.exercise_id), h = await historyOf(we.exercise_id, startedAt, we.variant ?? ''), inc = (await db.exercise_prefs.get(we.exercise_id))?.increment_kg ?? ex.increment_kg; return { we, sets: await setsOf(we.id), prev: (h[0]?.sets ?? []).filter(s => s.type !== 'warmup'), prevAt: h[0]?.session.started_at ?? null, past: h.flatMap(x => x.sets), advice: advise(we, h.map(x => x.sets), inc, ex.measure), inc } })), [id, get, startedAt])
+  /* staršie tréningy sa počas zápisu nemenia, stačí ich prečítať raz */
+  const [ready] = useState(cachedHistory), cache = useRef(new Map<string, ReturnType<typeof historyOf>>()), past = (e: string, v: string) => { const k = e + '|' + v; if (!cache.current.has(k)) cache.current.set(k, ready ? Promise.resolve(ready.filter(f => f.session.started_at < startedAt).flatMap(f => { const sets = f.items.filter(i => i.we.exercise_id === e && (i.we.variant ?? '') === v).flatMap(i => i.sets).filter(s => s.done); return sets.length ? [{ session: f.session, sets }] : [] })) : Promise.resolve(Dexie.ignoreTransaction(() => historyOf(e, startedAt, v)))); return cache.current.get(k)! }
+  const items = useLiveQuery(async () => Promise.all((await itemsOf(id)).map(async (we): Promise<Item> => { const ex = get(we.exercise_id), h = await past(we.exercise_id, we.variant ?? ''), inc = (await db.exercise_prefs.get(we.exercise_id))?.increment_kg ?? ex.increment_kg; return { we, sets: await setsOf(we.id), prev: (h[0]?.sets ?? []).filter(s => s.type !== 'warmup'), prevAt: h[0]?.session.started_at ?? null, past: h.flatMap(x => x.sets), advice: advise(we, h.map(x => x.sets), inc, ex.measure), inc } })), [id, get, startedAt])
   if (!items) return null
 
   /* sivé číslo v klávesnici: opakovania z poslednej hotovej série, na potvrdenie stačí jedno ťuknutie */

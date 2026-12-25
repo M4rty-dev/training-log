@@ -3,8 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo, useState } from 'react'
 import { MUSCLE_NAME, type MuscleId } from '../data/muscles'
 import { db } from '../db/db'
-import { historyOf, prescriptionOf, startSession } from '../db/workout'
-import { between, loads } from '../logic/analysis'
+import { prescriptionOf, startSession } from '../db/workout'
+import { between, loads, pastOf } from '../logic/analysis'
 import { addDays, dur, relDay } from '../logic/dates'
 import { num, plural } from '../logic/format'
 import { MODES, modeOf } from '../logic/modes'
@@ -21,7 +21,7 @@ import { Ready } from './Recovery'
 type T = '0' | '20' | '30' | '45' | '60' | '90'
 export const Prep = ({ id }: { id: string }) => {
   const { get } = useExercises(), hist = useHistory(), s = useSettings(), tips = useTips(id), [min, setMin] = useState<T>('0'), [swap, setSwap] = useState<Record<string, string>>({}), tpl = useLiveQuery(() => db.templates.get(id), [id]), plan = useLiveQuery(() => prescriptionOf(id), [id]), gym = useLiveQuery(async () => s.gym_id ? await db.gyms.get(s.gym_id) : undefined, [s.gym_id]), items = useMemo(() => plan?.map(x => swap[x.id] ? { ...x, exercise_id: swap[x.id] } : x), [plan, swap])
-  const adv = useLiveQuery(async () => { const o: Record<string, { w: number | null; kind: string; why: string }> = {}; for (const x of (await prescriptionOf(id)).map(y => swap[y.id] ? { ...y, exercise_id: swap[y.id] } : y)) { const e = get(x.exercise_id), h = await historyOf(x.exercise_id), inc = (await db.exercise_prefs.get(x.exercise_id))?.increment_kg ?? e.increment_kg, a = advise(x, h.map(y => y.sets), inc, e.measure); o[x.exercise_id] = { w: a.weight, kind: a.kind, why: a.why } } return o }, [id, get, swap])
+  const prefs = useLiveQuery(async () => new Map((await db.exercise_prefs.toArray()).map(p => [p.id, p.increment_kg]))), adv = useMemo(() => hist && items && prefs ? Object.fromEntries(items.map(x => { const e = get(x.exercise_id), a = advise(x, pastOf(hist, x.exercise_id), prefs.get(x.exercise_id) ?? e.increment_kg, e.measure); return [x.exercise_id, { w: a.weight, kind: a.kind }] })) : undefined, [hist, items, prefs, get])
   const main = useMemo(() => [...new Set((items ?? []).flatMap(x => get(x.exercise_id).primary))] as MuscleId[], [items, get])
   if (!hist || !tpl || !items || !adv) return null
   const now = new Date(), week = loads(between(hist, addDays(now, -7), addDays(now, 1)), get, s.indirect_pct / 100), short = min === '0' ? items : shorten(items, +min, get), real = usual(id, hist), est = min === '0' && real ? real : estimate(short, get), cut = min !== '0' && JSON.stringify(short) !== JSON.stringify(items), mode = modeOf(s), recent = hist.filter(f => +now - Date.parse(f.session.started_at) < 72 * 36e5)

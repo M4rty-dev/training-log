@@ -19,15 +19,15 @@ export const tonnage = (sets: SetLike[], ex: Pick<Exercise, 'measure' | 'sides'>
 export const e1rm = (w: number | null, r: number | null) => !w || !r || r > 12 ? null : r === 1 ? w : w * (1 + r / 30)
 
 export interface Best { weight: number; e1rm: number; repsAt: Map<number, number>; reps: number; seconds: number }
-export const bestOf = (sets: SetLike[]): Best => {
-  const b: Best = { weight: 0, e1rm: 0, repsAt: new Map(), reps: 0, seconds: 0 }
+export const bestOf = (sets: SetLike[], b: Best = { weight: 0, e1rm: 0, repsAt: new Map(), reps: 0, seconds: 0 }): Best => {
   for (const s of sets.filter(isWork)) { const w = s.weight_kg ?? 0, r = s.reps ?? 0; if (r > 0) { b.weight = Math.max(b.weight, w); b.e1rm = Math.max(b.e1rm, e1rm(w, r) ?? 0); b.repsAt.set(w, Math.max(b.repsAt.get(w) ?? 0, r)); b.reps = Math.max(b.reps, r) } b.seconds = Math.max(b.seconds, s.seconds ?? 0) }
   return b
 }
 /** Rekord oproti všetkému, čo bolo predtým. Úplne prvý tréning cviku rekordom nie je. */
-export const recordIn = (s: SetLike, prev: SetLike[], measure: Measure): string | null => {
-  if (!isWork(s) || !prev.some(isWork)) return null
-  const b = bestOf(prev), w = s.weight_kg ?? 0, r = s.reps ?? 0
+export const recordIn = (s: SetLike, prev: SetLike[], measure: Measure): string | null => prev.some(isWork) ? recordOver(s, bestOf(prev), measure) : null
+export const recordOver = (s: SetLike, b: Best, measure: Measure): string | null => {
+  if (!isWork(s)) return null
+  const w = s.weight_kg ?? 0, r = s.reps ?? 0
   if (measure === 't') return (s.seconds ?? 0) > b.seconds ? 'najdlhší čas' : null
   if (!loaded(measure) || r < 1) return null
   if (w > b.weight) return 'najvyššia váha'

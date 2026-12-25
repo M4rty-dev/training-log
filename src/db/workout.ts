@@ -12,15 +12,15 @@ export const prescriptionOf = async (template_id: string) => { const s = (await 
 /** Spustí tréning. Predpis sa skopíruje, neskoršia úprava šablóny ho nezmení. items = skrátená verzia z prípravy. */
 export const startSession = async (template_id: string | null, items?: TemplateExercise[]) => {
   const running = await activeSession(); if (running) return running.id
-  const tpl = template_id ? await db.templates.get(template_id) : undefined, id = uid(), gym_id = (await db.user_settings.get('me'))?.gym_id ?? null, list = items ?? (tpl ? await prescriptionOf(tpl.id) : [])
+  const tpl = template_id ? await db.templates.get(template_id) : undefined, id = uid(), gym_id = (await db.user_settings.get('me'))?.gym_id ?? null, list = items ?? (tpl ? await prescriptionOf(tpl.id) : []), variants = await lastVariants(list.map(x => x.exercise_id), gym_id)
   await db.transaction('rw', db.sessions, db.workout_exercises, db.workout_sets, async () => {
     await put('sessions', { id, template_id: tpl?.id ?? null, sport: 'strength', title: tpl?.name ?? 'Vlastný tréning', status: 'active', started_at: new Date().toISOString(), ended_at: null, note: '', gym_id, data: {} })
-    for (const [position, x] of list.entries()) await insertExercise(id, { ...pick(x), position, variant: await lastVariant(x.exercise_id, gym_id) })
+    for (const [position, x] of list.entries()) await insertExercise(id, { ...pick(x), position, variant: variants.get(x.exercise_id) ?? '' })
   })
   return id
 }
 /** Naposledy použitý stroj tohto cviku v tej istej posilňovni */
-const lastVariant = async (exercise_id: string, gym_id: string | null) => { const a = (await db.workout_exercises.where('exercise_id').equals(exercise_id).toArray()).filter(x => !x.deleted), s = await db.sessions.bulkGet(a.map(x => x.session_id)); return a.map((x, i) => ({ x, s: s[i] })).filter(y => y.s?.status === 'done' && !y.s.deleted && (y.s.gym_id ?? null) === gym_id).sort((p, q) => q.s!.started_at.localeCompare(p.s!.started_at))[0]?.x.variant ?? '' }
+const lastVariants = async (ids: string[], gym_id: string | null) => { const a = alive(await db.workout_exercises.where('exercise_id').anyOf(ids).filter(x => !!x.variant).toArray()), out = new Map<string, string>(); if (!a.length) return out; for (const e of new Set(a.map(x => x.exercise_id))) { const all = alive(await db.workout_exercises.where('exercise_id').equals(e).toArray()), s = await db.sessions.bulkGet(all.map(x => x.session_id)); out.set(e, all.map((x, i) => ({ x, s: s[i] })).filter(y => y.s?.status === 'done' && !y.s.deleted && (y.s.gym_id ?? null) === gym_id).sort((p, q) => q.s!.started_at.localeCompare(p.s!.started_at))[0]?.x.variant ?? '') } return out }
 type Prescription = Pick<WorkoutExercise, 'exercise_id' | 'position' | 'sets' | 'rep_min' | 'rep_max' | 'target_rir' | 'rest_s' | 'superset' | 'note'>
 const pick = ({ exercise_id, position, sets, rep_min, rep_max, target_rir, rest_s, superset, note }: Prescription): Prescription => ({ exercise_id, position, sets, rep_min, rep_max, target_rir, rest_s, superset, note })
 const insertExercise = async (session_id: string, p: Prescription & { variant?: string }) => { const id = uid(); await put('workout_exercises', { id, session_id, variant: '', ...p }); await put('workout_sets', Array.from({ length: p.sets }, (_, i) => emptySet(id, i))); return id }
@@ -29,7 +29,7 @@ export const newPrescription = (ex: Exercise, position: number, rest_s: number):
 export const itemsOf = async (session_id: string) => alive(await db.workout_exercises.where('session_id').equals(session_id).toArray()).sort((a, b) => a.position - b.position)
 export const setsOf = async (we: string) => alive(await db.workout_sets.where('workout_exercise_id').equals(we).toArray()).sort((a, b) => a.position - b.position)
 
-export const addExercise = async (session_id: string, ex: Exercise) => { const a = await itemsOf(session_id), gym = (await db.sessions.get(session_id))?.gym_id ?? null, rest = (await db.user_settings.get('me'))?.rest_s ?? 120; return insertExercise(session_id, { ...newPrescription(ex, (a.at(-1)?.position ?? -1) + 1, rest), variant: await lastVariant(ex.id, gym) }) }
+export const addExercise = async (session_id: string, ex: Exercise) => { const a = await itemsOf(session_id), gym = (await db.sessions.get(session_id))?.gym_id ?? null, rest = (await db.user_settings.get('me'))?.rest_s ?? 120; return insertExercise(session_id, { ...newPrescription(ex, (a.at(-1)?.position ?? -1) + 1, rest), variant: (await lastVariants([ex.id], gym)).get(ex.id) ?? '' }) }
 /** Pred prvú sériu vloží rozcvičku s vyplnenou váhou. Staré neodškrtnuté rozcvičky nahradí. */
 export const setWarmups = async (we: string, w: { weight_kg: number; reps: number }[]) => { const all = await setsOf(we), old = all.filter(x => x.type === 'warmup' && !x.done), keep = all.filter(x => !old.includes(x)), kept = keep.filter(x => x.type === 'warmup').length; await remove('workout_sets', old.map(x => x.id)); for (const [i, x] of keep.entries()) { const p = i < kept ? i : i + w.length; if (x.position !== p) await patch('workout_sets', x.id, { position: p }) } await put('workout_sets', w.map((y, i) => ({ ...emptySet(we, kept + i, 'warmup'), ...y }))) }
 /** Výmena, keď je stroj obsadený. Hotové série ostanú pri pôvodnom cviku, zvyšné prejdú na nový. */
@@ -46,7 +46,10 @@ export const addSet = async (we: string, type: WorkoutSet['type'] = 'work') => {
 /** Predchádzajúce tréningy cviku, od najnovšieho. before = iba staršie, variant = iba tento stroj. */
 export const historyOf = async (exercise_id: string, before?: string, variant?: string) => {
   const we = alive(await db.workout_exercises.where('exercise_id').equals(exercise_id).toArray()).filter(x => variant === undefined || (x.variant ?? '') === variant), out: { session: Session; sets: WorkoutSet[] }[] = []
-  for (const x of we) { const session = await db.sessions.get(x.session_id); if (!session || session.deleted || session.status !== 'done' || (before && session.started_at >= before)) continue; const sets = (await setsOf(x.id)).filter(s => s.done); if (sets.length) { const same = out.find(o => o.session.id === session.id); if (same) same.sets.push(...sets); else out.push({ session, sets }) } }
+  /* dva hromadné dotazy namiesto dvoch na každý tréning: po rokoch zápisov je to rozdiel sekúnd */
+  const ses = await db.sessions.bulkGet(we.map(x => x.session_id)), ok = we.map((x, i) => ({ x, session: ses[i] })).filter((y): y is { x: WorkoutExercise; session: Session } => !!y.session && !y.session.deleted && y.session.status === 'done' && !(before && y.session.started_at >= before)), by = new Map<string, WorkoutSet[]>()
+  for (const s of await db.workout_sets.where('workout_exercise_id').anyOf(ok.map(y => y.x.id)).toArray()) if (!s.deleted && s.done) by.set(s.workout_exercise_id, [...(by.get(s.workout_exercise_id) ?? []), s])
+  for (const { x, session } of ok) { const sets = (by.get(x.id) ?? []).sort((a, b) => a.position - b.position); if (sets.length) { const same = out.find(o => o.session.id === session.id); if (same) same.sets.push(...sets); else out.push({ session, sets }) } }
   return out.sort((a, b) => b.session.started_at.localeCompare(a.session.started_at))
 }
 
