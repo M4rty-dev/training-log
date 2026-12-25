@@ -10,6 +10,10 @@ export const clean = async (src: Blob): Promise<{ blob: Blob; width: number; hei
   for (const q of [.86, .75, .6]) { const blob = await new Promise<Blob | null>(r => c.toBlob(r, 'image/jpeg', q)); if (blob && blob.size <= 2.9e6) return { blob, width, height } } throw new Error('Fotku sa nepodarilo zmenšiť.')
 }
 export const addPhoto = async (src: Blob, pose: Pose, taken_on: string, weight_kg: number | null) => { const { blob, width, height } = await clean(src), id = uid(); if (pose === 'profile') for (const p of alive(await db.photos.toArray()).filter(x => x.pose === 'profile')) await dropPhoto(p.id); await db.photo_files.put({ id, blob }); await put('photos', { id, pose, taken_on, weight_kg, width, height, bytes: blob.size, note: '', uploaded: false }); void syncPhotos(); return id }
+/** Fotka tabule patrí k tréningu: v poznámke má wod:<id>. Medzi progresovými fotkami sa neukazuje. */
+export const addBoard = async (src: Blob, session: string, day: string) => { await dropBoard(session); const id = await addPhoto(src, 'custom', day, null); await patch('photos', id, { note: 'wod:' + session }); void syncPhotos() }
+export const boardOf = async (session: string) => alive(await db.photos.toArray()).find(p => p.note === 'wod:' + session)
+export const dropBoard = async (session: string) => { const p = await boardOf(session); if (p) await dropPhoto(p.id) }
 export const dropPhoto = async (id: string) => { await db.photo_files.delete(id); await remove('photos', id); void syncPhotos() }
 const me = async () => (await sb?.auth.getSession())?.data.session?.user.id
 let busy = false

@@ -16,5 +16,12 @@ export const seedTemplates: Template[] = T.map(([id, name, note], sort) => ({ id
 export const seedTemplateExercises: TemplateExercise[] = T.flatMap(([id, , , ex]) => ex.map(([exercise_id, sets, rep_min, rep_max, target_rir, rest_s], position) => ({ id: `${id}-${position + 1}`, template_id: id, exercise_id, position, sets, rep_min, rep_max, target_rir, rest_s, superset: false, note: '', ...old })))
 export const seedPlanDays: PlanDay[] = D.map(([weekday, sport, title, template_id, optional], i) => ({ id: `day-${i + 1}`, weekday, position: i, sport, title, template_id, optional, ...old }))
 
-/** Súťaž zo zadania. */
-export const seedEvents: Event[] = [{ id: 'polus-2027', title: 'Polus Tower Run', held_on: '2027-01-28', place: '', discipline: 'stairs', floors: 19, previous_s: 311, goal_s: 240, result_s: null, taper_days: 5, note: '', ...old }]
+/** Behy do schodov 2027, iba Bratislava. Termíny overené 25. 12. 2026 (racemeter.sk, towerrunningslovakia.sk, all-sportevents.eu). */
+const RUNS: [string, string, string, number | null, string][] = [
+  ['aupark-2027', 'Aupark Tower Run', '2027-01-23', 20, ''], ['lakeside-2027', 'Lakeside Park Run', '2027-02-27', null, ''], ['polus-2027', 'Polus Tower Run', '2027-04-17', 19, '416 schodov'],
+  ['horsky-2027', 'Horský Park Sprint', '2027-05-29', null, '242 schodov, prevýšenie 38 m'], ['ufo-2027', 'UFO Vertical Sprint', '2027-06-26', 23, '430 schodov, prevýšenie 95 m'], ['nivy-2027', 'Nivy Tower Run', '2027-10-16', null, ''],
+]
+export const seedEvents: Event[] = RUNS.map(([id, title, held_on, floors, note]) => ({ id, title, held_on, place: 'Bratislava', discipline: 'stairs', floors, previous_s: id === 'polus-2027' ? 311 : null, goal_s: id === 'polus-2027' ? 240 : null, result_s: null, taper_days: 5, note, ...old }))
+/** Hasičské súťaže na celom Slovensku. Termíny 2027 zatiaľ nikto nezverejnil, toto sú kolá z roku 2026 na orientáciu. */
+export const FIRE_2026: [string, string][] = [['Železný hasič Špačince', '9. 5.'], ['Hradný Železný Hasič', '16. 5.'], ['TFA Slovakia, Banská Bystrica', '13. 6.'], ['Sielnica', '29. 8.'], ['Liptovská Teplička', '19. 9.'], ['Horehronský pohár TFA', '3. 10.'], ['Memoriál Jaroslava Mendera', '12. 12.']]
+export const FIRE_LINKS: [string, string, string][] = [['SLŽH', 'Slovenská liga železných hasičov', 'https://slzh.sk/sutaze'], ['TFA, FCC, SLŽH', 'zeleznyhasic.sk, spoločný kalendár', 'https://zeleznyhasic.sk/kalendar'], ['TFA a hasičský šport', 'hasicskysport.sk, aj zahraničie', 'https://hasicskysport.sk/hasicske-sutaze']]

@@ -1,63 +1,90 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 
-/* Čierna činkáreň: čierne pozadie, tmavosivé plochy, modrý akcent. Farby športov sú farby kotúčov. */
-:root { --bg: #000; --s1: #16181c; --s2: #23262c; --s3: #32363e; --ink: #f4f6f8; --mut: #a4abb6; --acc: #4a93ff; --on: #04142b; --ok: #37cf78; --okbg: #0f2a1b; --bad: #ff7468; --gold: #ffc233;
-  --strength: #4a93ff; --crossfit: #ff5a4f; --stairs: #ffc233; --swim: #2fcf8e; --run: #ff9a3d; --bike: #b98bff; --walk: #9fb0c3; --other: #d7dce3; --rest: #5b626d; color-scheme: dark }
-:root[data-theme=light] { --bg: #eceef2; --s1: #fff; --s2: #e4e7ed; --s3: #cbd1da; --ink: #13161b; --mut: #575f6c; --acc: #0f5fdc; --on: #fff; --ok: #14824a; --okbg: #dff4e7; --bad: #c4291c; --gold: #8f6200;
-  --strength: #1e6ee8; --crossfit: #dd3a2e; --stairs: #e0a300; --swim: #14a36b; --run: #e0761a; --bike: #8a55e0; --walk: #7b8b9e; --other: #59616d; --rest: #9aa2ae; color-scheme: light }
-@theme inline { --color-bg: var(--bg); --color-s1: var(--s1); --color-s2: var(--s2); --color-s3: var(--s3); --color-ink: var(--ink); --color-mut: var(--mut); --color-acc: var(--acc); --color-on: var(--on); --color-ok: var(--ok); --color-okbg: var(--okbg); --color-bad: var(--bad); --color-gold: var(--gold); --font-sans: "Archivo Variable", system-ui, sans-serif }
+/* ---------- Tokens ----------
+   Farba patrí dátam a športom (farby kotúčov). Ovládanie je biele na čiernej a čierne na bielej. */
+:root {
+  --bg: #000; --s1: #121418; --s2: #1f2228; --s3: #343841; --line: rgb(255 255 255 / .09); --ink: #fff; --mut: #9ba2ae; --acc: #fff; --on: #0a0c10;
+  --data: #4a93ff; --ok: #37d07c; --okbg: #0d2618; --bad: #ff6f63; --gold: #ffc233; --glow: 34%;
+  --strength: #4a93ff; --crossfit: #ff5a4f; --stairs: #ffc233; --fire: #ff8432; --swim: #2ad4b0; --run: #b48cff; --bike: #56cbf0; --walk: #9fb0c3; --other: #d7dce3; --rest: #6d7582; --fig: #ccd2da; --fig2: #6b7380;
+  --r-s: 10px; --r-m: 16px; --r-l: 26px; --pad: 20px; --gap: 40px; --ease: cubic-bezier(.2,.85,.25,1); --kb: 0px; --top: env(safe-area-inset-top); --bot: env(safe-area-inset-bottom); color-scheme: dark }
+:root[data-theme=light] {
+  --bg: #fff; --s1: #f3f4f7; --s2: #e6e8ed; --s3: #c9ced7; --line: rgb(10 14 22 / .1); --ink: #0b0d11; --mut: #5b6370; --acc: #0b0d11; --on: #fff;
+  --data: #1f6fe8; --ok: #12814a; --okbg: #dcf3e5; --bad: #c7291c; --gold: #916300; --glow: 15%;
+  --strength: #1f6fe8; --crossfit: #dd3a2e; --stairs: #dda000; --fire: #e0610c; --swim: #0fa287; --run: #7f50de; --bike: #1294be; --walk: #75869a; --other: #59616d; --rest: #9aa2ae; --fig: #49515e; --fig2: #a3abb7; color-scheme: light }
+@theme inline { --color-bg: var(--bg); --color-s1: var(--s1); --color-s2: var(--s2); --color-s3: var(--s3); --color-line: var(--line); --color-ink: var(--ink); --color-mut: var(--mut); --color-acc: var(--acc); --color-on: var(--on); --color-data: var(--data); --color-ok: var(--ok); --color-okbg: var(--okbg); --color-bad: var(--bad); --color-gold: var(--gold); --font-sans: "Archivo Variable", system-ui, sans-serif }
 
 * { -webkit-tap-highlight-color: transparent }
 html { background: var(--bg); -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.45 var(--font-sans); overflow-x: hidden }
-button { cursor: pointer }
-:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px }
-h1, h2, h3, .num { font-stretch: 112%; font-weight: 700; letter-spacing: -.01em }
-h1 { font-size: 1.85rem; line-height: 1.12; text-wrap: balance }
-h2 { font-size: 1.2rem; line-height: 1.25 }
-.num { font-variant-numeric: tabular-nums }
-input, textarea, select { font: inherit; color: inherit }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.45 var(--font-sans); overflow-x: hidden; overscroll-behavior-y: none }
+button { cursor: pointer; touch-action: manipulation } input, textarea, select { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--data); outline-offset: 2px }
+
+/* ---------- Písmo ---------- široké nadpisy, úzke číslice ako na tabuli */
+h1, h2, h3 { font-weight: 720; letter-spacing: -.018em; font-stretch: 104% }
+h1 { font-size: 2.1rem; line-height: 1.06; text-wrap: balance } h2 { font-size: 1.32rem; line-height: 1.2 } h3 { font-size: 1.05rem; line-height: 1.25; font-weight: 650 }
+.num, .big { font-variant-numeric: tabular-nums; font-stretch: 82%; font-weight: 700; letter-spacing: -.005em }
+.big { font-stretch: 70%; font-weight: 780; line-height: .92; letter-spacing: -.015em } .big small { font-size: max(.46em, 13px); font-weight: 650; font-stretch: 84%; color: var(--mut); margin-left: .14em; letter-spacing: 0 }
+@layer base { p { margin: 0 0 .6rem } p:last-child { margin-bottom: 0 } }
 
 @layer components {
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 0 1.25rem; border-radius: 14px; font-weight: 650; background: var(--s2); color: var(--ink); text-align: center }
-.btn:active { transform: scale(.98) } .btn:disabled { opacity: .45 }
-.btn-p { background: var(--acc); color: var(--on) } .btn-t { background: none; color: var(--acc); padding: 0 .5rem } .btn-d { color: var(--bad) }
+  /* ---------- Tlačidlá ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 54px; padding: 0 1.35rem; border-radius: 27px; font-weight: 650; background: var(--s2); color: var(--ink); text-align: center; line-height: 1.15; transition: transform .12s, opacity .2s }
+  .btn:active { transform: scale(.97) } .btn:disabled { opacity: .4 }
+  .btn-p { background: var(--acc); color: var(--on) } .btn-t { background: none; padding: 0 .5rem; min-height: 44px } .btn-d { color: var(--bad) } .btn-s { min-height: 42px; padding: 0 1rem; border-radius: 21px; font-size: .95rem }
+  .icb { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none; color: var(--ink) } .icb:active { background: var(--s2) }
+  .rnd { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; flex: none; background: var(--acc); color: var(--on); transition: transform .12s } .rnd:active { transform: scale(.92) } .rnd-2 { background: var(--s2); color: var(--ink) }
+  /* ---------- Vstupy ---------- */
+  .field { width: 100%; min-height: 52px; padding: .75rem 1rem; border-radius: var(--r-m); background: var(--s2); border: 2px solid transparent; font-size: 17px; transition: border-color .15s }
+  .chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 42px; padding: 0 1rem; border-radius: 21px; font-weight: 600; font-size: .95rem; background: var(--s2); white-space: nowrap } .chip[aria-pressed=true] { background: var(--acc); color: var(--on) }
+  .card { background: var(--s1); border-radius: var(--r-l); padding: 1.15rem 1.2rem }
+  .li { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 62px; padding: .7rem 0; text-align: left } button.li:active { opacity: .6 }
 }
-.icb { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; flex: none; color: var(--mut) } .icb:active { background: var(--s2) }
-.field { width: 100%; min-height: 50px; padding: .7rem .9rem; border-radius: 12px; background: var(--s2); border: 2px solid transparent; font-size: 17px } .field:focus { outline: none; border-color: var(--acc) }
+.field:focus { outline: none; border-color: var(--ink) } .field[aria-invalid=true] { border-color: var(--bad) }
 .field[type=date], select.field { appearance: none; -webkit-appearance: none; min-width: 0 } select.field { padding-right: 2.2rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888f9b' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center } .field[type=date]::-webkit-date-and-time-value { text-align: left }
-.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--s1) } .seg button { min-height: 44px; border-radius: 10px; font-weight: 600; font-size: .97rem; color: var(--mut) } .seg [aria-pressed=true] { background: var(--s3); color: var(--ink) }
-.card { background: var(--s1); border-radius: 18px; padding: 1rem }
-@layer base { p { margin: 0 0 .6rem } p:last-child { margin-bottom: 0 } }
-.list { background: var(--s1); border-radius: 18px; overflow: hidden } .list > * + * { border-top: 1px solid var(--s2) }
-.li { display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 60px; padding: .7rem 1rem; text-align: left } button.li:active, a.li:active { background: var(--s2) }
-.sw { width: 52px; height: 31px; border-radius: 16px; background: var(--s3); position: relative; flex: none; transition: background .2s } .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 25px; height: 25px; border-radius: 50%; background: #fff; transition: transform .2s } [aria-checked=true] .sw { background: var(--acc) } [aria-checked=true] .sw::after { transform: translateX(21px) }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 23px; background: var(--s1) } .seg button { min-height: 40px; border-radius: 20px; font-weight: 600; font-size: .94rem; color: var(--mut); min-width: 0; padding: 0 4px; transition: background .2s, color .2s } .seg [aria-pressed=true] { background: var(--s3); color: var(--ink) } :root[data-theme=light] .seg [aria-pressed=true] { background: var(--bg); box-shadow: 0 1px 4px rgb(10 14 22 / .16) }
+.list > * + * { border-top: 1px solid var(--line) } .group { background: var(--s1); border-radius: 22px; padding: 0 1.1rem } .group > * + * { border-top: 1px solid var(--line) }
+.sw { width: 52px; height: 31px; border-radius: 16px; background: var(--s3); position: relative; flex: none; transition: background .2s } .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 25px; height: 25px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease) } [aria-checked=true] .sw { background: var(--ok) } [aria-checked=true] .sw::after { transform: translateX(21px) }
+.hs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-snap-type: x proximity } .hs::-webkit-scrollbar { display: none } .hs > * { flex: none; scroll-snap-align: start; scroll-margin-left: var(--pad) }
 
-/* týždeň ako naložená činka */
-.wk { display: grid; grid-template-columns: repeat(7, 1fr); position: relative } .wk::before { content: ""; position: absolute; left: -16px; right: -16px; top: 43px; height: 10px; background: linear-gradient(var(--s3), var(--s2)); }
-.wk > button { position: relative; display: grid; justify-items: center; gap: 4px; padding: 0 0 5px; border-radius: 14px } .pls { height: 96px; display: flex; align-items: center; gap: 3px }
-.pl { width: 13px; height: 88px; border-radius: 5px; border: 2.5px solid var(--c); background: var(--bg) } .pl.op { height: 56px; width: 10px } .pl.on { background: var(--c) } .wk b { font-size: .86rem; font-weight: 600; color: var(--mut); width: 30px; line-height: 26px; border-radius: 9px } .wk .now b { background: var(--ink); color: var(--bg) } .wk small { font-size: .78rem; font-weight: 600; color: var(--mut); font-variant-numeric: tabular-nums }
+/* ---------- Obrazovka ---------- */
+.page { position: relative; max-width: 660px; margin: 0 auto; padding: 0 var(--pad) calc(150px + var(--bot)) }
+.glow { position: absolute; inset: 0 calc(50% - 50vw) auto; height: 460px; pointer-events: none; background: radial-gradient(120% 100% at 50% -18%, color-mix(in srgb, var(--tone) var(--glow), transparent), transparent 72%) }
+.bar { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; margin: 0 calc(-1 * var(--pad)); padding: var(--top) 10px 0; height: calc(54px + var(--top)); pointer-events: none } .bar > * { pointer-events: auto } .bar::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; opacity: 0; transition: opacity .2s; background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); border-bottom: 1px solid var(--line) } .bar-on::before { opacity: 1 }
+.bar b { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 1.02rem; opacity: 0; transform: translateY(6px); transition: .2s; pointer-events: none } .bar-on b { opacity: 1; transform: none }
+.sec { margin-top: var(--gap) } .sec > header { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; min-height: 30px } .sec > header h2 { flex: 1; min-width: 0 }
 
-/* tabuľka sérií */
-.sets { display: grid; align-items: center; column-gap: 6px } .sets > div { display: contents } .hd span { font-size: .82rem; color: var(--mut); text-align: center; padding: 4px 0 }
-.cell { min-height: 50px; border-radius: 11px; background: var(--s2); font-size: 1.22rem; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; margin: 3px 0; width: 100%; border: 2px solid transparent; min-width: 0; padding: 0 } .cell.ph { color: var(--mut); font-weight: 450 } .cell.cur { border-color: var(--acc); background: var(--s1) }
-.dn .cell { background: var(--okbg) } .ck { width: 50px; height: 50px; border-radius: 13px; background: var(--s2); color: var(--mut); display: grid; place-items: center; margin: 3px 0 } .dn .ck { background: var(--ok); color: #04240f } .ck:active { transform: scale(.93) }
-.dn .cell, .dn .ck, .dn .sno { min-height: 44px; height: 44px } .cu .cell { background: color-mix(in srgb, var(--acc) 17%, var(--s1)) } .cu .cell.cur { background: var(--s1) } .cu .ck { background: none; box-shadow: inset 0 0 0 2.5px var(--acc); color: var(--acc) } .cu .sno > span { display: grid; place-items: center; height: 28px; margin: 0 -2px; border-radius: 9px; background: var(--acc); color: var(--on) }
-.sno { min-height: 50px; font-weight: 700; color: var(--mut); width: 100% } .prv { font-size: .88rem; color: var(--mut); text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden }
-.pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px } .pad button { min-height: 52px; border-radius: 12px; background: var(--s2); font-size: 1.35rem; font-weight: 600 } .pad button:active { background: var(--s3) } .pad .op { color: var(--acc); font-size: 1.05rem } .pad .go { background: var(--acc); color: var(--on); font-size: 1.05rem }
+/* ---------- Spodné menu ---------- */
+.dock { position: fixed; inset: auto 0 0; z-index: 20; display: grid; justify-items: center; gap: 8px; padding: 26px 14px max(12px, calc(var(--bot) - 8px)); pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 82%, transparent) 46%) } .dock > * { pointer-events: auto; width: 100%; max-width: 440px }
+.glass { background: color-mix(in srgb, var(--s2) 72%, transparent); -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgb(0 0 0 / .28) } :root[data-theme=light] .glass { background: color-mix(in srgb, #fff 80%, transparent); box-shadow: 0 0 0 1px var(--line), 0 8px 30px rgb(10 14 22 / .14) }
+.nav { display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px; border-radius: 34px } .nav button { display: grid; justify-items: center; gap: 2px; padding: 8px 0 7px; border-radius: 29px; font-size: .68rem; font-weight: 600; color: var(--mut); transition: color .2s, background .25s } .nav [aria-current=page] { color: var(--ink); background: color-mix(in srgb, var(--ink) 13%, transparent) } .nav button:active svg { transform: scale(.88) } .nav svg { transition: transform .15s }
 
-dialog.sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px; max-height: 92dvh; border-radius: 24px 24px 0 0; background: var(--bg); color: var(--ink); overflow: hidden; border-top: 1px solid var(--s3) } dialog.sheet[open] { display: flex; flex-direction: column } dialog.sheet::backdrop { background: rgb(0 0 0 / .65) }
-@media (min-width: 700px) { dialog.sheet { margin: auto; border-radius: 24px; border: 1px solid var(--s3) } }
-@keyframes up { from { transform: translateY(40%) } } dialog.sheet[open] { animation: up .3s cubic-bezier(.2,.85,.25,1) } @keyframes dim { from { opacity: 0 } } dialog.sheet::backdrop { animation: dim .25s }
-@keyframes in { from { transform: translateX(34px); opacity: 0 } } @keyframes out { from { transform: translateX(-34px); opacity: 0 } } .go-in { animation: in .3s cubic-bezier(.2,.85,.25,1) } .go-out { animation: out .3s cubic-bezier(.2,.85,.25,1) } .go-tab { animation: dim .18s }
-@keyframes pop { 40% { transform: scale(1.12) } } .popped { animation: pop .3s }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
-
-:root { --fig: #c3c9d2; --fig2: #6b7380 } :root[data-theme=light] { --fig: #4d5562; --fig2: #a3abb7 }
+/* ---------- Kotúče, týždeň ako naložená činka ---------- */
 .bdg { display: grid; place-items: center; flex: none; border-radius: 50%; color: #0a0d12 }
-.plate { position: relative; display: grid; flex: none } .plate > * { grid-area: 1/1 } .plate svg { width: 100%; display: block } .plate > span { place-self: center; text-align: center; line-height: 1.05 }
-.mv { position: relative; display: block; width: 100% } .mv svg { display: block; width: 100% } .mvb { position: absolute; right: 2px; bottom: 6px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--s2); color: var(--mut) } .mvb svg { width: auto }
-.nav { background: color-mix(in srgb, var(--s1) 80%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); border-top: 1px solid var(--s2) } .nvi { display: grid; place-items: center; width: 54px; height: 30px; border-radius: 15px; transition: background .2s } [aria-current=page] .nvi { background: color-mix(in srgb, var(--acc) 20%, transparent) } .nav button:active .nvi { transform: scale(.92) }
-.stk { display: flex; flex-direction: column-reverse; gap: 2px; height: 120px } .stk > span { flex: none; border-radius: 4px; min-height: 3px }
-.live { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--acc) 60%, transparent) }
+.plate { position: relative; display: grid; flex: none } .plate > * { grid-area: 1/1 } .plate svg { width: 100%; display: block } .plate > span { place-self: center; text-align: center; line-height: 1.05 } .plate circle { transition: stroke .4s }
+.wk { display: grid; grid-template-columns: repeat(7, 1fr); position: relative } .wk::before { content: ""; position: absolute; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); top: 39px; height: 8px; background: linear-gradient(var(--s3), var(--s2)) }
+.wk > button { position: relative; display: grid; justify-items: center; gap: 3px; padding-bottom: 6px; border-radius: 18px } .wk > button[aria-pressed=true] { background: color-mix(in srgb, var(--ink) 9%, transparent) } .pls { height: 86px; display: flex; align-items: center; gap: 3px }
+.pl { width: 13px; height: 74px; border-radius: 5px; background: color-mix(in srgb, var(--c) 30%, var(--bg)) } .pl.op { height: 46px; width: 10px } .pl.on { background: var(--c) } .wk b { font-size: .8rem; font-weight: 600; color: var(--mut) } .wk small { font-size: 1.02rem; min-width: 30px; line-height: 28px; border-radius: 14px; text-align: center } .wk .now small { background: var(--ink); color: var(--bg) }
+
+/* ---------- Tabuľka sérií ---------- */
+.sets { display: grid; align-items: center; column-gap: 6px } .sets > div { display: contents } .hd span { font-size: .8rem; color: var(--mut); text-align: center; padding: 2px 0 }
+.cell { min-height: 50px; border-radius: 13px; background: var(--s2); font-size: 1.4rem; font-weight: 700; font-stretch: 80%; text-align: center; font-variant-numeric: tabular-nums; margin: 3px 0; width: 100%; border: 2px solid transparent; min-width: 0; padding: 0 } .cell.ph { color: var(--mut); font-weight: 500 }
+.ck { width: 48px; height: 48px; border-radius: 50%; background: var(--s2); color: var(--mut); display: grid; place-items: center; margin: 4px 0; transition: transform .12s } .ck:active { transform: scale(.9) } .dn .ck { background: var(--ok); color: #04240f }
+.dn .cell { background: none; min-height: 44px } .dn .ck { width: 40px; height: 40px; margin: 2px 4px } .cu .cell { background: color-mix(in srgb, var(--data) 20%, var(--s1)) } .cu .ck { background: var(--acc); color: var(--on) } .cell.cur, .cu .cell.cur { border-color: var(--ink); background: var(--bg) } .cu .sno > span { display: grid; place-items: center; height: 28px; width: 28px; margin: 0 -2px; border-radius: 50%; background: var(--acc); color: var(--on) }
+.sno { min-height: 44px; font-weight: 700; color: var(--mut); width: 100% } .prv { font-size: .88rem; color: var(--mut); text-align: center; font-variant-numeric: tabular-nums; font-stretch: 86%; white-space: nowrap; overflow: hidden }
+.pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px } .pad button { min-height: 54px; border-radius: 16px; background: var(--s2); font-size: 1.5rem; font-weight: 620; font-stretch: 88% } .pad button:active { background: var(--s3) } .pad .op { font-size: 1.05rem; color: var(--mut) } .pad .go { background: var(--acc); color: var(--on); font-size: 1.05rem; border-radius: 27px }
+
+/* ---------- Grafy ---------- */
+.gr .recharts-surface { overflow: visible; outline: none } .gr text { font-family: var(--font-sans); font-size: 12px; fill: var(--mut); font-variant-numeric: tabular-nums } .tip { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 7px 11px; font-size: .86rem; line-height: 1.3; box-shadow: 0 6px 20px rgb(0 0 0 / .3) }
+.stk { display: flex; flex-direction: column-reverse; gap: 2px } .stk > span { flex: none; border-radius: 4px; min-height: 3px; transition: height .35s var(--ease) }
+.mtr { display: block; height: 6px; border-radius: 3px; background: var(--s2); overflow: hidden; position: relative } .mtr > span { position: absolute; inset: 0 auto 0 0; border-radius: 3px; transition: width .5s var(--ease) }
+.mv { position: relative; display: block; width: 100% } .mv svg { display: block; width: 100% } .mvb { position: absolute; right: 0; bottom: 4px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--s2) } .mvb svg { width: auto }
+.skl { background: linear-gradient(100deg, var(--s1) 35%, var(--s2) 50%, var(--s1) 65%) 0 0 / 250% 100%; border-radius: var(--r-m); animation: shim 1.4s linear infinite } @keyframes shim { from { background-position: 120% 0 } to { background-position: -30% 0 } } .late { animation: dim .3s .18s both }
+
+/* ---------- Hárky a pohyb ---------- */
+dialog.sheet { border: 0; padding: 0; margin: auto auto var(--kb); width: 100%; max-width: 640px; max-height: calc(93dvh - var(--kb)); border-radius: 32px 32px 0 0; background: var(--bg); color: var(--ink); overflow: hidden } :root:not([data-theme=light]) dialog.sheet { background: #0c0e11; box-shadow: 0 0 0 1px var(--line) } dialog.sheet[open] { display: flex; flex-direction: column; animation: up .34s var(--ease) } dialog.sheet::backdrop { background: rgb(0 0 0 / .6); animation: dim .25s }
+.grab { touch-action: none; padding: 10px 8px 6px 22px } .grab::before { content: ""; display: block; width: 38px; height: 5px; border-radius: 3px; background: var(--s3); margin: 0 auto 8px; translate: -7px }
+@media (min-width: 700px) { dialog.sheet { margin: auto; border-radius: 32px } }
+@keyframes up { from { transform: translateY(60%) } } @keyframes dim { from { opacity: 0 } } @keyframes in { from { transform: translateX(34px); opacity: 0 } } @keyframes out { from { transform: translateX(-34px); opacity: 0 } } @keyframes pop { 40% { transform: scale(1.14) } }
+.go-in { animation: in .3s var(--ease) } .go-out { animation: out .3s var(--ease) } .go-tab { animation: dim .2s } .popped { animation: pop .3s }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important } }

@@ -1,6 +1,6 @@
 # Čo je hotové a čo nie
 
-Stav 25. 12. 2026, verzia 0.7.0. „Hotové“ znamená napísané a otestované. Web a databáza sú nasadené, tréning na skutočnom iPhone ešte nie je vyskúšaný.
+Stav 25. 12. 2026, verzia 0.8.0. „Hotové“ znamená napísané a otestované. Web a databáza sú nasadené, tréning na skutočnom iPhone ešte nie je vyskúšaný.
 
 ## Priorita 1, spoľahlivé jadro: hotové
 
@@ -50,10 +50,12 @@ Stav 25. 12. 2026, verzia 0.7.0. „Hotové“ znamená napísané a otestované
 
 - [x] automatické testy, kontrola pri každom nahratí, zálohy, dokumentácia, diagnostika
 - [ ] vyskúšať na iPhone: zvuk pauzy, displej, fotoaparát, klávesnica
-- [ ] kontrola bezpečnosti ostrého projektu po vytvorení tabuliek
+- [x] kontrola bezpečnosti ostrého projektu po vytvorení tabuliek
+- [x] vzhľad skontrolovaný na šírkach 320 až 430 px a na počítači, tmavý aj svetlý
 
 ## Odložené
 
-- WOD z NØRDERu: na tvoje želanie. Web boxu ich nezverejňuje, takže zatiaľ sa text vloží ručne.
+- Termíny hasičských súťaží 2027: k 25. 12. 2026 ich nikto nezverejnil, v appke sú iba kolá z roku 2026 na orientáciu.
+- WOD z NØRDERu: na tvoje želanie. Web boxu ich nezverejňuje, takže zatiaľ sa vloží text alebo fotka tabule. Text z fotky prečíta iPhone (podržať prst na texte), appka ju nikam neposiela.
 - Widgety, Apple Health a Live Activities: webová appka k nim nemá prístup, potrebovali by natívnu appku.
 - Notifikácia na konci pauzy pri zamknutom telefóne: iPhone stránku na pozadí zastaví. Čas po odomknutí sedí.

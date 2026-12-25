@@ -64,3 +64,6 @@ export const remove = async (t: SyncedTable, ids: string | string[]) => { const 
 export const alive = <T extends { deleted: boolean }>(a: T[]) => a.filter(x => !x.deleted)
 export const getMeta = async <T>(key: string) => (await db.meta.get(key))?.value as T | undefined
 export const setMeta = (key: string, value: unknown) => value === undefined ? db.meta.delete(key) : db.meta.put({ key, value })
+
+/** Jednorazovo doplní súťaže 2027 do už používanej appky. Čo si upravil alebo zmazal, nechá tak. */
+export const season2027 = async () => { if (await getMeta('season2027')) return; for (const e of seedEvents) { const cur = await db.events.get(e.id); if (!cur) await put('events', { ...e }); else if (!cur.deleted && cur.held_on === '2027-01-28') await patch('events', e.id, { held_on: e.held_on, place: cur.place || e.place, note: cur.note || e.note }) } await setMeta('season2027', true) }

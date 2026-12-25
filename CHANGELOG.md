@@ -1,5 +1,15 @@
 # Zmeny
 
+## 0.8.0, 25. 12. 2026
+
+- nový vzhľad celej appky, tmavý aj svetlý: farba patrí iba športom a dátam
+- štatistiky: prehľad, sila, svaly a história, porovnanie s minulým mesiacom, kalendár tréningov
+- vlastné obrazovky: hasiči, schody, plávanie, CrossFit, kalendár, súťaže, nastavenia
+- WOD z fotky tabule: fotka ostane pri tréningu, z vloženého textu sa vyplní typ, čas, váha a svaly
+- sezóna 2027: šesť výbehov v Bratislave, odkazy na hasičské súťaže z celého Slovenska
+- konflikt alebo chyba ukladania sa ukáže už v profile
+- opravené: predpísaná váha WOD-u sa ukazovala ako výsledok
+
 ## 0.7.0, 25. 12. 2026
 
 - domov: týždeň s dátumami, kotúč s plnením plánu, čas, série a objem oproti minulému týždňu
