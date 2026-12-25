@@ -41,4 +41,4 @@ Profil, Garmin, Nahrať súbor: FIT, TCX, GPX, CSV z Garminu a export z Hevy a S
 
 ## Stav
 
-Funkcia je otestovaná proti napodobenine Garminu postavenej podľa oficiálneho klienta. **So skutočným účtom ešte nebežala**, na to treba tvoj kľúč. Tvar niektorých odpovedí sa môže líšiť. Celý Garmin je v jednom súbore `supabase/functions/garmin/garmin.ts`.
+Funkcia `garmin` je nasadená v Supabase od 25. 12. 2026 (`verify_jwt` zapnuté). Otestovaná je proti napodobenine Garminu postavenej podľa oficiálneho klienta. **So skutočným účtom ešte nebežala**, na to treba tvoj kľúč. Tvar niektorých odpovedí sa môže líšiť. Celý Garmin je v jednom súbore `supabase/functions/garmin/garmin.ts`.

@@ -4,7 +4,7 @@ import { GarminError, connect, pullActivities, pullDays } from './garmin.ts'
 
 const HEAD = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info', 'Access-Control-Allow-Methods': 'POST', 'Content-Type': 'application/json' }
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: HEAD })
-const secret = () => { try { return JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '')['default'] as string } catch { return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')! } }
+const secret = () => { let k: string | undefined; try { k = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '')['default'] } catch { /* starší projekt */ } return k ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')! }
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10), DAY = 864e5
 
 Deno.serve(async req => {
