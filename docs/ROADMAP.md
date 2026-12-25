@@ -1,6 +1,6 @@
 # Čo je hotové a čo nie
 
-Stav 25. 12. 2026, verzia 0.9.0. „Hotové“ znamená napísané a otestované. Web a databáza sú nasadené, tréning na skutočnom iPhone ešte nie je vyskúšaný.
+Stav 25. 12. 2026, verzia 0.10.0. „Hotové“ znamená napísané a otestované. Web a databáza sú nasadené, tréning na skutočnom iPhone ešte nie je vyskúšaný.
 
 ## Priorita 1, spoľahlivé jadro: hotové
 
@@ -20,14 +20,14 @@ Stav 25. 12. 2026, verzia 0.9.0. „Hotové“ znamená napísané a otestované
 - [x] rozcvička podľa váhy, kalkulačka kotúčov, vyváženosť tréningu
 - [ ] porovnanie pravej a ľavej strany: série by sa museli zapisovať zvlášť, čo spomalí zápis. Treba sa rozhodnúť.
 
-## Priorita 3, Garmin: napísané, čaká na kľúč
+## Priorita 3, Garmin: prepojené
 
 - [x] serverová funkcia podľa oficiálneho API, bezpečné uloženie kľúča
 - [x] aktivity, spánok, tep, VO2max, kroky, história sťahovania
 - [x] prepojenie s ručným tréningom, automatické aj ručné
 - [x] súbory FIT, TCX, GPX, CSV
 - [x] schody s výstrojou, plávanie, regenerácia
-- [ ] overiť so skutočným účtom a hodinkami
+- [x] overené so skutočným účtom, aktivity aj denné údaje sa sťahujú
 - [ ] priebeh tepu sa zatiaľ získa iba zo súboru FIT
 
 ## Priorita 4, telo: hotové

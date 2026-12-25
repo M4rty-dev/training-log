@@ -43,6 +43,7 @@ export const sportOf = (type: string, name = '') => {
   const t = type.toLowerCase(), c = name.toLowerCase()
   if (/cross ?fit|\bwod\b/.test(c)) return 'crossfit'
   if (/stair|floor_climb/.test(t) || /schod|tower|tfa/.test(c)) return 'stairs'
+  if (t === 'indoor_cardio' && (!c || /cardio/.test(c))) return 'crossfit' /* CrossFit sa na hodinkách spúšťa ako Cardio */
   if (/swim/.test(t)) return 'swim'
   if (/strength/.test(t)) return 'strength'
   if (/running|treadmill/.test(t)) return 'run'

@@ -35,10 +35,14 @@ Prázdna hodnota ostane prázdna. Fenix 5 nemeria Body Battery, HRV status ani T
 
 Kľúč je iba na čítanie, tréning do hodiniek poslať nevie. Priebeh tepu v zozname aktivít nie je, dá sa získať nahratím súboru FIT.
 
+## Čo sa zapíše ako tréning
+
+Aktivity z posledných dvoch týždňov samé, staršie cez Garmin, Zapísať staršie aktivity. Nezapíše sa posilňovanie (to sa píše po sériách), aktivity kratšie než 10 minút a tréning, ktorý si zmazal. Cardio na hodinkách sa berie ako CrossFit. Keď si ten istý šport v ten deň zapísal ručne, aktivita sa k nemu iba prepojí.
+
 ## Súbory
 
 Profil, Garmin, Nahrať súbor: FIT, TCX, GPX, CSV z Garminu. Export z Hevy a Strong sa nahráva v Nastaveniach. Pred uložením vždy vidíš, čo pribudne. Zo súboru FIT appka spozná aj hrudný pás.
 
 ## Stav
 
-Funkcia `garmin` je nasadená v Supabase od 25. 12. 2026 (`verify_jwt` zapnuté). Otestovaná je proti napodobenine Garminu postavenej podľa oficiálneho klienta. **So skutočným účtom ešte nebežala**, na to treba tvoj kľúč. Tvar niektorých odpovedí sa môže líšiť. Celý Garmin je v jednom súbore `supabase/functions/garmin/garmin.ts`.
+Funkcia `garmin` je nasadená v Supabase od 25. 12. 2026 (`verify_jwt` zapnuté). Otestovaná je proti napodobenine Garminu postavenej podľa oficiálneho klienta. So skutočným účtom beží od 25. 12. 2026. Celý Garmin je v jednom súbore `supabase/functions/garmin/garmin.ts`.

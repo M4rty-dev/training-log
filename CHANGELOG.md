@@ -1,5 +1,12 @@
 # Zmeny
 
+## 0.10.0, 25. 12. 2026
+
+- aktivity z Garminu z posledných dvoch týždňov sa zapíšu ako tréning samé, okrem posilňovania a kratších než 10 minút
+- staršie aktivity sa dajú zapísať naraz, podľa športu
+- Cardio na hodinkách je CrossFit
+- ručný zápis použije čas a tep z hodiniek a doplní ten istý tréning, nevytvorí druhý
+
 ## 0.9.0, 25. 12. 2026
 
 - štyri karty namiesto piatich a každá vec iba na jednom mieste

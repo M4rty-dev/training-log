@@ -6,4 +6,4 @@
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? ''
 export const SUPABASE_KEY: string = import.meta.env.VITE_SUPABASE_KEY ?? ''
 export const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY)
-export const VERSION = '0.9.0'
+export const VERSION = '0.10.0'

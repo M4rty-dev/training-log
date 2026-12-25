@@ -1,7 +1,8 @@
 import { ChartNoAxesColumn, Dumbbell, House, User } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { sb, sync } from './db/cloud'
-import { season2027 } from './db/db'
+import { autoLog } from './db/activities'
+import { db, season2027 } from './db/db'
 import { autoGarmin } from './db/garmin'
 import { syncPhotos } from './db/photos'
 import { Active, MiniActive } from './screens/Active'
@@ -36,7 +37,7 @@ const PARENT: Record<string, string> = { plany: 'trening', sablona: 'trening', c
 const Screen = ({ r }: { r: string[] }) => { const [a, b = '', c = ''] = r; switch (a) { case 'trening': return <Train />; case 'plany': return b === 'cviky' ? <Exercises /> : b === 'ciele' ? <Goals /> : b === 'sablony' ? <Train /> : <WeekPlan />; case 'ciele': return <Goals />; case 'strava': return <Food />; case 'sablona': return <TemplateEdit id={b} />; case 'cvik': return <ExerciseDetail id={b} />; case 'statistiky': return <Stats tab={b} />; case 'zaznam': return <SessionDetail id={b} fresh={c === 'hotovo'} />; case 'profil': return <Profile />; case 'nastavenia': return <Settings />; case 'aktivny': return <Active />; case 'priprava': return <Prep id={b} />; case 'sval': return <MuscleDetail id={b} />; case 'vyvazenost': return <Balance />; case 'regeneracia': return <Recovery />; case 'garmin': return <GarminPage />; case 'aktivita': return <ActivityDetail id={b} />; case 'test': return <TestPage id={b} />; case 'sutaze': return <Events />; case 'telo': return <Body />; case 'fotky': return <Photos />; case 'kalendar': return <Calendar />; case 'obdobia': return <Periods />; case 'schody': return <Stairs />; case 'hasici': return <Fire />; case 'plavanie': return <Swim />; case 'crossfit': return <Crossfit />; case 'coach': return <Coach />; case 'lab': return b ? <LabDetail id={b} /> : <Lab />; case 'ucenie': return <Learn id={b} />; case 'posilnovne': return <Gyms />; case 'diagnostika': return <Diag />; default: return <Home /> } }
 
 /** Po otvorení: odoslať a stiahnuť zmeny, potom fotky, potom Garmin. */
-const open = async () => { await sync(); await season2027(); await sync(); await syncPhotos(); await autoGarmin() }
+const open = async () => { await sync(); await season2027(); await sync(); await syncPhotos(); await autoGarmin(); if (await db.activities.count()) { await autoLog(); await sync() } }
 export const App = () => {
   const r = useRoute(), { theme } = useSettings(), [user, setUser] = useState<boolean | null>(sb ? null : true), path = r.join('/')
   useEffect(() => { document.documentElement.dataset.theme = theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff') }, [theme])

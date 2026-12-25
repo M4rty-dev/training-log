@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { autoLink } from './activities'
+import { autoLink, autoLog } from './activities'
 import { sb, sync } from './cloud'
 
 export interface GarminState { connected: boolean; days_back: number; last_ok: string | null; last_try: string | null; error: string | null; fails: number }
@@ -13,6 +13,6 @@ const call = async (body: Record<string, unknown>) => { const { data, error } = 
 const run = async <T>(f: () => Promise<T>) => { busy = true; emit(); try { return await f() } finally { busy = false; await loadGarmin(); emit() } }
 export const connectGarmin = (key: string) => run(async () => { await call({ action: 'connect', key }) })
 export const dropGarmin = () => run(async () => { await call({ action: 'disconnect' }) })
-export const syncGarmin = (days?: number) => run(async () => { const r = await call({ action: 'sync', ...(days ? { days } : {}) }); await sync(); const n = await autoLink(); return { ...r, linked: n } })
+export const syncGarmin = (days?: number) => run(async () => { const r = await call({ action: 'sync', ...(days ? { days } : {}) }); await sync(); const linked = await autoLink(), logged = await autoLog(); return { ...r, linked, logged } })
 /** Pri otvorení appky, najviac raz za 3 hodiny. Nič nebeží, kým appku nepoužívaš, preto to nič nestojí. */
 export const autoGarmin = async () => { await loadGarmin(); if (state?.connected && !busy && navigator.onLine && Date.now() - Date.parse(state.last_ok ?? '1970-01-01') > 3 * 36e5) try { await syncGarmin() } catch { /* stav a chyba sú v Profile */ } }
