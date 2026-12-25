@@ -1,5 +1,16 @@
 # Zmeny
 
+## 0.9.0, 25. 12. 2026
+
+- štyri karty namiesto piatich a každá vec iba na jednom mieste
+- tréning: šablóny ako karty s tlačidlom Začať, pod nimi iné športy, týždenný plán, cviky a režim
+- profil: rozcestník na telo, fotky, stravu, regeneráciu, súťaže, ciele, Garmin a posilňovne
+- strava má vlastnú obrazovku, rekordy sú pri sile, domov ukazuje iba dnešok a tento týždeň
+- rovnaké veľkosti čísel, medzery a zoznamy na všetkých obrazovkách
+- import z Hevy v nastaveniach: pozná viac názvov cvikov, preskočí zjavné preklepy a neráta dĺžku zabudnutých tréningov
+- opravené: filtre sa na fotkách lepili na tlačidlo pod nimi
+- opravené: pri prechode medzi obrazovkami sa stránka na chvíľu roztiahla do šírky
+
 ## 0.8.0, 25. 12. 2026
 
 - nový vzhľad celej appky, tmavý aj svetlý: farba patrí iba športom a dátam

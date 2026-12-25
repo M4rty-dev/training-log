@@ -1,6 +1,6 @@
 # Čo je hotové a čo nie
 
-Stav 25. 12. 2026, verzia 0.8.0. „Hotové“ znamená napísané a otestované. Web a databáza sú nasadené, tréning na skutočnom iPhone ešte nie je vyskúšaný.
+Stav 25. 12. 2026, verzia 0.9.0. „Hotové“ znamená napísané a otestované. Web a databáza sú nasadené, tréning na skutočnom iPhone ešte nie je vyskúšaný.
 
 ## Priorita 1, spoľahlivé jadro: hotové
 

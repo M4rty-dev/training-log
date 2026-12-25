@@ -37,7 +37,7 @@ Kľúč je iba na čítanie, tréning do hodiniek poslať nevie. Priebeh tepu v 
 
 ## Súbory
 
-Profil, Garmin, Nahrať súbor: FIT, TCX, GPX, CSV z Garminu a export z Hevy a Strong. Pred uložením vždy vidíš, čo pribudne. Zo súboru FIT appka spozná aj hrudný pás.
+Profil, Garmin, Nahrať súbor: FIT, TCX, GPX, CSV z Garminu. Export z Hevy a Strong sa nahráva v Nastaveniach. Pred uložením vždy vidíš, čo pribudne. Zo súboru FIT appka spozná aj hrudný pás.
 
 ## Stav
 
