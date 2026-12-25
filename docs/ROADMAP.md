@@ -1,6 +1,6 @@
 # Čo je hotové a čo nie
 
-Stav 25. 12. 2026, verzia 0.6.0. „Hotové“ znamená napísané a otestované. Na skutočnom iPhone ani na ostrom serveri zatiaľ nič nebežalo.
+Stav 25. 12. 2026, verzia 0.7.0. „Hotové“ znamená napísané a otestované. Web a databáza sú nasadené, tréning na skutočnom iPhone ešte nie je vyskúšaný.
 
 ## Priorita 1, spoľahlivé jadro: hotové
 
@@ -9,7 +9,7 @@ Stav 25. 12. 2026, verzia 0.6.0. „Hotové“ znamená napísané a otestované
 - [x] história a oprava starých tréningov
 - [x] ukladanie bez internetu, pokračovanie po zatvorení
 - [x] synchronizácia, riešenie konfliktov, prihlásenie, práva v databáze
-- [ ] **čaká na teba:** vytvoriť tabuľky v Supabase a účet (docs/SUPABASE.md)
+- [x] tabuľky a účet v Supabase, web na GitHub Pages
 
 ## Priorita 2, hypertrofia: hotové
 

@@ -5,16 +5,19 @@ import { EQUIPMENT, MEASURE } from '../data/exercises'
 import { MUSCLE_NAME } from '../data/muscles'
 import { db, patch, put, remove } from '../db/db'
 import { discardSession } from '../db/workout'
-import { clock, dur, fmtDate, isoDay, relDay, weekStart } from '../logic/dates'
+import { addDays, clock, dur, fmtDate, isoDay, relDay, weekStart } from '../logic/dates'
 import { kg, num, plural } from '../logic/format'
-import { records, totals } from '../logic/summary'
+import { inWeek, records, seconds, totals } from '../logic/summary'
 import { points } from '../logic/analysis'
 import { SET_TYPE, advise, bestOf, isWork } from '../logic/training'
-import { Chart } from '../ui/Chart'
+import { Chart, Stack } from '../ui/Chart'
+import { BodyMap } from '../ui/BodyMap'
+import { Move, hasMove } from '../ui/Move'
 import { SportForm, sportLines } from '../ui/SportForm'
-import { SPORT } from '../ui/sport'
+import { SPORT, sportColor } from '../ui/sport'
 import { ExerciseForm } from '../ui/ExercisePicker'
-import { go, useExercises, useHistory } from '../ui/hooks'
+import { go, useExercises, useHistory, type Full } from '../ui/hooks'
+import type { Sport } from '../db/types'
 import { Confirm, Empty, Page, Row, Seg } from '../ui/kit'
 import { SessionEditor } from '../ui/SessionEditor'
 import { SessionRow } from './Home'
@@ -29,10 +32,12 @@ export const Stats = ({ tab }: { tab: string }) => {
   const used = new Map<string, { n: number; at: string }>(); for (const f of hist) for (const i of f.items) { const u = used.get(i.we.exercise_id); used.set(i.we.exercise_id, { n: (u?.n ?? 0) + 1, at: u?.at ?? f.session.started_at }) }
   return <Page title="Štatistiky"><Seg label="Časť" value={t} onChange={v => { location.replace('#/statistiky/' + v) }} items={[['historia', 'História'], ['svaly', 'Svaly'], ['cviky', 'Cviky'], ['viac', 'Viac']]} /><div className="h-5" />
     {t === 'viac' ? <MoreTab /> : t === 'svaly' ? <MuscleTab /> : hist.length === 0 ? <Empty action={<button className="btn btn-p w-full" onClick={() => go('trening')}>Vybrať tréning</button>}>Tu budú tvoje tréningy a výkony. Začni prvým.</Empty>
-      : t === 'historia' ? [...weeks].map(([k, a]) => { const s = totals(a, get); return <section key={k} className="mb-6"><h2>Týždeň od {fmtDate(k + 'T12:00')}</h2><p className="text-mut text-[.95rem] mb-2">{plural(s.count, 'tréning', 'tréningy', 'tréningov')}, {dur(s.seconds)}, {plural(s.sets, 'séria', 'série', 'sérií')}, {kg(s.volume)}</p><div className="list">{a.map(f => <SessionRow key={f.session.id} f={f} />)}</div></section> })
+      : t === 'historia' ? <><Weeks hist={hist} />{[...weeks].map(([k, a]) => { const s = totals(a, get); return <section key={k} className="mb-6"><h2>Týždeň od {fmtDate(k + 'T12:00')}</h2><p className="text-mut text-[.95rem] mb-2">{plural(s.count, 'tréning', 'tréningy', 'tréningov')}, {dur(s.seconds)}, {plural(s.sets, 'séria', 'série', 'sérií')}, {kg(s.volume)}</p><div className="list">{a.map(f => <SessionRow key={f.session.id} f={f} />)}</div></section> })}</>
         : <div className="list">{[...used].sort((a, b) => b[1].at.localeCompare(a[1].at)).map(([id, u]) => <Row key={id} title={get(id).name} sub={`${plural(u.n, 'tréning', 'tréningy', 'tréningov')}, naposledy ${relDay(u.at)}`} onClick={() => go('cvik/' + id)} />)}</div>}
   </Page>
 }
+/** Desať týždňov času podľa športu */
+const Weeks = ({ hist }: { hist: Full[] }) => { const { get } = useExercises(), now = new Date(), w = Array.from({ length: 10 }, (_, i) => { const from = addDays(weekStart(now), -7 * (9 - i)); return { from, a: inWeek(hist, from) } }); return <Stack fmt={dur} data={w.map(({ from, a }, i) => ({ label: i === 9 ? 'tento týždeň' : i === 8 ? 'minulý týždeň' : `týždeň od ${from.getDate()}. ${from.getMonth() + 1}.`, short: `${from.getDate()}.${from.getMonth() + 1}.`, segs: (Object.keys(SPORT) as Sport[]).map(s => ({ c: sportColor(s), name: SPORT[s], v: a.filter(f => f.session.sport === s).reduce((x, f) => x + seconds(f), 0) })).filter(x => x.v > 0) }))} extra={i => { const t = totals(w[i].a, get); return t.sets ? <p className="text-mut text-[.92rem] mt-2">{plural(t.sets, 'séria', 'série', 'sérií')} v posilňovni, spolu {kg(t.volume)}</p> : null }} /> }
 export const ExerciseDetail = ({ id }: { id: string }) => {
   const { get } = useExercises(), e = get(id), hist = useHistory(), [edit, setEdit] = useState(false), [del, setDel] = useState(false), [view, setView] = useState<'index' | 'weight' | 'reps' | 'volume' | 'e1rm'>('weight'), [vr, setVr] = useState<string | null>(null), pref = useLiveQuery(() => db.exercise_prefs.get(id), [id]), tex = useLiveQuery(async () => (await db.template_exercises.toArray()).find(x => x.exercise_id === id && !x.deleted), [id]); if (!hist) return null
   const vars = [...new Set(hist.flatMap(f => f.items.filter(i => i.we.exercise_id === id && i.sets.some(isWork)).map(i => i.we.variant ?? '')))], variant = vr ?? vars[0] ?? '', mine = hist.map(f => ({ f, sets: f.items.filter(i => i.we.exercise_id === id && (i.we.variant ?? '') === variant).flatMap(i => i.sets) })).filter(x => x.sets.some(isWork)), b = bestOf(mine.flatMap(x => x.sets)), lo = e.measure === 'wr' || e.measure === 'bw'
@@ -40,7 +45,8 @@ export const ExerciseDetail = ({ id }: { id: string }) => {
   const best = ([lo && b.weight ? [`${num(b.weight)} kg`, 'najvyššia váha'] : null, lo && b.e1rm ? [`${num(b.e1rm, 1)} kg`, 'odhad 1RM'] : null, e.measure === 'bw' && b.reps ? [String(b.reps), 'najviac opakovaní'] : null, b.seconds ? [clock(b.seconds), 'najdlhší čas'] : null].filter(Boolean) as [string, string][])
   return <Page title={e.name} backTo="plany/cviky" right={e.custom && <button className="icb" aria-label="Upraviť cvik" onClick={() => setEdit(true)}><Pencil size={20} /></button>}>
     <p className="text-mut">{EQUIPMENT[e.equipment]}. {MEASURE[e.measure]}{e.sides === 2 ? ', váha na jednu stranu' : ''}.</p>
-    <div className="flex flex-wrap gap-2 mb-5">{e.primary.map(m => <span key={m} className="rounded-full bg-acc text-on font-semibold px-3.5 py-1.5 text-[.95rem]">{MUSCLE_NAME[m]}</span>)}{e.secondary.map(m => <span key={m} className="rounded-full bg-s2 px-3.5 py-1.5 text-[.95rem]">{MUSCLE_NAME[m]}</span>)}</div>
+    <section className="card mb-5">{hasMove(id) ? <div className="grid items-center gap-3" style={{ gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,1fr)' }}><Move id={id} name={e.name} muscle={e.primary[0]} /><BodyMap level={lvl(e)} /></div> : e.primary.length > 0 && <div className="mx-auto" style={{ maxWidth: 260 }}><BodyMap level={lvl(e)} /></div>}
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3">{([['Hlavné', e.primary, 'var(--acc)'], ['Pomáhajú', e.secondary, 'color-mix(in srgb, var(--acc) 45%, var(--s2))']] as const).map(([k, a, c]) => a.length > 0 && <p key={k} className="flex gap-2 text-[.95rem] leading-snug"><span className="flex-none rounded-full mt-[.3em]" style={{ width: 11, height: 11, background: c }} /><span><span className="text-mut">{k}: </span>{a.map(m => MUSCLE_NAME[m]).join(', ')}</span></p>)}</div></section>
     {best.length > 0 && <div className="list flex mb-6">{best.map(([v, l], i) => <div key={l} className="flex-1 px-4 py-3" style={{ borderLeft: i ? '1px solid var(--s2)' : 0, borderTop: 0 }}><span className="num block text-[1.45rem] leading-tight">{v}</span><span className="text-mut text-[.9rem]">{l}</span></div>)}</div>}
     {vars.length > 1 && <label className="block mb-5">Stroj alebo vybavenie<select className="field mt-1" value={variant} onChange={x => setVr(x.target.value)}>{vars.map(x => <option key={x} value={x}>{x || 'Bez označenia'}</option>)}</select></label>}
     {adv && <div className="card mb-5"><h2>{adv.weight ? `Nabudúce ${num(adv.weight)} kg` : 'Nabudúce'}</h2><p className="text-mut mt-1">{adv.why}</p></div>}
@@ -54,6 +60,7 @@ export const ExerciseDetail = ({ id }: { id: string }) => {
     {edit && <ExerciseForm ex={e} onClose={() => setEdit(false)} />}{del && <Confirm title={`Odstrániť ${e.name}?`} text="Z výberu zmizne, staré tréningy ostanú." yes="Odstrániť" onYes={async () => { await remove('exercises', id); go('plany/cviky') }} onClose={() => setDel(false)} />}
   </Page>
 }
+const lvl = (e: { primary: string[]; secondary: string[] }) => ({ ...Object.fromEntries(e.secondary.map(m => [m, .3])), ...Object.fromEntries(e.primary.map(m => [m, 1])) })
 const lineOf = (s: { weight_kg: number | null; reps: number | null; rir: number | null; seconds?: number | null; meters?: number | null }, m: string) => m === 't' ? clock(s.seconds ?? 0) : m === 'dt' ? `${num(s.meters)} m za ${clock(s.seconds ?? 0)}` : m === 'wd' ? `${num(s.weight_kg)} kg, ${num(s.meters)} m` : `${s.weight_kg ? num(s.weight_kg) + '×' : ''}${num(s.reps)}${s.rir !== null ? ` @${num(s.rir)}` : ''}`
 
 export const SessionDetail = ({ id, fresh }: { id: string; fresh: boolean }) => {

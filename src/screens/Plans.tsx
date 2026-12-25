@@ -1,28 +1,30 @@
-import { ArrowDown, ArrowUp, Link2, Plus, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, CalendarDays, Check, Link2, Plus, Trash2 } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { alive, db, patch, put, remove, uid } from '../db/db'
 import type { PlanDay, Sport, TemplateExercise } from '../db/types'
 import { moveItem, newPrescription } from '../db/workout'
-import { DAYS, clock } from '../logic/dates'
+import { DAYS, addDays, clock, weekStart, weekday } from '../logic/dates'
 import { num, plural } from '../logic/format'
 import { ExerciseList, ExercisePicker } from '../ui/ExercisePicker'
-import { go, useExercises, useSettings } from '../ui/hooks'
+import { go, useExercises, useHistory, useSettings } from '../ui/hooks'
 import { Confirm, Page, Row, Seg, Sheet, Stepper, Toggle } from '../ui/kit'
 import { targetText } from '../ui/SessionEditor'
 import { SPORT } from '../ui/sport'
 import { GoalsTab } from './Goals'
-import { Dot, usePlan } from './Home'
+import { Dot, isDone, usePlan } from './Home'
+import { onDay } from '../logic/summary'
 import { useTemplates } from './Train'
 
 export const Plans = ({ tab }: { tab: string }) => {
   const t = (['sablony', 'cviky', 'ciele'].includes(tab) ? tab : 'tyzden') as 'tyzden' | 'sablony' | 'cviky' | 'ciele'
-  return <Page title="Plány"><Seg label="Časť" value={t} onChange={v => { location.replace('#/plany/' + v) }} items={[['tyzden', 'Týždeň'], ['sablony', 'Šablóny'], ['cviky', 'Cviky'], ['ciele', 'Ciele']]} /><div className="h-5" />{t === 'tyzden' ? <WeekPlan /> : t === 'sablony' ? <Templates /> : t === 'ciele' ? <GoalsTab /> : <ExerciseList onPick={e => go('cvik/' + e.id)} />}</Page>
+  return <Page title="Plány" right={<button className="icb" aria-label="Kalendár" onClick={() => go('kalendar')}><CalendarDays size={24} /></button>}><Seg label="Časť" value={t} onChange={v => { location.replace('#/plany/' + v) }} items={[['tyzden', 'Týždeň'], ['sablony', 'Šablóny'], ['cviky', 'Cviky'], ['ciele', 'Ciele']]} /><div className="h-5" />{t === 'tyzden' ? <WeekPlan /> : t === 'sablony' ? <Templates /> : t === 'ciele' ? <GoalsTab /> : <ExerciseList onPick={e => go('cvik/' + e.id)} />}</Page>
 }
 const WeekPlan = () => {
-  const plan = usePlan(), [edit, setEdit] = useState<PlanDay | null>(null); if (!plan) return null
+  const plan = usePlan(), hist = useHistory(), [edit, setEdit] = useState<PlanDay | null>(null); if (!plan || !hist) return null
+  const now = new Date(), mon = weekStart(now), today = weekday(now)
   const blank = (weekday: number): PlanDay => ({ id: '', weekday, position: 99, sport: 'crossfit', title: 'CrossFit', template_id: null, optional: false, updated_at: '', deleted: false, dirty: 1 })
-  return <>{DAYS.map((d, i) => <section key={d} className="mb-4"><div className="flex items-center"><h2 className="flex-1">{d}</h2><button className="icb text-acc" aria-label={`Pridať na ${d.toLowerCase()}`} onClick={() => setEdit(blank(i))}><Plus size={22} /></button></div><div className="list">{plan.filter(p => p.weekday === i).map(p => <Row key={p.id} lead={<Dot sport={p.sport} />} title={p.title} sub={[p.title === SPORT[p.sport] ? '' : SPORT[p.sport], p.optional ? 'voliteľné' : ''].filter(Boolean).join(', ') || undefined} onClick={() => setEdit(p)} />)}{!plan.some(p => p.weekday === i) && <p className="text-mut p-4 mb-0">Voľno</p>}</div></section>)}{edit && <DaySheet p={edit} onClose={() => setEdit(null)} />}</>
+  return <>{DAYS.map((d, i) => { const date = addDays(mon, i), day = onDay(hist, date); return <section key={d} className="mb-4"><div className="flex items-center gap-2"><h2>{d}</h2><span className="flex-1 text-mut num font-normal">{date.getDate()}. {date.getMonth() + 1}.{i === today && <span className="ml-2 rounded-md bg-ink text-bg px-2 py-0.5 text-[.82rem] font-semibold">dnes</span>}</span><button className="icb text-acc" aria-label={`Pridať na ${d.toLowerCase()}`} onClick={() => setEdit(blank(i))}><Plus size={22} /></button></div><div className="list">{plan.filter(p => p.weekday === i).map(p => <Row key={p.id} lead={<Dot sport={p.sport} off={!isDone(p, day)} />} title={p.title} sub={[p.title === SPORT[p.sport] ? '' : SPORT[p.sport], p.optional ? 'voliteľné' : ''].filter(Boolean).join(', ') || undefined} right={isDone(p, day) ? <span className="flex items-center gap-1 text-ok font-semibold text-[.95rem]"><Check size={18} strokeWidth={3} />Hotové</span> : undefined} onClick={() => setEdit(p)} />)}{!plan.some(p => p.weekday === i) && <p className="text-mut p-4 mb-0">Voľno</p>}</div></section> })}{edit && <DaySheet p={edit} onClose={() => setEdit(null)} />}</>
 }
 const DaySheet = ({ p, onClose }: { p: PlanDay; onClose: () => void }) => {
   const [f, set] = useState(p), tpl = useTemplates() ?? [], ok = f.title.trim() && (f.sport !== 'strength' || f.template_id)

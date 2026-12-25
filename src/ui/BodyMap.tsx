@@ -19,3 +19,6 @@ const Side = ({ parts, level, on, sel, label }: { parts: typeof FRONT; level: Pa
 </svg>
 /** level: 0 = nič, 1 = najviac */
 export const BodyMap = (p: { level: Partial<Record<MuscleId, number>>; on?: (m: MuscleId) => void; sel?: MuscleId }) => <div className="grid grid-cols-2 gap-3 mx-auto" style={{ maxWidth: 380 }}><Side {...p} parts={FRONT} label="Predná strana tela" /><Side {...p} parts={BACK} label="Zadná strana tela" /></div>
+
+/** Malá mapa na kartu: hlavné svaly sýto, pomocné slabšie. */
+export const MiniBody = ({ main, help = [], width = 88 }: { main: MuscleId[]; help?: MuscleId[]; width?: number }) => { const level = { ...Object.fromEntries(help.map(m => [m, .28])), ...Object.fromEntries(main.map(m => [m, 1])) }; return <div className="grid grid-cols-2 gap-1 flex-none" style={{ width }} aria-hidden><Side level={level} parts={FRONT} label="" /><Side level={level} parts={BACK} label="" /></div> }

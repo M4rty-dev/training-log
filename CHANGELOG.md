@@ -1,5 +1,16 @@
 # Zmeny
 
+## 0.7.0, 25. 12. 2026
+
+- domov: týždeň s dátumami, kotúč s plnením plánu, čas, série a objem oproti minulému týždňu
+- kalendár: krúžok v deň tréningu ukáže šport a či je hotový, v pláne alebo vynechaný
+- karty tréningov so symbolom športu, dĺžkou a mapou svalov
+- štatistiky: čas po týždňoch rozdelený podľa športu, výraznejšie grafy so zmenou za obdobie
+- pohyblivá schéma pri cvikoch a mapa svalov pri každom cviku
+- zápis: zvýraznená séria na rade, hotové cviky sa zbalia, ukazovateľ postupu hore
+- plynulé prechody, nová ikona
+- opravené: tlačidlo Stop pri pauze vyčnievalo z obrazovky
+
 ## 0.6.0, 25. 12. 2026
 
 - mapa svalov, ciele sérií, vyváženosť, grafy cvikov

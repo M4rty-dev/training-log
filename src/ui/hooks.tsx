@@ -9,8 +9,12 @@ import type { Session, WorkoutExercise, WorkoutSet } from '../db/types'
 
 const sub = (f: () => void) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }
 export const useRoute = () => useSyncExternalStore(sub, () => location.hash.replace(/^#\/?/, '')).split('/')
-export const go = (p: string) => { location.hash = '/' + p }
-export const back = (p: string) => { if (history.length > 1) history.back(); else go(p) }
+/** Smer prechodu. Pri potiahnutí prstom z kraja ostane prázdny, lebo iPhone má vlastný. */
+let dir = ''
+const TOP = ['', 'trening', 'plany', 'statistiky', 'profil']
+export const takeDir = () => { const d = dir; dir = ''; return d }
+export const go = (p: string) => { dir = TOP.includes(p) ? 'tab' : 'in'; location.hash = '/' + p }
+export const back = (p: string) => { if (history.length > 1) history.back(); else go(p); dir = 'out' }
 export const useNow = (ms = 1000) => { const [n, set] = useState(Date.now()); useEffect(() => { const f = () => set(Date.now()), t = setInterval(f, ms); document.addEventListener('visibilitychange', f); return () => { clearInterval(t); document.removeEventListener('visibilitychange', f) } }, [ms]); return n }
 export const useSync = () => useSyncExternalStore(syncState.sub, syncState.get)
 export const useSettings = () => useLiveQuery(() => db.user_settings.get('me')) ?? DEFAULT_SETTINGS
