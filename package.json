@@ -10,6 +10,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "seed": "node scripts/seed-sql.mjs",
+    "setup-sql": "node scripts/setup-sql.mjs",
     "lint": "oxlint src tests e2e supabase/functions",
     "stack": "node stack/server.mjs",
     "check": "npm run lint && tsc --noEmit && vitest run"

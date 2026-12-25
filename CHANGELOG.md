@@ -1,0 +1,23 @@
+# Zmeny
+
+## 0.6.0, 25. 12. 2026
+
+- mapa svalov, ciele sérií, vyváženosť, grafy cvikov
+- návrhy s vysvetlením, režimy, prehľad a skrátenie tréningu
+- rozcvička podľa váhy, kotúče, história pre každý stroj, diktovanie
+- Garmin, import súborov, regenerácia, súťaže, ciele, testy a AOS
+- fotky, telesné miery, porovnanie období, Training Lab, vzdelávacia časť
+- riešenie zmien na dvoch zariadeniach, offline už od prvého otvorenia
+
+Opravené pri testovaní:
+
+- v najnovšom Chrome padal prechod medzi obrazovkami
+- po dokončení tréningu sa občas neukázalo zhrnutie
+- výmena obsadeného stroja zahadzovala hotové série
+- appka bez signálu nenabehla, ak sa predtým otvorila iba raz
+- Garmin sťahovanie zlyhalo, keď prišiel ten istý deň dvakrát
+- na displeji 320 px pretekala tabuľka sérií
+
+## 0.1.0, 24. 12. 2026
+
+- databáza cvikov, šablóny, zápis tréningu, časovač, história
